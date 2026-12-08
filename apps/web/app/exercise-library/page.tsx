@@ -130,7 +130,7 @@ export default function ExerciseLibraryPage() {
           action={hasFilters ? <Button variant="secondary" onClick={clearFilters}>{t.clearFilters}</Button> : undefined}
         />
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
           {filtered.map((ex) => (
             <li key={ex.id}>
               <ExerciseTile exercise={ex} />
@@ -158,23 +158,23 @@ function ExerciseTile({ exercise }: { exercise: Exercise }) {
         {motion && (
           <ExerciseFigureSvg motion={motion} p={0.8} glow={0} guide={false} className="block aspect-[5/3] h-auto w-full" />
         )}
-        <span className="absolute start-2.5 top-2.5 rounded-full bg-[#14211D]/80 px-2.5 py-1 text-xs font-semibold text-white">
+        <span className="absolute start-2.5 top-2.5 hidden rounded-full bg-[#14211D]/80 px-2.5 py-1 text-xs font-semibold text-white sm:inline">
           {t.animated}
         </span>
         {ex.review === "pending" && (
-          <span className="absolute end-2.5 top-2.5 rounded-full bg-[var(--color-warn-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-warn)]">
+          <span className="absolute end-2 top-2 rounded-full bg-[var(--color-warn-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-warn)] sm:end-2.5 sm:top-2.5 sm:px-2.5 sm:py-1">
             {t.pendingBadge}
           </span>
         )}
       </div>
-      <div className="space-y-1.5 p-4">
-        <h3 className="text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--color-primary-strong)]">{ex.name}</h3>
+      <div className="space-y-1.5 p-3 sm:p-4">
+        <h3 className="text-sm font-bold leading-snug sm:text-base text-[var(--color-ink)] group-hover:text-[var(--color-primary-strong)]">{ex.name}</h3>
         <p className="text-xs text-[var(--color-ink-soft)]">
           {t.regionShort[ex.region]} · {t.difficulty[ex.difficulty]} · {ex.equipment}
         </p>
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           {dose && <Badge tone="primary">{dose}</Badge>}
-          <Badge>{t.category[ex.category]}</Badge>
+          <span className="hidden sm:contents"><Badge>{t.category[ex.category]}</Badge></span>
         </div>
       </div>
     </Link>

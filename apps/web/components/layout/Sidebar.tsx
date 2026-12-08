@@ -7,6 +7,7 @@ import { isNavActive, sidebarItems, type NavItem } from "@/lib/nav";
 import { Icon } from "@/components/ui/Icon";
 import { useAttention } from "@/lib/store/AttentionContext";
 import { useLocale } from "@/lib/store/LocaleContext";
+import { locales, type Locale } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 
 function NavLink({
@@ -65,9 +66,16 @@ function NavLink({
   );
 }
 
-export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+export function Sidebar({
+  onNavigate,
+  showLanguage = false,
+}: {
+  onNavigate?: () => void;
+  /** The top bar hides its language menu on phones; the drawer shows it instead. */
+  showLanguage?: boolean;
+}) {
   const pathname = usePathname();
-  const { t } = useLocale();
+  const { t, locale, setLocale } = useLocale();
   const { counts } = useAttention();
   const tools = sidebarItems("tools");
   const toolActive = tools.some((item) => isNavActive(item, pathname));
@@ -129,6 +137,27 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="space-y-3 border-t border-[var(--color-border)] p-4">
+        {showLanguage && (
+          <div role="group" aria-label={t("shell.language")} className="flex gap-1 rounded-xl bg-[var(--color-surface-muted)] p-1">
+            {locales.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                lang={l.id}
+                aria-pressed={locale === l.id}
+                onClick={() => setLocale(l.id as Locale)}
+                className={cn(
+                  "min-h-10 flex-1 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
+                  locale === l.id
+                    ? "bg-white text-[var(--color-primary-strong)] shadow-sm"
+                    : "text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
+                )}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+        )}
         <Link
           href="/patient"
           onClick={onNavigate}

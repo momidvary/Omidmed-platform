@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       dir={dir}
       className={
         dir === "rtl"
-          ? "flex min-h-screen font-[family-name:var(--font-vazirmatn)]"
+          ? "flex min-h-screen font-[family-name:var(--font-vazirmatn),var(--font-inter),system-ui,sans-serif]"
           : "flex min-h-screen"
       }
     >
@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <div
             ref={drawerRef}
-            className="absolute inset-y-0 start-0 w-72 border-e border-[var(--color-border)] bg-white shadow-xl"
+            className="absolute inset-y-0 start-0 w-72 max-w-[85vw] overflow-y-auto border-e border-[var(--color-border)] bg-white shadow-xl"
           >
             <button
               ref={closeButtonRef}
@@ -116,12 +116,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 setMobileOpen(false);
                 menuButtonRef.current?.focus();
               }}
-              className="absolute end-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-lg text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-muted)]"
+              className="absolute end-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-lg text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-muted)]"
               aria-label={t("shell.closeMenu")}
             >
               <Icon name="close" />
             </button>
-            <Sidebar onNavigate={() => setMobileOpen(false)} />
+            <Sidebar onNavigate={() => setMobileOpen(false)} showLanguage />
           </div>
         </div>
       )}
@@ -133,7 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="grid h-9 w-9 place-items-center rounded-lg text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-muted)] lg:hidden"
+            className="-ms-1 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[var(--color-ink-soft)] hover:bg-[var(--color-surface-muted)] lg:hidden"
             aria-label={t("shell.openMenu")}
           >
             <Icon name="menu" />

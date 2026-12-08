@@ -295,11 +295,11 @@ export default function DashboardPage() {
                         {c.mainComplaint}
                       </span>
                     </span>
-                    <span className="hidden shrink-0 text-end sm:block">
+                    <span className="shrink-0 text-end">
                       <Badge tone={c.painIntensity >= 7 ? "danger" : c.painIntensity >= 4 ? "warn" : "success"}>
                         {t.pain(c.painIntensity)}
                       </Badge>
-                      <span className="mt-1 block text-xs text-[var(--color-ink-faint)]">
+                      <span className="mt-1 hidden text-xs text-[var(--color-ink-faint)] sm:block">
                         {formatDate(c.createdAt, locale)}
                       </span>
                     </span>

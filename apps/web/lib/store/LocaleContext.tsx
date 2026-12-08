@@ -26,8 +26,14 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 const STORAGE_KEY = "physioai:locale:v1";
 
+/**
+ * Clinicians and patients are mostly Persian speakers, so the app starts in
+ * Persian (RTL). English and Arabic stay one click away and are remembered.
+ */
+export const DEFAULT_LOCALE: Locale = "fa";
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
   const pathname = usePathname();
 
   useEffect(() => {

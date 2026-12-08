@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readBoundedText } from "@/lib/http/boundedBody";
 import {
   getSmsProvider,
   maskPhone,
@@ -35,8 +36,13 @@ export async function POST(request: Request) {
     return hookError(500, "SMS hook is not configured");
   }
 
-  const rawBody = await request.text();
-  if (rawBody.length > MAX_BODY_BYTES) return hookError(413, "payload too large");
+  const body = await readBoundedText(request, MAX_BODY_BYTES);
+  if (!body.ok) {
+    return body.reason === "too_large"
+      ? hookError(413, "payload too large")
+      : hookError(400, "invalid payload");
+  }
+  const rawBody = body.value;
 
   const verified = verifyStandardWebhook(
     secret,

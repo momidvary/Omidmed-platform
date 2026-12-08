@@ -10,8 +10,9 @@ import { buildTreatmentPlanFa } from "@/lib/ai/treatmentPlanFa";
 import { useLocale } from "@/lib/store/LocaleContext";
 import { intlLocale, useText } from "@/lib/i18n/text";
 import { plannerText } from "./text";
-import { hasClinicalSafetyClearance } from "@/lib/clinical/safety";
+import { caseTextSafetySignals, hasCaseSafetyClearance } from "@/lib/clinical/safety";
 import { RiskFactorNote } from "@/components/clinical/RiskFactorNote";
+import { MedicalReviewNote } from "@/components/clinical/MedicalReviewNote";
 import { phaseForWeeks, protocolById, protocols, weeksSince } from "@/lib/clinical/protocols";
 import type {
   BodyRegionId,
@@ -156,7 +157,8 @@ function PlannerForm() {
   const [loading, setLoading] = useState(false);
   const generationToken = useRef(0);
 
-  const safetyCleared = hasClinicalSafetyClearance(currentCase?.safetyScreen);
+  const textSignals = caseTextSafetySignals(currentCase);
+  const safetyCleared = hasCaseSafetyClearance(currentCase);
   // A locked planner must also look locked: no field is editable until a
   // case with a clear safety screen is selected.
   const formLocked = loading || !safetyCleared || !currentCase;
@@ -606,6 +608,8 @@ function PlannerForm() {
               )
             : loadError
               ? t.statusUnavailable
+            : currentCase && textSignals.length > 0
+              ? t.textSignal
             : currentCase
               ? t.currentDisposition(t.dispositions[safetyDisposition] ?? safetyDisposition)
               : t.selectOrCreate}
@@ -613,6 +617,7 @@ function PlannerForm() {
       </div>
       )}
       {safetyCleared && <RiskFactorNote screen={currentCase?.safetyScreen} />}
+      {safetyCleared && <MedicalReviewNote patientCase={currentCase} />}
 
       {planCollapsed && approvedRecord ? (
         <Card>

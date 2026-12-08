@@ -16,6 +16,8 @@ const en = {
   gateLocked: "Patient handout generation locked",
   gatePassedBody:
     "A completed clear screen permits drafting, but the clinician must still review every statement before sharing it.",
+  textSignal:
+    "The case's complaint describes a warning sign although the structured screen is clear. Re-screen and escalate, or correct the case text if the sign is absent or resolved.",
   gateLockedBody: (disposition: string) =>
     `Current safety disposition: ${disposition}. Do not generate reassurance, exercises or home advice until escalation is resolved and documented.`,
   disposition: {
@@ -52,6 +54,8 @@ export const educationText: PageText<typeof en> = {
     gateLocked: "تولید بروشور بیمار قفل است",
     gatePassedBody:
       "غربالگری کامل و بدون مشکل اجازه پیش‌نویس را می‌دهد، اما درمانگر باید پیش از ارائه، همه جملات را بررسی کند.",
+    textSignal:
+      "در شکایت پرونده یک علامت هشدار نوشته شده، هرچند غربالگری ساختاریافته پاک است. غربالگری را دوباره انجام دهید و ارجاع دهید، یا اگر علامت وجود ندارد یا برطرف شده، متن پرونده را اصلاح کنید.",
     gateLockedBody: (disposition) =>
       `وضعیت فعلی غربالگری ایمنی: ${disposition}. تا وقتی ارجاع انجام و ثبت نشده، اطمینان‌بخشی، تمرین یا توصیه خانگی تولید نکنید.`,
     disposition: {

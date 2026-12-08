@@ -70,6 +70,8 @@ const en = {
   screenCompleted: (when: string) =>
     `Structured screen completed ${when}. Continue clinical monitoring; this is not a diagnosis or blanket clearance.`,
   statusUnavailable: "Case and safety status are unavailable. Retry the case list before planning treatment.",
+  textSignal:
+    "The case's complaint or history of the presenting problem describes a warning sign (for example chest pain, breathlessness, fever or bladder change), although the structured screen is clear. Re-screen and escalate, or correct the case text if it was recorded as absent or resolved.",
   currentDisposition: (value: string) =>
     `Current safety disposition: ${value}. Resolve and document the appropriate escalation before generating advice.`,
   selectOrCreate:
@@ -225,6 +227,8 @@ export const plannerText: PageText<PlannerText> = {
     screenCompleted: (when) =>
       `غربالگری ساختاریافته در ${when} کامل شد. پایش بالینی را ادامه دهید؛ این تشخیص یا مجوز کلی نیست.`,
     statusUnavailable: "وضعیت پرونده و ایمنی در دسترس نیست. پیش از برنامه‌ریزی، فهرست پرونده‌ها را دوباره بارگذاری کنید.",
+    textSignal:
+      "در شکایت اصلی یا شرح مشکل فعلی پرونده یک علامت هشدار نوشته شده (مثلاً درد قفسه سینه، تنگی نفس، تب یا تغییر کنترل ادرار)، هرچند غربالگری ساختاریافته پاک ثبت شده است. غربالگری را دوباره انجام دهید و ارجاع دهید، یا اگر این علامت وجود ندارد یا برطرف شده، متن پرونده را اصلاح کنید.",
     currentDisposition: (value) =>
       `وضعیت ایمنی فعلی: ${value}. پیش از ارائه توصیه، ارجاع مناسب را انجام و ثبت کنید.`,
     selectOrCreate:

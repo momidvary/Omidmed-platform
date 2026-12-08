@@ -183,8 +183,14 @@ export function rankHypotheses(
     ),
   ];
   const rules = new Map(knowledge.hypotheses.map((rule) => [rule.id, rule]));
+  // Tests that are unsafe while a serious hypothesis has any support.
+  const unsafe = new Set(
+    hypotheses
+      .filter((h) => h.requiresMedicalReview && h.score >= 1)
+      .flatMap((h) => rules.get(h.id)?.unsafeTests ?? [])
+  );
   const nextTests = knowledge.tests
-    .filter((test) => findings.exam.tests[test.id] === undefined)
+    .filter((test) => findings.exam.tests[test.id] === undefined && !unsafe.has(test.id))
     .map((test) => {
       let value = 0;
       const informs: LocalizedText[] = [];
@@ -217,4 +223,18 @@ export function rankHypotheses(
     ),
     nextTests,
   };
+}
+
+/**
+ * Serious hypotheses supported by a case's saved findings, for screens that
+ * plan treatment without showing the ranking. Empty when nothing is saved or
+ * the findings belong to another region.
+ */
+export function medicalReviewForCase(
+  region: BodyRegionId | null | undefined,
+  saved: { region: BodyRegionId; findings: ClinicalFindings } | null | undefined,
+  age: number | null
+): RankedHypothesis[] {
+  if (!region || !saved || saved.region !== region) return [];
+  return rankHypotheses(region, saved.findings, age)?.medicalReview ?? [];
 }

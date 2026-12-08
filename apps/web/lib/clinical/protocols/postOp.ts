@@ -278,7 +278,7 @@ export const postOpProtocols: Protocol[] = [
           L("Active elevation without shrugging", "بالا بردن فعال دست بدون بالا آوردن شانه"),
           L("Scapular control through range", "کنترل کتف در طول دامنه"),
         ],
-        exercises: ["ex_shoulder_flexion_aaro", "ex_scap_control", "ex_ext_rotation"],
+        exercises: ["ex_shoulder_flexion_aaro", "ex_scap_control"],
         other: [
           L("Progress from assisted to active movement, gravity-minimised first", "پیشروی از حرکت کمکی به فعال، ابتدا با کمترین اثر جاذبه"),
           L("Light daily activities below shoulder height", "فعالیت‌های سبک روزمره زیر سطح شانه"),
@@ -297,7 +297,7 @@ export const postOpProtocols: Protocol[] = [
           L("Progressive cuff and scapular strength", "قدرت پیشرونده روتاتور کاف و کتف"),
           L("Return to work, sport or overhead tasks as the surgeon allows", "بازگشت به کار، ورزش یا فعالیت بالای سر طبق اجازه جراح"),
         ],
-        exercises: ["ex_er_band", "ex_ir_band", "ex_row_band", "ex_sidelying_er", "ex_wall_pushup_plus", "ex_prone_t"],
+        exercises: ["ex_ext_rotation", "ex_er_band", "ex_ir_band", "ex_row_band", "ex_sidelying_er", "ex_wall_pushup_plus", "ex_prone_t"],
         other: [
           L("Progress load gradually; heavy or overhead work usually from 4–6 months", "افزایش تدریجی بار؛ کار سنگین یا بالای سر معمولاً از ۴ تا ۶ ماه"),
         ],

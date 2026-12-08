@@ -179,7 +179,7 @@ export const motions: Record<string, Motion> = {
     mode: "cycle",
     keys: [P(SUPINE, { legN: { c: 40 }, legF: { c: 40 } }), P(SUPINE, { legN: { c: 115 }, legF: { c: 115 } })],
     track: "nearToe",
-    zoom: { scale: 1.3, at: [300, 190] },
+    zoom: { scale: 2.2, at: [325, 200] },
   },
   ex_heel_slides: {
     keys: [
@@ -612,6 +612,7 @@ export const motions: Record<string, Motion> = {
     ],
     track: "nearAnkle",
     glow: ["nearShin"],
+    zoom: { scale: 1.7, at: [205, 172] },
   },
   ex_soleus_raise: {
     keys: [
@@ -620,6 +621,7 @@ export const motions: Record<string, Motion> = {
     ],
     track: "nearAnkle",
     glow: ["nearShin"],
+    zoom: { scale: 1.7, at: [205, 172] },
   },
   ex_eccentric_heel_drop: {
     keys: [
@@ -629,6 +631,7 @@ export const motions: Record<string, Motion> = {
     props: [{ kind: "box", x: 140, w: 75, h: 16 }],
     track: "nearAnkle",
     glow: ["nearShin"],
+    zoom: { scale: 1.7, at: [205, 172] },
     tempo: 1.8,
   },
   ex_plantar_fascia_stretch: {

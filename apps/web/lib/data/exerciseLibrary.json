@@ -161,6 +161,10 @@
         "targetReps": 8,
         "holdSeconds": 8,
         "restSeconds": 30
+      },
+      "precautions": {
+        "en": "Keep the lift small so the low back stays neutral; do not pull on the neck. Regress if it reproduces leg symptoms.",
+        "fa": "بالا آمدن کوچک باشد تا کمر در وضعیت خنثی بماند؛ گردن را نکشید. اگر علائم پا ایجاد شد، تمرین را ساده‌تر کنید."
       }
     },
     "ex_bird_dog": {
@@ -169,6 +173,10 @@
         "targetSets": 3,
         "targetReps": 8,
         "side": "alternating"
+      },
+      "precautions": {
+        "en": "Loads the knees and wrists in kneeling; use padding or a forearm position if they are painful.",
+        "fa": "در حالت چهاردست‌وپا به زانو و مچ دست بار می‌آید؛ اگر دردناک‌اند از زیرانداز نرم یا تکیه روی ساعد استفاده کنید."
       }
     },
     "ex_glute_bridge": {
@@ -178,6 +186,10 @@
         "targetReps": 12,
         "holdSeconds": 2,
         "restSeconds": 45
+      },
+      "precautions": {
+        "en": "Avoid arching the low back at the top. In later pregnancy, limit time lying flat on the back.",
+        "fa": "در بالای حرکت کمر را قوس ندهید. در ماه‌های آخر بارداری، مدت دراز کشیدن به پشت را محدود کنید."
       }
     },
     "ex_glute_med_sidelying": {
@@ -187,6 +199,10 @@
         "targetReps": 12,
         "restSeconds": 45,
         "side": "both"
+      },
+      "precautions": {
+        "en": "Keep the hip slightly extended and the pelvis stacked. After hip replacement, follow the surgeon's precautions on side-lying and abduction.",
+        "fa": "لگن کمی به عقب باز و دو طرف لگن روی هم بمانند. پس از تعویض مفصل لگن، احتیاط‌های جراح درباره به پهلو خوابیدن و دور کردن پا را رعایت کنید."
       }
     },
     "ex_glute_med_bridge": {
@@ -197,6 +213,10 @@
         "restSeconds": 45,
         "loadType": "band",
         "side": "both"
+      },
+      "precautions": {
+        "en": "Combines hip abduction and external rotation; after hip replacement, follow the surgeon's approach-specific precautions.",
+        "fa": "دور کردن و چرخش خارجی لگن را با هم دارد؛ پس از تعویض مفصل لگن، احتیاط‌های جراح متناسب با نوع جراحی را رعایت کنید."
       }
     },
     "ex_quad_sets": {
@@ -206,6 +226,10 @@
         "targetReps": 10,
         "holdSeconds": 5,
         "timesPerDay": 3
+      },
+      "precautions": {
+        "en": "Usually suitable from the first days after knee surgery unless the surgeon restricts it. New calf pain, warmth or swelling after surgery needs urgent medical review.",
+        "fa": "معمولاً از روزهای اول پس از جراحی زانو مناسب است، مگر جراح محدود کرده باشد. درد، گرمی یا تورم تازه ساق پس از جراحی نیاز به بررسی فوری پزشکی دارد."
       }
     },
     "ex_ankle_pumps": {
@@ -214,6 +238,10 @@
         "targetSets": 1,
         "targetReps": 20,
         "timesPerDay": 8
+      },
+      "precautions": {
+        "en": "Keeps the ankle moving after surgery or immobilization. It does not replace prescribed clot prevention; new calf pain, warmth or swelling needs urgent medical review.",
+        "fa": "پس از جراحی یا بی‌حرکتی مچ را در حرکت نگه می‌دارد. جایگزین داروی پیشگیری از لخته تجویزشده نیست؛ درد، گرمی یا تورم تازه ساق نیاز به بررسی فوری پزشکی دارد."
       }
     },
     "ex_heel_slides": {
@@ -222,6 +250,10 @@
         "targetSets": 2,
         "targetReps": 10,
         "holdSeconds": 3
+      },
+      "precautions": {
+        "en": "After knee surgery, stay within the surgeon's range limits; do not force flexion against a hard block.",
+        "fa": "پس از جراحی زانو، در محدوده دامنه مجاز جراح بمانید؛ خم کردن را در برابر سد سفت حرکتی به زور ادامه ندهید."
       }
     },
     "ex_step_down": {
@@ -233,6 +265,10 @@
         "painLimit": 3,
         "tempo": "3-0-1",
         "side": "both"
+      },
+      "precautions": {
+        "en": "Needs good single-leg control; start with a low step next to a rail. Choose a height that keeps knee pain within the agreed limit.",
+        "fa": "به کنترل خوب روی یک پا نیاز دارد؛ با پله کوتاه و کنار نرده شروع کنید. ارتفاع را طوری انتخاب کنید که درد زانو در حد توافق‌شده بماند."
       }
     },
     "ex_wall_sit": {
@@ -243,6 +279,10 @@
         "holdSeconds": 30,
         "restSeconds": 60,
         "painLimit": 3
+      },
+      "precautions": {
+        "en": "Isometric holds raise blood pressure; avoid holding the breath and use caution with uncontrolled high blood pressure. Choose a depth that keeps knee pain within the agreed limit.",
+        "fa": "انقباض ایستا فشار خون را بالا می‌برد؛ نفس را حبس نکنید و در فشار خون بالای کنترل‌نشده با احتیاط. عمق را طوری انتخاب کنید که درد زانو در حد توافق‌شده بماند."
       }
     },
     "ex_dnf": {
@@ -251,6 +291,10 @@
         "targetSets": 3,
         "targetReps": 10,
         "holdSeconds": 10
+      },
+      "precautions": {
+        "en": "Low load: a gentle nod, not lifting the head. New arm symptoms or dizziness need reassessment.",
+        "fa": "بار کم: یک سر تکان دادن ملایم، نه بلند کردن سر. علائم تازه در دست یا سرگیجه نیاز به ارزیابی دوباره دارد."
       }
     },
     "ex_scap_control": {
@@ -258,6 +302,10 @@
       "defaultDosage": {
         "targetSets": 3,
         "targetReps": 10
+      },
+      "precautions": {
+        "en": "Stay below the painful range when raising the arm overhead is painful. After shoulder surgery, follow the surgeon's range limits.",
+        "fa": "اگر بالا بردن دست دردناک است، پایین‌تر از دامنه دردناک بمانید. پس از جراحی شانه، محدودیت دامنه جراح را رعایت کنید."
       }
     },
     "ex_ext_rotation": {
@@ -268,6 +316,10 @@
         "holdSeconds": 30,
         "restSeconds": 60,
         "painLimit": 3
+      },
+      "precautions": {
+        "en": "Use submaximal effort that keeps pain within the agreed limit. After rotator cuff repair, follow the surgeon's timeline.",
+        "fa": "با نیروی کمتر از حداکثر و در حدی که درد در حد توافق‌شده بماند. پس از ترمیم روتاتور کاف، طبق زمان‌بندی جراح."
       }
     },
     "ex_ankle_balance": {
@@ -277,6 +329,10 @@
         "targetReps": 1,
         "holdSeconds": 30,
         "side": "both"
+      },
+      "precautions": {
+        "en": "Fall risk: practise next to a stable support. After an acute ankle sprain, start once standing on the leg is comfortable.",
+        "fa": "خطر زمین خوردن: کنار یک تکیه‌گاه محکم تمرین کنید. پس از پیچ‌خوردگی حاد مچ پا، وقتی ایستادن روی آن پا راحت شد شروع کنید."
       }
     },
     "ex_calf_raise": {
@@ -286,6 +342,10 @@
         "targetReps": 15,
         "restSeconds": 60,
         "tempo": "2-1-2"
+      },
+      "precautions": {
+        "en": "For Achilles tendinopathy, monitor pain and stiffness the next morning. After Achilles rupture or repair, follow the surgeon's protocol. Hold a support for balance.",
+        "fa": "در تاندینوپاتی آشیل، درد و خشکی صبح روز بعد را پایش کنید. پس از پارگی یا ترمیم آشیل، طبق پروتکل جراح. برای تعادل به تکیه‌گاه دست بگیرید."
       }
     },
     "ex_hip_mobility": {
@@ -295,6 +355,10 @@
         "targetReps": 1,
         "holdSeconds": 30,
         "side": "both"
+      },
+      "precautions": {
+        "en": "Gain range from the hip, not by arching the low back. After hip replacement, follow the surgeon's precautions on hip extension; use a cushion under the kneeling knee.",
+        "fa": "دامنه را از لگن بگیرید، نه با قوس دادن کمر. پس از تعویض مفصل لگن، احتیاط‌های جراح درباره باز کردن لگن را رعایت کنید؛ زیر زانوی روی زمین بالشتک بگذارید."
       }
     }
   },
@@ -425,6 +489,10 @@
         "whenToStop": "با درد تیز یا افزایش ناگهانی تورم توقف کنید.",
         "progression": "افزودن وزنه به مچ یا رفتن به بالا آوردن پای صاف.",
         "regression": "حوله کوچک‌تر و نگه‌داشتن کوتاه‌تر."
+      },
+      "precautions": {
+        "en": "After knee surgery, follow the surgeon's range and weight-bearing restrictions; reduce load if swelling increases after sessions.",
+        "fa": "پس از جراحی زانو، محدودیت دامنه و تحمل وزن تعیین‌شده توسط جراح را رعایت کنید؛ اگر تورم بعد از جلسه‌ها بیشتر شد، بار را کم کنید."
       }
     },
     {
@@ -488,6 +556,10 @@
         "whenToStop": "با درد تیز زانو یا لگن، یا سرگیجه توقف کنید.",
         "progression": "صندلی کوتاه‌تر، نشستن آهسته‌تر یا نگه داشتن وزنه جلوی سینه.",
         "regression": "صندلی بلندتر یا کمک مختصر با دست."
+      },
+      "precautions": {
+        "en": "Check balance and dizziness on standing first; use a higher seat or arm support if needed. After hip replacement, follow the surgeon's seat-height and hip-flexion precautions.",
+        "fa": "ابتدا تعادل و سرگیجه هنگام برخاستن را بررسی کنید؛ در صورت نیاز صندلی بلندتر یا کمک دست‌ها. پس از تعویض مفصل لگن، محدودیت ارتفاع صندلی و خم شدن لگن تعیین‌شده توسط جراح را رعایت کنید."
       }
     },
     {
@@ -551,6 +623,10 @@
         "whenToStop": "با درد تیز زانو یا از دست دادن کنترل توقف کنید.",
         "progression": "پله بلندتر یا در دست گرفتن وزنه.",
         "regression": "پله کوتاه‌تر یا گرفتن نرده."
+      },
+      "precautions": {
+        "en": "Needs adequate single-leg control; start with a low step next to a rail. Choose a step height that keeps knee pain within the agreed limit.",
+        "fa": "به کنترل کافی روی یک پا نیاز دارد؛ با پله کوتاه و کنار نرده شروع کنید. ارتفاع پله را طوری انتخاب کنید که درد زانو در حد توافق‌شده بماند."
       }
     },
     {
@@ -615,6 +691,10 @@
         "whenToStop": "با درد تیز زانو یا خالی کردن پا توقف کنید.",
         "progression": "در دست گرفتن دمبل یا بالا گذاشتن پای عقب.",
         "regression": "کم کردن عمق یا گرفتن تکیه‌گاه."
+      },
+      "precautions": {
+        "en": "Needs adequate balance and knee control; keep a support nearby. For patellofemoral or patellar tendon pain, limit depth so pain stays within the agreed limit.",
+        "fa": "به تعادل و کنترل کافی زانو نیاز دارد؛ تکیه‌گاهی نزدیک داشته باشید. در درد کشککی‌رانی یا تاندون کشکک، عمق را طوری محدود کنید که درد در حد توافق‌شده بماند."
       }
     },
     {
@@ -678,6 +758,10 @@
         "whenToStop": "با درد تیز، خالی کردن پا یا به هم خوردن راستا توقف کنید.",
         "progression": "جعبه کوتاه‌تر و سپس بدون جعبه.",
         "regression": "جعبه بلندتر یا اسپلیت اسکوات."
+      },
+      "precautions": {
+        "en": "Only after pain-free double-leg squats and step-downs with good alignment. After ligament surgery, only when the clinician confirms readiness under the surgical protocol.",
+        "fa": "فقط پس از اسکات دوپا و پایین آمدن از پله بدون درد و با راستای مناسب. پس از جراحی رباط، فقط وقتی درمانگر آمادگی را طبق پروتکل جراحی تأیید کند."
       }
     },
     {
@@ -742,6 +826,10 @@
         "whenToStop": "با درد تیز پشت یا جلوی زانو توقف کنید.",
         "progression": "کش قوی‌تر یا ایستادن روی یک پا.",
         "regression": "کش سبک‌تر."
+      },
+      "precautions": {
+        "en": "After ACL reconstruction or other knee surgery, follow the surgeon's protocol for closed-chain loading and terminal extension.",
+        "fa": "پس از بازسازی ACL یا جراحی‌های دیگر زانو، پروتکل جراح برای بارگذاری زنجیره بسته و صاف کردن انتهای دامنه را رعایت کنید."
       }
     },
     {
@@ -935,6 +1023,10 @@
         "whenToStop": "با درد تیز یا حس قفل شدن حرکت توقف کنید.",
         "progression": "نگه‌داشتن طولانی‌تر یا جلو بردن بیشتر لگن.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "After knee surgery, stay within the surgeon's range-of-motion limits; do not force past a hard block to movement.",
+        "fa": "پس از جراحی زانو، در محدوده دامنه حرکتی مجاز جراح بمانید؛ در برابر سد سفت حرکتی فشار نیاورید."
       }
     },
     {
@@ -996,6 +1088,10 @@
         "whenToStop": "با درد تیز لگن یا کمر توقف کنید.",
         "progression": "وقتی اجازه داده شد، رفتن به پل باسن.",
         "regression": "نگه‌داشتن کوتاه‌تر."
+      },
+      "precautions": {
+        "en": "Low load and usually suitable early after surgery unless the surgeon restricts it; avoid holding the breath.",
+        "fa": "بار کم دارد و معمولاً در مراحل اولیه پس از جراحی مناسب است، مگر جراح محدود کرده باشد؛ نفس را حبس نکنید."
       }
     },
     {
@@ -1060,6 +1156,10 @@
         "whenToStop": "با گرفتگی پشت ران یا درد تیز کمر یا لگن توقف کنید.",
         "progression": "پا روی پله یا نگه‌داشتن طولانی‌تر.",
         "regression": "پل باسن دوپا."
+      },
+      "precautions": {
+        "en": "Progress from the double-leg bridge only when the pelvis stays level; use caution after a recent hamstring strain.",
+        "fa": "فقط وقتی از پل دوپا به این تمرین بروید که لگن صاف بماند؛ پس از کشیدگی اخیر همسترینگ با احتیاط."
       }
     },
     {
@@ -1123,6 +1223,10 @@
         "whenToStop": "با درد شانه یا درد تیز کمر توقف کنید.",
         "progression": "پلانک پهلو کامل روی پاها.",
         "regression": "نگه‌داشتن کوتاه‌تر."
+      },
+      "precautions": {
+        "en": "Loads the supporting shoulder; modify or avoid when that shoulder is painful, unstable or recently injured.",
+        "fa": "به شانه تکیه‌گاه بار وارد می‌کند؛ اگر آن شانه دردناک، ناپایدار یا اخیراً آسیب‌دیده است، تمرین را تعدیل کنید یا انجام ندهید."
       }
     },
     {
@@ -1186,6 +1290,10 @@
         "whenToStop": "با درد تیز کمر یا شانه توقف کنید.",
         "progression": "بالا بردن پای رویی یا حرکت آرام دست.",
         "regression": "پلانک پهلو روی زانو."
+      },
+      "precautions": {
+        "en": "Loads the supporting shoulder; avoid with instability of that shoulder or during an acute low back pain flare. Progress from the knee version first.",
+        "fa": "به شانه تکیه‌گاه بار وارد می‌کند؛ با ناپایداری آن شانه یا در دوره حاد کمردرد انجام ندهید. ابتدا نسخه روی زانو را انجام دهید."
       }
     },
     {
@@ -1249,6 +1357,10 @@
         "whenToStop": "با درد تیز لگن، کشاله یا زانو توقف کنید.",
         "progression": "کش قوی‌تر یا کش دور پاها.",
         "regression": "کش بالای زانو و گام کوتاه‌تر."
+      },
+      "precautions": {
+        "en": "Band position sets the difficulty (above the knees is easier than at the ankles or feet). Keep the knees from collapsing inward; use caution with a flare of hip or groin pain.",
+        "fa": "محل کش سختی را تعیین می‌کند (بالای زانو آسان‌تر از مچ یا پنجه است). نگذارید زانوها به داخل بیفتند؛ در تشدید درد لگن یا کشاله ران با احتیاط."
       }
     },
     {
@@ -1310,6 +1422,10 @@
         "whenToStop": "با درد تیز کمر یا علائم پا توقف کنید.",
         "progression": "ددلیفت رومانیایی با وزنه سبک.",
         "regression": "دامنه کمتر جلوی دیوار."
+      },
+      "precautions": {
+        "en": "A movement-pattern drill, not a loaded lift; add load only once the pattern is consistent and symptom-free. Use caution with acute radiating leg pain.",
+        "fa": "تمرین الگوی حرکتی است، نه بلند کردن وزنه؛ فقط وقتی الگو ثابت و بدون علامت شد بار اضافه کنید. در درد حاد انتشاری به پا با احتیاط."
       }
     },
     {
@@ -1437,6 +1553,10 @@
         "whenToStop": "با درد گیرکننده کشاله توقف کنید.",
         "progression": "بدون تکیه به دست.",
         "regression": "دامنه کمتر با تکیه به دست."
+      },
+      "precautions": {
+        "en": "After hip replacement, use only if the surgeon's precautions allow hip rotation in flexion. Reduce range if it reproduces pinching groin pain.",
+        "fa": "پس از تعویض مفصل لگن، فقط اگر احتیاط‌های جراح چرخش لگن در حالت خم را مجاز بداند. اگر درد گیرکننده کشاله ران ایجاد شد، دامنه را کم کنید."
       }
     },
     {
@@ -1498,6 +1618,10 @@
         "whenToStop": "با درد تیز یا افزایش علائم پا توقف کنید.",
         "progression": "ترکیب با پرنده-سگ.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "A gentle mobility drill within a comfortable range, not an end-range stretch; reduce flexion if leg symptoms spread further down the leg.",
+        "fa": "تمرین تحرک ملایم در دامنه راحت است، نه کشش تا انتهای دامنه؛ اگر علائم پا به پایین‌تر گسترش یافت، خم شدن را کم کنید."
       }
     },
     {
@@ -1625,6 +1749,10 @@
         "whenToStop": "اگر علائم پا بیشتر شد توقف کنید.",
         "progression": "هر دو زانو به سینه.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "After hip replacement, follow the surgeon's hip-flexion limits. Stop or reduce range if flexion increases or spreads leg symptoms.",
+        "fa": "پس از تعویض مفصل لگن، محدودیت خم شدن لگن تعیین‌شده توسط جراح را رعایت کنید. اگر خم شدن علائم پا را بیشتر یا گسترده‌تر کرد، دامنه را کم یا تمرین را متوقف کنید."
       }
     },
     {
@@ -1685,6 +1813,10 @@
         "whenToStop": "با درد تیز توقف کنید.",
         "progression": "پرنده-سگ یا دد باگ.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "Low-load motor control; suitable when pain limits other exercise. In later pregnancy, prefer an inclined, sitting or standing version to prolonged lying flat.",
+        "fa": "کنترل حرکتی با بار کم؛ وقتی درد تمرین‌های دیگر را محدود می‌کند مناسب است. در ماه‌های آخر بارداری، به جای دراز کشیدن طولانی به پشت، نسخه نیمه‌نشسته، نشسته یا ایستاده را ترجیح دهید."
       }
     },
     {
@@ -1746,6 +1878,10 @@
         "whenToStop": "با درد تیز کمر توقف کنید.",
         "progression": "اهرم بلندتر یا وزنه سبک.",
         "regression": "فقط حرکت پاها با لمس پاشنه به زمین."
+      },
+      "precautions": {
+        "en": "Regress if the low back arches off the floor. In later pregnancy, avoid prolonged lying flat; with abdominal separation, progress only under clinician guidance.",
+        "fa": "اگر کمر از زمین جدا شد و قوس گرفت، تمرین را ساده‌تر کنید. در ماه‌های آخر بارداری از دراز کشیدن طولانی به پشت پرهیز کنید؛ در جدایی عضلات شکم فقط زیر نظر درمانگر پیشرفت دهید."
       }
     },
     {
@@ -1870,6 +2006,10 @@
         "whenToStop": "با درد قفسه سینه، تنگی نفس نامتناسب یا علائم جدید پا توقف کنید.",
         "progression": "هر هفته ۲ تا ۵ دقیقه اضافه کنید.",
         "regression": "پیاده‌روی کوتاه‌تر ولی دفعات بیشتر."
+      },
+      "precautions": {
+        "en": "Screen cardiovascular risk first and follow medical advice for heart or lung disease. Progress time gradually using next-day symptoms. Calf pain that comes on with walking and eases with rest needs vascular assessment.",
+        "fa": "ابتدا خطر قلبی‌عروقی را بررسی کنید و در بیماری قلبی یا ریوی طبق توصیه پزشک عمل کنید. مدت را تدریجی و بر اساس علائم روز بعد افزایش دهید. درد ساق که با راه رفتن شروع و با استراحت آرام می‌شود، نیاز به ارزیابی عروقی دارد."
       }
     },
     {
@@ -1931,6 +2071,10 @@
         "whenToStop": "با سردرد، سرگیجه یا علائم در دست توقف کنید.",
         "progression": "نگه‌داشتن طولانی‌تر.",
         "regression": "چانه به داخل با سر روی زمین."
+      },
+      "precautions": {
+        "en": "Higher load than the chin tuck alone; use only after controlled chin-tuck holds. After recent neck trauma, only once fracture and instability have been excluded.",
+        "fa": "بار بیشتری از چانه به داخل تنها دارد؛ فقط پس از نگه‌داشتن کنترل‌شده چانه به داخل. پس از آسیب اخیر گردن، فقط وقتی شکستگی و ناپایداری رد شده باشد."
       }
     },
     {
@@ -1993,6 +2137,10 @@
         "whenToStop": "با سرگیجه، تغییر دید یا علائم در دست توقف کنید.",
         "progression": "فشار ملایم دست در انتهای دامنه.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "Move within a comfortable range without forcing end range. With dizziness, visual or neurological symptoms, or after neck trauma, screen for vascular and instability red flags before prescribing.",
+        "fa": "در دامنه راحت و بدون فشار به انتهای دامنه حرکت کنید. در صورت سرگیجه، علائم بینایی یا عصبی، یا پس از آسیب گردن، پیش از تجویز علائم هشدار عروقی و ناپایداری را بررسی کنید."
       }
     },
     {
@@ -2054,6 +2202,10 @@
         "whenToStop": "با درد تیز یا علائم در دست توقف کنید.",
         "progression": "پارویی با کش.",
         "regression": "به پشت دراز بکشید و کتف‌ها را به زمین فشار دهید."
+      },
+      "precautions": {
+        "en": "Low load; keep the shoulders down and the neck relaxed rather than shrugging.",
+        "fa": "بار کم دارد؛ شانه‌ها پایین و گردن شل بماند و شانه‌ها بالا نروند."
       }
     },
     {
@@ -2115,6 +2267,10 @@
         "whenToStop": "با گزگز در دست یا سرگیجه توقف کنید.",
         "progression": "گذاشتن ملایم دست روی سر.",
         "regression": "بدون گرفتن صندلی."
+      },
+      "precautions": {
+        "en": "A gentle stretch only; do not pull hard on the head. Avoid if it reproduces radiating arm symptoms.",
+        "fa": "فقط کشش ملایم؛ سر را محکم نکشید. اگر علائم انتشاری به دست ایجاد کرد، انجام ندهید."
       }
     },
     {
@@ -2176,6 +2332,10 @@
         "whenToStop": "با سردرد، سرگیجه یا علائم در دست توقف کنید.",
         "progression": "نگه‌داشتن طولانی‌تر یا فشار بیشتر.",
         "regression": "فشار بسیار کم."
+      },
+      "precautions": {
+        "en": "Use light effort without moving the head. After recent neck trauma, only once fracture and instability have been excluded.",
+        "fa": "با نیروی کم و بدون حرکت سر انجام دهید. پس از آسیب اخیر گردن، فقط وقتی شکستگی و ناپایداری رد شده باشد."
       }
     },
     {
@@ -2432,6 +2592,10 @@
         "whenToStop": "با درد تیز شانه توقف کنید.",
         "progression": "چرخش خارجی به پهلو با وزنه.",
         "regression": "ایزومتریک چرخش خارجی."
+      },
+      "precautions": {
+        "en": "Keep the elbow at the side. After rotator cuff repair, resisted rotation starts only when the surgeon's protocol allows.",
+        "fa": "آرنج کنار بدن بماند. پس از ترمیم روتاتور کاف، چرخش با مقاومت فقط وقتی شروع شود که پروتکل جراح اجازه دهد."
       }
     },
     {
@@ -2496,6 +2660,10 @@
         "whenToStop": "با درد تیز شانه توقف کنید.",
         "progression": "کش قوی‌تر.",
         "regression": "ایزومتریک چرخش داخلی."
+      },
+      "precautions": {
+        "en": "After shoulder replacement or surgery that repaired the subscapularis, resisted internal rotation is usually delayed; follow the surgeon's protocol.",
+        "fa": "پس از تعویض مفصل شانه یا جراحی‌ای که ساب‌اسکاپولاریس را ترمیم کرده، چرخش داخلی با مقاومت معمولاً به تأخیر می‌افتد؛ طبق پروتکل جراح."
       }
     },
     {
@@ -2559,6 +2727,10 @@
         "whenToStop": "با درد تیز شانه یا گردن توقف کنید.",
         "progression": "کش قوی‌تر یا یک‌دستی.",
         "regression": "جمع کردن کتف بدون کش."
+      },
+      "precautions": {
+        "en": "Keep the neck relaxed and avoid shrugging. After shoulder surgery, follow the surgeon's protocol for resisted movement.",
+        "fa": "گردن شل بماند و شانه‌ها را بالا نبرید. پس از جراحی شانه، پروتکل جراح برای حرکت با مقاومت را رعایت کنید."
       }
     },
     {
@@ -2620,6 +2792,10 @@
         "whenToStop": "با درد تیز شانه یا گردن توقف کنید.",
         "progression": "وزنه سبک یا پیشرفت به شکل Y.",
         "regression": "آرنج‌ها خم."
+      },
+      "precautions": {
+        "en": "Lying face down may not suit neck pain or pregnancy; start without weight. Use caution with painful shoulder instability.",
+        "fa": "دراز کشیدن روی شکم ممکن است در گردن‌درد یا بارداری مناسب نباشد؛ بدون وزنه شروع کنید. در ناپایداری دردناک شانه با احتیاط."
       }
     },
     {
@@ -2681,6 +2857,10 @@
         "whenToStop": "با درد گیرکننده جلوی شانه توقف کنید.",
         "progression": "کشش خوابیده (اسلیپر) در صورت تجویز.",
         "regression": "دامنه کمتر."
+      },
+      "precautions": {
+        "en": "Can provoke acromioclavicular joint pain; avoid after an AC joint injury or if it causes pinching. After shoulder surgery, only if the surgeon allows.",
+        "fa": "ممکن است درد مفصل آخرومی‌ترقوه‌ای ایجاد کند؛ پس از آسیب این مفصل یا اگر حس گیر کردن ایجاد کرد، انجام ندهید. پس از جراحی شانه فقط با اجازه جراح."
       }
     },
     {
@@ -2742,6 +2922,10 @@
         "whenToStop": "با درد تیز شانه توقف کنید.",
         "progression": "شنای پلاس روی نیمکت یا زمین.",
         "regression": "فقط حرکت انتهایی کتف."
+      },
+      "precautions": {
+        "en": "Bears weight through the arm; with posterior shoulder instability or after shoulder surgery, only with surgeon or clinician clearance.",
+        "fa": "وزن از طریق دست تحمل می‌شود؛ در ناپایداری خلفی شانه یا پس از جراحی شانه، فقط با تأیید جراح یا درمانگر."
       }
     },
     {
@@ -2807,6 +2991,10 @@
         "whenToStop": "با درد تیز شانه توقف کنید.",
         "progression": "وزنه سنگین‌تر یا چرخش خارجی ۹۰/۹۰.",
         "regression": "چرخش خارجی با کش."
+      },
+      "precautions": {
+        "en": "Use a towel roll under the elbow and start without weight. After rotator cuff repair, resisted rotation starts only when the surgeon's protocol allows.",
+        "fa": "یک حوله لوله‌شده زیر آرنج بگذارید و بدون وزنه شروع کنید. پس از ترمیم روتاتور کاف، چرخش با مقاومت فقط وقتی شروع شود که پروتکل جراح اجازه دهد."
       }
     },
     {
@@ -2868,6 +3056,10 @@
         "whenToStop": "با درد تیز یا افزایش ورم توقف کنید.",
         "progression": "تمرین مچ پا با کش.",
         "regression": "فقط حرکت بالا و پایین."
+      },
+      "precautions": {
+        "en": "After ankle surgery or an acute sprain, stay within a comfortable range and any surgical restrictions; elevate the leg if swelling increases.",
+        "fa": "پس از جراحی مچ پا یا پیچ‌خوردگی حاد، در دامنه راحت و محدودیت‌های جراحی بمانید؛ اگر تورم بیشتر شد پا را بالا نگه دارید."
       }
     },
     {
@@ -2930,6 +3122,10 @@
         "whenToStop": "با درد تیز توقف کنید.",
         "progression": "بالا رفتن روی پنجه ایستاده و تمرین تعادل.",
         "regression": "بدون کش، فقط حرکت فعال."
+      },
+      "precautions": {
+        "en": "After a recent lateral ankle sprain, keep inversion within a pain-free range so the healing ligaments are not stretched; follow any post-surgical restrictions.",
+        "fa": "پس از پیچ‌خوردگی اخیر خارجی مچ پا، چرخش به داخل را در دامنه بدون درد نگه دارید تا رباط‌های در حال ترمیم کشیده نشوند؛ محدودیت‌های پس از جراحی را رعایت کنید."
       }
     },
     {
@@ -2959,8 +3155,8 @@
         "timesPerDay": 2
       },
       "precautions": {
-        "en": "Some tendon discomfort is acceptable if it settles by the next morning; reduce load if morning stiffness increases.",
-        "fa": "کمی ناراحتی تاندون قابل قبول است اگر تا صبح روز بعد برطرف شود؛ اگر خشکی صبحگاهی بیشتر شد بار را کم کنید."
+        "en": "Lowering the heel below the step suits mid-portion Achilles tendinopathy. For insertional tendinopathy, lower only to floor level and avoid end-range dorsiflexion, which compresses the tendon insertion. Some tendon discomfort is acceptable if it settles by the next morning; reduce load if morning stiffness increases.",
+        "fa": "پایین آوردن پاشنه زیر سطح پله برای تاندینوپاتی بخش میانی آشیل است. در تاندینوپاتی محل اتصال (اینسرشنال)، فقط تا سطح زمین صاف پایین بیاورید و از خم شدن کامل مچ به بالا (دورسی‌فلکشن انتهای دامنه) پرهیز کنید، چون محل اتصال تاندون را فشرده می‌کند. کمی ناراحتی تاندون قابل قبول است اگر تا صبح روز بعد برطرف شود؛ اگر خشکی صبحگاهی بیشتر شد بار را کم کنید."
       },
       "en": {
         "name": "Eccentric Heel Drop",
@@ -3060,6 +3256,10 @@
         "whenToStop": "با درد تیز ساق یا آشیل توقف کنید.",
         "progression": "تک‌پا یا با وزنه.",
         "regression": "بالا رفتن روی پنجه نشسته."
+      },
+      "precautions": {
+        "en": "For Achilles tendinopathy, discomfort that settles by the next morning is acceptable; reduce load if morning stiffness increases. Hold a support for balance.",
+        "fa": "در تاندینوپاتی آشیل، ناراحتی‌ای که تا صبح روز بعد برطرف شود قابل قبول است؛ اگر خشکی صبحگاهی بیشتر شد بار را کم کنید. برای تعادل به تکیه‌گاه دست بگیرید."
       }
     },
     {
@@ -3121,6 +3321,10 @@
         "whenToStop": "با درد تیز یا سوزشی توقف کنید.",
         "progression": "اضافه کردن کشش ساق و تقویت پا.",
         "regression": "نگه‌داشتن کوتاه‌تر."
+      },
+      "precautions": {
+        "en": "A gentle stretch only. Heel pain with night pain, swelling, numbness or burning needs assessment for other causes.",
+        "fa": "فقط کشش ملایم. درد پاشنه همراه با درد شبانه، تورم، بی‌حسی یا سوزش نیاز به ارزیابی علل دیگر دارد."
       }
     },
     {
@@ -3181,6 +3385,10 @@
         "whenToStop": "با گرفتگی یا درد تیز توقف کنید.",
         "progression": "ایستاده، سپس تک‌پا.",
         "regression": "با کمک دست."
+      },
+      "precautions": {
+        "en": "Low load; cramping is common at first. With diabetes or reduced foot sensation, check the skin of the feet regularly.",
+        "fa": "بار کم دارد؛ گرفتگی عضله در ابتدا شایع است. در دیابت یا کاهش حس پا، پوست پاها را مرتب بررسی کنید."
       }
     },
     {
@@ -3242,6 +3450,10 @@
         "whenToStop": "با درد تیز یا از دست دادن مکرر تعادل توقف کنید.",
         "progression": "دسترسی دورتر یا سطح ناپایدار.",
         "regression": "ایستادن تک‌پا بدون دسترسی."
+      },
+      "precautions": {
+        "en": "Fall risk: practise next to a counter or wall, with supervision if balance is poor. Start with short reach distances.",
+        "fa": "خطر زمین خوردن: کنار کابینت یا دیوار تمرین کنید و اگر تعادل ضعیف است با نظارت. با فاصله دسترسی کوتاه شروع کنید."
       }
     },
     {

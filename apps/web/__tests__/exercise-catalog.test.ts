@@ -72,6 +72,20 @@ describe("expanded exercise library", () => {
     }
   });
 
+  it("gives every exercise clinician-facing precautions in both languages", () => {
+    for (const exercise of exercises) {
+      expect(exercise.precautions?.trim().length ?? 0, exercise.id).toBeGreaterThan(20);
+      expect(localizeExercise(exercise, "fa").precautions, exercise.id).toMatch(persian);
+    }
+  });
+
+  it("warns against below-step loading for insertional Achilles tendinopathy", () => {
+    const heelDrop = exercises.find((exercise) => exercise.id === "ex_eccentric_heel_drop")!;
+    expect(heelDrop.precautions).toMatch(/insertional/i);
+    expect(heelDrop.precautions).toMatch(/floor level/);
+    expect(localizeExercise(heelDrop, "fa").precautions).toMatch(/اینسرشنال/);
+  });
+
   it("builds progression ladders from real exercises", () => {
     const ids = new Set(exercises.map((exercise) => exercise.id));
     for (const ladder of exerciseLadders) {

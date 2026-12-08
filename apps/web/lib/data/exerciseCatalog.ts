@@ -44,7 +44,12 @@ export interface ExerciseLadder {
 
 interface CatalogFile {
   ladders: ExerciseLadder[];
-  legacy: Record<string, { category: ExerciseCategory; defaultDosage: DosageTargets & DosageDetails }>;
+  legacy: Record<string, {
+    category: ExerciseCategory;
+    defaultDosage: DosageTargets & DosageDetails;
+    /** Clinician-facing; not part of the patient content stored in the catalog. */
+    precautions?: Bilingual;
+  }>;
   exercises: CatalogEntry[];
 }
 

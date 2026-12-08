@@ -1,14 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
+import { safeRedirectPath } from "@/lib/http/safeRedirect";
 
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
-  const requestedNext = requestUrl.searchParams.get("next") ?? "/";
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-    ? requestedNext
-    : "/";
+  const next = safeRedirectPath(
+    requestUrl.searchParams.get("next"),
+    requestUrl.origin
+  );
 
   if (!code) {
     return NextResponse.redirect(

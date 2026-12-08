@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { readBoundedJson } from "@/lib/http/boundedBody";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createClient as createServerClient } from "@/utils/supabase/server";
 import { buildTicketAutoReply } from "@/lib/ai/engine";
@@ -50,21 +51,16 @@ export async function POST(req: Request) {
   if (!origin || origin !== requestUrl.origin) {
     return json({ error: "forbidden origin" }, 403);
   }
-  const declaredLength = Number(req.headers.get("content-length") ?? "0");
-  if (
-    !Number.isFinite(declaredLength) ||
-    declaredLength < 0 ||
-    declaredLength > MAX_REQUEST_BYTES
-  ) {
-    return json({ error: "request too large" }, 413);
+  const parsedBody = await readBoundedJson(req, MAX_REQUEST_BYTES);
+  if (!parsedBody.ok) {
+    return parsedBody.reason === "too_large"
+      ? json({ error: "request too large" }, 413)
+      : json({ error: "invalid body" }, 400);
   }
-
-  let body: { ticketId?: unknown };
-  try {
-    body = await req.json();
-  } catch {
+  if (!parsedBody.value || typeof parsedBody.value !== "object") {
     return json({ error: "invalid body" }, 400);
   }
+  const body = parsedBody.value as { ticketId?: unknown };
   const { ticketId } = body;
   if (typeof ticketId !== "string" || !UUID_PATTERN.test(ticketId)) {
     return json({ error: "invalid body" }, 400);

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { createClient as createServerClient } from "@/utils/supabase/server";
+import { readBoundedJson } from "@/lib/http/boundedBody";
 import { detectSafetySignals } from "@/lib/clinical/safety";
 import {
   CLINICAL_DRAFT_PROMPT_VERSION,
@@ -91,26 +92,13 @@ export async function POST(request: Request) {
     return json({ error: "unsupported_media_type" }, 415);
   }
 
-  const declaredLength = request.headers.get("content-length");
-  const contentLength = declaredLength === null ? 0 : Number(declaredLength);
-  if (
-    !Number.isFinite(contentLength) ||
-    contentLength < 0 ||
-    contentLength > MAX_REQUEST_BYTES
-  ) {
-    return json({ error: "request_too_large" }, 413);
+  const bounded = await readBoundedJson(request, MAX_REQUEST_BYTES);
+  if (!bounded.ok) {
+    return bounded.reason === "too_large"
+      ? json({ error: "request_too_large" }, 413)
+      : json({ error: "invalid_body" }, 400);
   }
-
-  let rawBody: unknown;
-  try {
-    const rawText = await request.text();
-    if (new TextEncoder().encode(rawText).byteLength > MAX_REQUEST_BYTES) {
-      return json({ error: "request_too_large" }, 413);
-    }
-    rawBody = JSON.parse(rawText);
-  } catch {
-    return json({ error: "invalid_body" }, 400);
-  }
+  const rawBody = bounded.value;
   const parsedBody = RequestSchema.safeParse(rawBody);
   if (!parsedBody.success) return json({ error: "invalid_body" }, 400);
 

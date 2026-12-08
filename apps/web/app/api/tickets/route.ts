@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { readBoundedJson } from "@/lib/http/boundedBody";
 import { detectSafetySignals } from "@/lib/clinical/safety";
 import { createClient as createServerClient } from "@/utils/supabase/server";
 
@@ -55,21 +56,16 @@ export async function POST(request: Request) {
     return json({ error: "forbidden origin" }, 403);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") ?? "0");
-  if (
-    !Number.isFinite(declaredLength) ||
-    declaredLength < 0 ||
-    declaredLength > MAX_REQUEST_BYTES
-  ) {
-    return json({ error: "request too large" }, 413);
+  const parsedBody = await readBoundedJson(request, MAX_REQUEST_BYTES);
+  if (!parsedBody.ok) {
+    return parsedBody.reason === "too_large"
+      ? json({ error: "request too large" }, 413)
+      : json({ error: "invalid body" }, 400);
   }
-
-  let body: TicketRequestBody;
-  try {
-    body = (await request.json()) as TicketRequestBody;
-  } catch {
+  if (!parsedBody.value || typeof parsedBody.value !== "object") {
     return json({ error: "invalid body" }, 400);
   }
+  const body = parsedBody.value as TicketRequestBody;
 
   const userClient = createServerClient(await cookies());
   const {

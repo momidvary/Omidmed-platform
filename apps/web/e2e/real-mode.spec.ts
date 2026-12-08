@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// The app starts in Persian; these checks read the English copy, so each
+// page opens with English chosen, as a returning English-speaking user would.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("physioai:locale:v1", "en");
+  });
+});
+
 interface Credentials {
   email: string;
   password: string;

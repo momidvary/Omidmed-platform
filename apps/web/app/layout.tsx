@@ -28,7 +28,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${vazirmatn.variable}`}>
+    <html lang="fa" dir="rtl" className={`${inter.variable} ${vazirmatn.variable}`}>
       <body>
         <LocaleProvider>
           <AuthProvider>

@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+// The app starts in Persian; these checks read the English copy, so each
+// page opens with English chosen, as a returning English-speaking user would.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("physioai:locale:v1", "en");
+  });
+});
+
 test("clinician education route stays inside the clinician shell", async ({
   page,
 }) => {
@@ -239,4 +247,41 @@ test("quick visit asks one question at a time and stops on a warning sign", asyn
   await page.getByRole("button", { name: "No", exact: true }).click();
   await expect(page.getByText("Treatment stops here")).toBeVisible();
   await expect(page.getByRole("button", { name: "Confirm and build the program" })).toHaveCount(0);
+});
+
+test.describe("first visit in Persian", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("starts in Persian RTL and the phone menu can switch language", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.removeItem("physioai:locale:v1");
+    });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+    await page.getByRole("button", { name: "باز کردن منو" }).click();
+    const drawer = page.getByRole("dialog");
+    await drawer.getByRole("button", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(
+      drawer.getByRole("button", { name: "English" })
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+test("without an active patient, care tools link to the patient list", async ({
+  page,
+}) => {
+  await page.goto("/treatment-planner");
+  await expect(
+    page.getByText("No active patient", { exact: false })
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Choose a patient" }).click();
+  await expect(page).toHaveURL(/\/patients$/);
+
+  await page.goto("/alerts");
+  await expect(page.getByText("No active patient", { exact: false })).toHaveCount(0);
 });

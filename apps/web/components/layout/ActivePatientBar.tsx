@@ -42,7 +42,16 @@ const text = {
 };
 
 /** Paths where the bar adds nothing (the page itself is about choosing a patient). */
-const hiddenOn = ["/", "/patients", "/settings", "/quick-visit"];
+const hiddenOn = [
+  "/",
+  "/patients",
+  "/settings",
+  "/quick-visit",
+  // Clinic-wide queues: they list many patients, so one "active" patient
+  // would only add noise above them.
+  "/alerts",
+  "/tickets",
+];
 
 /**
  * Shows which patient the clinical tools (planner, protocols, prescription)
@@ -56,14 +65,16 @@ export function ActivePatientBar() {
 
   if (!currentCase) {
     return (
-      <div className="mb-4 flex flex-wrap items-center gap-2 print:hidden rounded-xl border border-dashed border-[var(--color-border)] px-4 py-2 text-xs text-[var(--color-ink-soft)]">
-        <Icon name="users" width={14} height={14} />
-        <span>{t.none}</span>
-        {!isMockMode && (
-          <Link href="/patients" className="font-semibold text-[var(--color-primary-strong)] underline">
+      <div className="mb-4 flex items-start gap-2.5 print:hidden rounded-xl border border-dashed border-[var(--color-border)] px-4 py-2.5 text-xs text-[var(--color-ink-soft)]">
+        <span className="mt-0.5 shrink-0 text-[var(--color-ink-faint)]">
+          <Icon name="users" width={16} height={16} />
+        </span>
+        <p className="min-w-0 flex-1">
+          {t.none}{" "}
+          <Link href="/patients" className="whitespace-nowrap font-semibold text-[var(--color-primary-strong)] underline underline-offset-2">
             {t.choose}
           </Link>
-        )}
+        </p>
       </div>
     );
   }

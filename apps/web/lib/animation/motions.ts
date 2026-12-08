@@ -40,6 +40,8 @@ export interface Motion {
   zoom?: { scale: number; at: Pt };
   /** Scenery: the gym seen from the side (default) or the floor seen from above. */
   backdrop?: "gym" | "floor";
+  /** Draw palms and fingers; arm keys then give the palm angle (c) and finger angle (d). */
+  hands?: boolean;
 }
 
 type PoseInput = Partial<Omit<Pose, "legN" | "legF" | "armN" | "armF">> & {
@@ -165,6 +167,16 @@ const SIDE_PLANK_BASE: Pose = {
   armN: { a: -90, b: 0 }, armF: { a: -40, b: -150 },
   len: { nearForearm: 0.25 },
 };
+
+/** Sitting, leaning on the near forearm along the thigh; the hand is free past the knee. */
+const FOREARM_ON_THIGH = (hand: { c: number; d: number }): PoseInput => ({
+  trunk: 55, neck: 62,
+  armN: { a: -88, b: -2, ...hand },
+  armF: { a: -88, b: -2, c: 0, d: -20 },
+});
+
+/** Close-ups of the fingers draw the hand a little larger. */
+const BIG_HAND = { nearPalm: 1.25, nearFingers: 1.35 };
 
 /* ── Motions ───────────────────────────────────────────────────── */
 
@@ -675,6 +687,183 @@ export const motions: Record<string, Motion> = {
     ],
     track: "hip",
     tempo: 0.45,
+  },
+
+  /* Thoracic spine */
+  ex_thread_needle: {
+    face: -1,
+    keys: [
+      P(QUAD, { armN: { a: -70, b: -40 }, nod: 20 }),
+      P(QUAD, { armN: { a: 100, b: 100 }, nod: -25, neck: 160 }),
+    ],
+    track: "nearWrist",
+    glow: ["trunk"],
+    tempo: 1.5,
+  },
+  ex_thoracic_ext_chair: {
+    keys: [
+      P(SIT, { trunk: 88, neck: 90, pin: { nearWrist: { joint: "head", dx: -9, dy: -3 }, farWrist: { joint: "head", dx: -9, dy: -3 } }, hint: { armN: [1, -1], armF: [1, -1] } }),
+      P(SIT, { trunk: 108, neck: 124, curve: -4, pin: { nearWrist: { joint: "head", dx: -9, dy: -3 }, farWrist: { joint: "head", dx: -9, dy: -3 } }, hint: { armN: [1, -1], armF: [1, -1] } }),
+    ],
+    props: [CHAIR],
+    track: "head",
+    glow: ["trunk"],
+    tempo: 1.4,
+  },
+  ex_foam_roller_ext: {
+    keys: [
+      P(HOOK, { anchor: { joint: "hip", at: [262, LYING] }, trunk: 160, neck: 150, pin: { nearWrist: { joint: "head", dx: 2, dy: -9 }, farWrist: { joint: "head", dx: 2, dy: -9 } }, hint: { armN: [0.3, -1], armF: [0.3, -1] } }),
+      P(HOOK, { anchor: { joint: "hip", at: [262, LYING] }, trunk: 168, neck: 172, curve: -5, pin: { nearWrist: { joint: "head", dx: 2, dy: -9 }, farWrist: { joint: "head", dx: 2, dy: -9 } }, hint: { armN: [0.3, -1], armF: [0.3, -1] } }),
+    ],
+    props: [{ kind: "roll", at: [207, 211], r: 10 }],
+    track: "head",
+    glow: ["trunk"],
+    tempo: 1.5,
+  },
+
+  /* Shoulder */
+  ex_prone_y: {
+    face: -1,
+    keys: [
+      P(PRONE, { armN: { a: 178, b: 178 }, armF: { a: 180, b: 180 } }),
+      P(PRONE, { armN: { a: 164, b: 164 }, armF: { a: 180, b: 180 }, scap: 2 }),
+    ],
+    track: "nearWrist",
+    glow: ["scapula"],
+    tempo: 1.3,
+  },
+
+  /* Elbow and wrist (forearm resting on the thigh, hand past the knee) */
+  ex_wrist_ext_eccentric: {
+    hands: true,
+    keys: [
+      P(SIT, FOREARM_ON_THIGH({ c: 45, d: -55 })),
+      P(SIT, FOREARM_ON_THIGH({ c: -45, d: -145 })),
+    ],
+    props: [CHAIR, { kind: "weight", at: { joint: "nearFingertip" } }],
+    track: "nearKnuckle",
+    glow: ["nearForearm"],
+    zoom: { scale: 2.6, at: [245, 150] },
+    tempo: 1.8,
+  },
+  ex_wrist_flex_eccentric: {
+    hands: true,
+    keys: [
+      P(SIT, FOREARM_ON_THIGH({ c: 45, d: 145 })),
+      P(SIT, FOREARM_ON_THIGH({ c: -45, d: 55 })),
+    ],
+    props: [CHAIR, { kind: "weight", at: { joint: "nearFingertip" } }],
+    track: "nearKnuckle",
+    glow: ["nearForearm"],
+    zoom: { scale: 2.6, at: [245, 150] },
+    tempo: 1.8,
+  },
+  ex_elbow_flex_ext: {
+    hands: true,
+    keys: [
+      P(STAND, { armN: { a: -92, b: -92, c: -92, d: -92 } }),
+      P(STAND, { armN: { a: -95, b: 70, c: 80, d: 85 } }),
+    ],
+    track: "nearWrist",
+    glow: ["nearUpperArm"],
+    zoom: { scale: 1.6, at: [205, 85] },
+    tempo: 1.3,
+  },
+  ex_forearm_rotation: {
+    view: "front",
+    head: "front",
+    hands: true,
+    mode: "cycle",
+    keys: [150, 90, 30].map((c) =>
+      P(STAND_FRONT, { armN: { a: -88, b: -90, c, d: c }, len: { nearFoot: 0.6, farFoot: 0.6, nearForearm: 0.3, nearPalm: 0.3, nearFingers: 2.6 } })
+    ),
+    // Hammer held by the handle: the head is weighted at the far end.
+    props: [{ kind: "stick", from: { joint: "nearWrist" }, to: { joint: "nearFingertip" } }, { kind: "weight", at: { joint: "nearFingertip" } }],
+    glow: ["nearForearm"],
+    zoom: { scale: 2.2, at: [212, 92] },
+    tempo: 1.4,
+  },
+
+  /* Wrist and hand */
+  ex_wrist_flex_ext_arom: {
+    hands: true,
+    mode: "cycle",
+    keys: [
+      P(SIT, FOREARM_ON_THIGH({ c: 55, d: 45 })),
+      P(SIT, FOREARM_ON_THIGH({ c: -55, d: -70 })),
+    ],
+    props: [CHAIR],
+    track: "nearFingertip",
+    glow: ["nearForearm"],
+    zoom: { scale: 2.6, at: [245, 150] },
+    tempo: 1.3,
+  },
+  ex_tendon_glides: {
+    hands: true,
+    keys: [
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: 0 }), len: BIG_HAND }),
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: -90 }), len: BIG_HAND }),
+      P(SIT, { ...FOREARM_ON_THIGH({ c: -10, d: -165 }), len: BIG_HAND }),
+    ],
+    props: [CHAIR],
+    track: "nearFingertip",
+    zoom: { scale: 3.4, at: [258, 152] },
+    tempo: 1.6,
+  },
+  ex_grip_squeeze: {
+    hands: true,
+    keys: [
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: -55 }), len: BIG_HAND }),
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: -125 }), len: BIG_HAND }),
+    ],
+    props: [CHAIR, { kind: "roll", at: [268, 162], r: 6.5 }],
+    glow: ["nearForearm"],
+    zoom: { scale: 3, at: [255, 152] },
+  },
+  ex_wrist_flexor_stretch: {
+    hands: true,
+    keys: [
+      P(STAND, { armN: { a: -2, b: -2, c: 60, d: 60 }, len: { nearUpperArm: 0.9, nearForearm: 0.9 }, pin: { farWrist: { joint: "nearKnuckle", dx: 4, dy: -3 } }, hint: { armF: [0, 1] } }),
+      P(STAND, { armN: { a: -2, b: -2, c: 92, d: 100 }, len: { nearUpperArm: 0.9, nearForearm: 0.9 }, pin: { farWrist: { joint: "nearKnuckle", dx: 4, dy: -3 } }, hint: { armF: [0, 1] } }),
+    ],
+    track: "nearFingertip",
+    glow: ["nearForearm"],
+    zoom: { scale: 1.9, at: [222, 66] },
+    tempo: 1.6,
+  },
+
+  /* Lower limb additions */
+  ex_calf_stretch_wall: {
+    keys: [
+      P(STAND, { root: [209, 136], trunk: 66, neck: 70, pin: { nearAnkle: [245, 217], farAnkle: [150, 217], nearWrist: [286, 74], farWrist: [286, 76] }, hint: { legN: FWD, legF: [-1, 0], armN: [0, 1], armF: [0, 1] }, legF: { c: 0 } }),
+      P(STAND, { root: [214, 139], trunk: 63, neck: 68, pin: { nearAnkle: [245, 217], farAnkle: [150, 217], nearWrist: [286, 74], farWrist: [286, 76] }, hint: { legN: FWD, legF: [-1, 0], armN: [0, 1], armF: [0, 1] }, legF: { c: 0 } }),
+    ],
+    props: [{ kind: "wall", x: 292, side: "right" }],
+    track: "hip",
+    glow: ["farShin"],
+    tempo: 1.6,
+  },
+  ex_hamstring_stretch_strap: {
+    keys: [
+      P(SUPINE, { legN: { a: 48, b: 48, c: 138 }, armN: { a: 55, b: 30 }, armF: { a: 58, b: 32 } }),
+      P(SUPINE, { legN: { a: 74, b: 74, c: 164 }, armN: { a: 70, b: 55 }, armF: { a: 72, b: 57 } }),
+    ],
+    props: [{ kind: "band", from: { joint: "nearWrist" }, to: { joint: "nearToe" } }],
+    track: "nearAnkle",
+    glow: ["nearThigh"],
+    tempo: 1.6,
+  },
+  ex_supine_hip_abduction_slide: {
+    view: "front",
+    head: "front",
+    backdrop: "floor",
+    keys: [
+      P(STAND_FRONT, { pin: { nearAnkle: [212, 217], farAnkle: [190, 217] } }),
+      P(STAND_FRONT, { pin: { nearAnkle: [250, 207], farAnkle: [190, 217] } }),
+    ],
+    track: "nearAnkle",
+    glow: ["nearThigh"],
+    tempo: 1.5,
   },
 };
 

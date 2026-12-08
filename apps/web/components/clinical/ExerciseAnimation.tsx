@@ -69,6 +69,7 @@ const C = {
   box: "#5B6B78", boxTop: "#7D8D99",
   band: "#E4572E", stick: "#B9895A", weight: "#2E4057",
   glow: "#FF7A45", guide: "#0F8F7A", track: "#F08A24", shadow: "#1B2A33",
+  mouth: "#8A4B33", trail: "#0F8F7A",
 };
 
 const fmt = (p: Pt) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
@@ -91,7 +92,24 @@ const SEG_STYLE: Partial<Record<SegName, { width: number; color: string; cover?:
   nearFoot: { width: 8, color: C.shoe },
   nearUpperArm: { width: 10, color: C.skin, cover: { color: C.shirt, to: 0.45, extra: 2 } },
   nearForearm: { width: 9, color: C.skin },
+  farPalm: { width: 7, color: C.skinFar },
+  farFingers: { width: 5, color: C.skinFar },
+  nearPalm: { width: 8, color: C.skin },
+  nearFingers: { width: 5.5, color: C.skin },
 };
+/** Near-side parts get a soft highlight stripe, which reads as a rounded limb. */
+const LIT = new Set<SegName>(["nearThigh", "nearShin", "nearUpperArm", "nearForearm", "nearPalm"]);
+
+/** Offset of a highlight stripe: toward the upper side of the segment. */
+function litOffset(from: Pt, to: Pt, k: number): Pt {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len;
+  let ny = dx / len;
+  if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }
+  return [round2(nx * k), round2(ny * k)];
+}
 /** Outline thickness added around every body part. */
 const RIM = 2.4;
 
@@ -114,6 +132,7 @@ function Backdrop({ scene, ids }: { scene: Scene; ids: Record<string, string> })
   return (
     <g aria-hidden="true">
       <rect x={x0 - 4} y={y0 - 4} width={w + 8} height={pos(FLOOR - y0 + 4)} fill={`url(#${ids.wall})`} />
+      <ellipse cx={round2(x0 + w / 2)} cy={round2(Math.min(FLOOR - 10, y0 + h * 0.55))} rx={round2(w * 0.42)} ry={round2(h * 0.5)} fill={`url(#${ids.spot})`} />
       <rect x={x0 - 4} y={FLOOR} width={w + 8} height={pos(bottom - FLOOR)} fill={`url(#${ids.floor})`} />
       <line x1={x0 - 4} y1={FLOOR} x2={x0 + w + 4} y2={FLOOR} stroke={C.floorLine} strokeWidth={1.2} />
       {scene.mat && (
@@ -218,6 +237,10 @@ function Head({ shape, view }: { shape: Extract<Shape, { kind: "head" }>; view: 
         <polygon points={`${fmt(n1)} ${fmt(tip)} ${fmt(n2)}`} fill={C.skin} />
         <ellipse cx={ear[0]} cy={ear[1]} rx={2.4} ry={3} fill={C.skinShade} />
         <circle cx={at[0] + f[0] * 6 + up[0] * 3.5} cy={at[1] + f[1] * 6 + up[1] * 3.5} r={1.4} fill={C.outline} />
+        <line x1={at[0] + f[0] * 4.5 + up[0] * 6} y1={at[1] + f[1] * 4.5 + up[1] * 6} x2={at[0] + f[0] * 8 + up[0] * 6.2} y2={at[1] + f[1] * 8 + up[1] * 6.2}
+          stroke={C.hair} strokeWidth={1.2} strokeLinecap="round" />
+        <path d={`M${fmt([at[0] + f[0] * 6.5 - up[0] * 3.5, at[1] + f[1] * 6.5 - up[1] * 3.5])} q${round2(f[0] * 2 - up[0] * 1)},${round2(f[1] * 2 - up[1] * 1)} ${round2(f[0] * 3.5)},${round2(f[1] * 3.5)}`}
+          fill="none" stroke={C.mouth} strokeWidth={1.1} strokeLinecap="round" />
       </g>
     );
   }
@@ -236,6 +259,8 @@ function Head({ shape, view }: { shape: Extract<Shape, { kind: "head" }>; view: 
       <circle cx={e1[0]} cy={e1[1]} r={1.5} fill={C.outline} />
       <circle cx={e2[0]} cy={e2[1]} r={1.5} fill={C.outline} />
       <line x1={n1[0]} y1={n1[1]} x2={n2[0]} y2={n2[1]} stroke={C.skinShade} strokeWidth={1.4} strokeLinecap="round" />
+      <path d={`M${fmt(pt(yaw * 8 - 3, -6))} Q${fmt(pt(yaw * 8, -8))} ${fmt(pt(yaw * 8 + 3, -6))}`}
+        fill="none" stroke={C.mouth} strokeWidth={1.1} strokeLinecap="round" />
     </g>
   );
 }
@@ -254,6 +279,11 @@ function Limb({ s }: { s: Extract<Shape, { kind: "line" }> }) {
       {isForearm && <circle cx={s.to[0]} cy={s.to[1]} r={style.width / 2 + 0.8 + RIM / 2} fill={C.outline} />}
       <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
         stroke={style.color} strokeWidth={style.width} strokeLinecap="round" />
+      {LIT.has(s.seg) && (() => {
+        const o = litOffset(s.from, s.to, style.width * 0.22);
+        return <line x1={s.from[0] + o[0]} y1={s.from[1] + o[1]} x2={s.to[0] + o[0]} y2={s.to[1] + o[1]}
+          stroke="#FFFFFF" strokeWidth={round2(style.width * 0.28)} strokeLinecap="round" opacity={0.28} />;
+      })()}
       {isFoot && (
         <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
           stroke={C.sole} strokeWidth={1.4} strokeLinecap="round" opacity={0.55} transform="translate(0 2.6)" />
@@ -282,6 +312,8 @@ function Athlete({ shapes, headView }: { shapes: Shape[]; headView: "side" | "fr
             <g key={i}>
               <path d={d} fill="none" stroke={C.outline} strokeWidth={s.width + 4 + RIM} strokeLinecap="round" />
               <path d={d} fill="none" stroke={C.shirt} strokeWidth={s.width + 4} strokeLinecap="round" />
+              <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={round2((s.width + 4) * 0.22)} strokeLinecap="round" opacity={0.16}
+                transform={(() => { const o = litOffset(s.from, s.to, (s.width + 4) * 0.22); return `translate(${o[0]} ${o[1]})`; })()} />
             </g>
           );
         }
@@ -349,21 +381,38 @@ function Glow({ glow, level, filter }: { glow: GlowShape[]; level: number; filte
   );
 }
 
+/** Faint after-image of the limbs that are moving, a moment behind the figure. */
+function Trail({ scene }: { scene: Scene }) {
+  return (
+    <g aria-hidden="true" opacity={0.2}>
+      {scene.figure.map((s, i) => {
+        if (s.kind !== "line" || s.tone !== "moving" || s.part) return null;
+        if (s.from[0] === s.to[0] && s.from[1] === s.to[1]) return null;
+        const width = SEG_STYLE[s.seg]?.width ?? s.width;
+        return <line key={i} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} stroke={C.trail} strokeWidth={width} strokeLinecap="round" />;
+      })}
+    </g>
+  );
+}
+
 /** One still frame of the coach in the studio; also used for library thumbnails. */
 export function ExerciseFigureSvg({
-  motion, p, alternate = false, glow = 0.5, guide = true, label, className,
+  motion, p, alternate = false, trail, glow = 0.5, guide = true, label, className,
 }: {
   motion: Motion;
   p: number;
   alternate?: boolean;
+  /** Progress a moment earlier; draws a faint after-image of the moving limbs. */
+  trail?: number;
   glow?: number;
   guide?: boolean;
   label?: string;
   className?: string;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const ids = { wall: `w${uid}`, floor: `f${uid}`, blur: `b${uid}` };
+  const ids = { wall: `w${uid}`, floor: `f${uid}`, blur: `b${uid}`, spot: `s${uid}` };
   const scene = buildScene(motion, p, alternate);
+  const echo = trail !== undefined && Math.abs(trail - p) > 0.02 ? buildScene(motion, trail, alternate) : null;
   return (
     <svg
       viewBox={scene.viewBox}
@@ -376,12 +425,14 @@ export function ExerciseFigureSvg({
       <defs>
         <linearGradient id={ids.wall} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.skyTop} /><stop offset="1" stopColor={C.skyBottom} /></linearGradient>
         <linearGradient id={ids.floor} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.floorTop} /><stop offset="1" stopColor={C.floorBottom} /></linearGradient>
+        <radialGradient id={ids.spot}><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.75} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={0} /></radialGradient>
         <filter id={ids.blur} filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000"><feGaussianBlur stdDeviation="2.5" /></filter>
       </defs>
       <Backdrop scene={scene} ids={ids} />
       <Shadow scene={scene} />
       <Props shapes={scene.props} />
       {guide && <Guide scene={scene} />}
+      {echo && <Trail scene={echo} />}
       <Athlete shapes={scene.figure} headView={scene.headView} />
       <Glow glow={scene.glow} level={glow} filter={ids.blur} />
       <Props shapes={scene.dynamic} />
@@ -479,6 +530,10 @@ export function ExerciseAnimation({
 
   if (!motion) return null;
   const frame = frameAt(motion, clock, holdSeconds);
+  const moving = frame.phase === 1 || frame.phase === 3 || frame.phase === -1;
+  const before = moving && clock > 200 ? frameAt(motion, clock - 200, holdSeconds) : null;
+  // The worked muscle "breathes" while the position is held.
+  const glowLevel = frame.phase === 2 ? round2(0.8 + 0.2 * Math.sin(clock / 160)) : frame.p;
   const hold = holdSeconds && holdSeconds > 0 ? holdSeconds : 0;
   const view = motion.head === "top" && motion.backdrop === "floor" ? "top" : motion.view ?? "side";
   const repShown = reps ? ((frame.rep - 1) % reps) + 1 : frame.rep;
@@ -500,7 +555,8 @@ export function ExerciseAnimation({
           motion={motion}
           p={frame.p}
           alternate={frame.alternate}
-          glow={frame.p}
+          trail={before && before.alternate === frame.alternate ? before.p : undefined}
+          glow={glowLevel}
           guide={guide}
           label={t.label(name)}
           className="block aspect-[5/3] h-auto w-full"

@@ -1,7 +1,7 @@
 import raw from "@/lib/data/exerciseLibrary.json";
 import type { DosageDetails, DosageTargets } from "@/lib/clinical/dosage";
 import type { ExerciseFa } from "@/lib/data/exerciseFa";
-import type { BodyRegionId, Difficulty, ExerciseCategory, Stage } from "@/lib/types";
+import type { Difficulty, ExerciseCategory, ExerciseRegionId, Stage } from "@/lib/types";
 
 /*
  * Expanded exercise library (part ب). Content is authored as JSON so the
@@ -23,7 +23,7 @@ export interface LibraryText extends ExerciseFa {
 export interface CatalogEntry {
   id: string;
   review: "approved" | "pending";
-  region: BodyRegionId;
+  region: ExerciseRegionId;
   category: ExerciseCategory;
   difficulty: Difficulty;
   stage: Stage[];

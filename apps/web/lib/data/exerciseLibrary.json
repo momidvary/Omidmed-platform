@@ -109,7 +109,8 @@
         "ex_scap_control",
         "ex_wall_pushup_plus",
         "ex_row_band",
-        "ex_prone_t"
+        "ex_prone_t",
+        "ex_prone_y"
       ]
     },
     {
@@ -150,6 +151,44 @@
         "ex_ankle_balance",
         "ex_balance_reach",
         "ex_hop_progression"
+      ]
+    },
+    {
+      "id": "thoracic_mobility",
+      "label": {
+        "en": "Upper back: mobility",
+        "fa": "ستون پشتی: تحرک"
+      },
+      "steps": [
+        "ex_cat_camel",
+        "ex_thread_needle",
+        "ex_thoracic_ext_chair",
+        "ex_foam_roller_ext"
+      ]
+    },
+    {
+      "id": "forearm_loading",
+      "label": {
+        "en": "Elbow and forearm: loading",
+        "fa": "آرنج و ساعد: بارگذاری"
+      },
+      "steps": [
+        "ex_grip_squeeze",
+        "ex_forearm_rotation",
+        "ex_wrist_ext_eccentric"
+      ]
+    },
+    {
+      "id": "wrist_hand",
+      "label": {
+        "en": "Wrist and hand: movement to strength",
+        "fa": "مچ و دست: از حرکت تا قدرت"
+      },
+      "steps": [
+        "ex_tendon_glides",
+        "ex_wrist_flex_ext_arom",
+        "ex_wrist_flexor_stretch",
+        "ex_grip_squeeze"
       ]
     }
   ],
@@ -3519,6 +3558,993 @@
         "whenToStop": "با درد تیز، خالی کردن پا یا ورم پس از تمرین توقف کنید.",
         "progression": "پرش به جلو و پهلو، سپس پرش برای مسافت.",
         "regression": "فقط پرش دوپا یا بالا رفتن روی پنجه."
+      }
+    },
+    {
+      "id": "ex_thread_needle",
+      "review": "pending",
+      "region": "thoracic",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Mat",
+        "fa": "زیرانداز"
+      },
+      "goal": {
+        "en": "Thoracic rotation mobility",
+        "fa": "تحرک چرخشی ستون پشتی"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 8,
+        "holdSeconds": 3,
+        "painLimit": 3,
+        "side": "both"
+      },
+      "precautions": {
+        "en": "Kneeling loads the wrists and knees; use padding or forearm support if needed. Keep rotation gentle with osteoporosis or a recent rib or spine injury.",
+        "fa": "در حالت چهاردست‌وپا به مچ دست و زانو بار وارد می‌شود؛ در صورت نیاز از زیرانداز نرم یا تکیه روی ساعد استفاده کنید. در پوکی استخوان یا آسیب اخیر دنده یا ستون فقرات، چرخش ملایم باشد."
+      },
+      "en": {
+        "name": "Thread the Needle (Quadruped Thoracic Rotation)",
+        "purpose": "Improve rotation of the upper back while the low back stays steady.",
+        "howTo": [
+          "Start on hands and knees, hands under shoulders and knees under hips.",
+          "Slide one hand under your body toward the other side, letting the shoulder and head follow.",
+          "Then sweep the same arm up toward the ceiling, turning the chest and following the hand with your eyes.",
+          "Move slowly within a comfortable range; keep the hips over the knees."
+        ],
+        "commonMistakes": [
+          "Hips shifting sideways",
+          "Twisting from the low back instead of the upper back",
+          "Rushing the movement"
+        ],
+        "whenToStop": "Stop with sharp pain, or pain or tingling spreading into the arm.",
+        "progression": "Pause for a breath or two at the end position and reach further behind.",
+        "regression": "Smaller range, or rotate sitting on a chair with the arms crossed."
+      },
+      "fa": {
+        "name": "چرخش ستون پشتی در چهاردست‌وپا (نخ کردن سوزن)",
+        "purpose": "بهبود چرخش بالای پشت در حالی که کمر ثابت می‌ماند.",
+        "howTo": [
+          "روی دست‌ها و زانوها قرار بگیرید؛ دست‌ها زیر شانه‌ها و زانوها زیر لگن.",
+          "یک دست را از زیر بدن به سمت طرف دیگر بلغزانید و بگذارید شانه و سر همراهش بروند.",
+          "سپس همان دست را به سمت سقف باز کنید، قفسه سینه را بچرخانید و با چشم دست را دنبال کنید.",
+          "آرام و در دامنه راحت حرکت کنید؛ لگن بالای زانوها بماند."
+        ],
+        "commonMistakes": [
+          "جابه‌جا شدن لگن به پهلو",
+          "چرخاندن کمر به جای بالای پشت",
+          "حرکت با عجله"
+        ],
+        "whenToStop": "با درد تیز، یا درد یا گزگزی که به دست پخش شود، توقف کنید.",
+        "progression": "در انتهای حرکت یک تا دو نفس مکث کنید و دست را بیشتر به عقب ببرید.",
+        "regression": "دامنه کمتر، یا چرخش در حالت نشسته روی صندلی با دست‌های ضربدری روی سینه."
+      }
+    },
+    {
+      "id": "ex_thoracic_ext_chair",
+      "review": "pending",
+      "region": "thoracic",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Chair with a backrest",
+        "fa": "صندلی پشتی‌دار"
+      },
+      "goal": {
+        "en": "Thoracic extension mobility",
+        "fa": "تحرک باز شدن ستون پشتی"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Use a stable chair without wheels. Avoid forced extension with osteoporosis or vertebral fracture risk; neck pain or dizziness when leaning back needs reassessment.",
+        "fa": "از صندلی محکم و بدون چرخ استفاده کنید. در پوکی استخوان یا خطر شکستگی مهره، به زور باز نکنید؛ درد گردن یا سرگیجه هنگام خم شدن به عقب نیاز به ارزیابی دوباره دارد."
+      },
+      "en": {
+        "name": "Seated Thoracic Extension over Chair",
+        "purpose": "Ease stiffness and improve extension of the upper back, for example after long periods of sitting.",
+        "howTo": [
+          "Sit tall on a chair whose backrest reaches the middle of your back.",
+          "Put your hands behind your head with the elbows pointing forward.",
+          "Lean back over the top of the backrest, lifting the chest and keeping the low back still.",
+          "Return to upright and breathe out."
+        ],
+        "commonMistakes": [
+          "Arching the low back instead",
+          "Pulling the head forward with the hands",
+          "Leaning back too far, too fast"
+        ],
+        "whenToStop": "Stop with sharp pain, dizziness, or pain spreading into the arms.",
+        "progression": "Hold the end position for longer, or progress to extension over a foam roller.",
+        "regression": "Smaller range with the arms crossed on the chest."
+      },
+      "fa": {
+        "name": "باز کردن ستون پشتی روی پشتی صندلی",
+        "purpose": "کاهش خشکی و بهبود باز شدن بالای پشت، مثلاً پس از نشستن طولانی.",
+        "howTo": [
+          "صاف روی صندلی‌ای بنشینید که پشتی آن تا وسط پشتتان می‌رسد.",
+          "دست‌ها را پشت سر بگذارید و آرنج‌ها رو به جلو باشند.",
+          "روی لبه بالای پشتی به عقب خم شوید؛ قفسه سینه بالا برود و کمر ثابت بماند.",
+          "صاف برگردید و نفس را بیرون دهید."
+        ],
+        "commonMistakes": [
+          "قوس دادن کمر به جای بالای پشت",
+          "کشیدن سر به جلو با دست‌ها",
+          "خم شدن بیش از حد و سریع به عقب"
+        ],
+        "whenToStop": "با درد تیز، سرگیجه یا درد پخش‌شونده به دست‌ها توقف کنید.",
+        "progression": "مکث طولانی‌تر در انتها، یا پیشرفت به باز کردن روی فوم‌رولر.",
+        "regression": "دامنه کمتر با دست‌های ضربدری روی سینه."
+      }
+    },
+    {
+      "id": "ex_foam_roller_ext",
+      "review": "pending",
+      "region": "thoracic",
+      "category": "mobility",
+      "difficulty": "intermediate",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Foam roller",
+        "fa": "فوم‌رولر"
+      },
+      "goal": {
+        "en": "Thoracic extension mobility",
+        "fa": "تحرک باز شدن ستون پشتی"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 8,
+        "holdSeconds": 3,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Only with clinician clearance for people with osteoporosis, vertebral fracture risk or a recent rib injury. Keep the roller off the lumbar spine and the neck.",
+        "fa": "برای افراد با پوکی استخوان، خطر شکستگی مهره یا آسیب اخیر دنده، فقط با تأیید درمانگر. رولر را زیر کمر یا گردن نگذارید."
+      },
+      "en": {
+        "name": "Thoracic Extension on Foam Roller",
+        "purpose": "Mobilize the upper back into extension, one level at a time.",
+        "howTo": [
+          "Lie on your back with the knees bent and the roller across your upper back, below the shoulder blades.",
+          "Support your head with your hands, elbows pointing up.",
+          "Keep the hips on the floor and let the upper back extend gently over the roller.",
+          "Come back up, move the roller slightly and repeat; do not roll onto the low back."
+        ],
+        "commonMistakes": [
+          "Lifting the hips and arching the low back",
+          "Placing the roller under the low back or neck",
+          "Pulling on the head"
+        ],
+        "whenToStop": "Stop with sharp pain, rib pain, or tingling in the arms.",
+        "progression": "Reach the arms overhead during the extension.",
+        "regression": "Seated thoracic extension over a chair."
+      },
+      "fa": {
+        "name": "باز کردن ستون پشتی روی فوم‌رولر",
+        "purpose": "باز کردن تدریجی بالای پشت، بخش به بخش.",
+        "howTo": [
+          "به پشت دراز بکشید، زانوها خم و فوم‌رولر به‌صورت عرضی زیر بالای پشت، پایین‌تر از کتف‌ها.",
+          "با دست‌ها از سر حمایت کنید؛ آرنج‌ها رو به بالا.",
+          "باسن روی زمین بماند و بگذارید بالای پشت به آرامی روی رولر باز شود.",
+          "برگردید، رولر را کمی جابه‌جا کنید و تکرار کنید؛ رولر را زیر کمر نبرید."
+        ],
+        "commonMistakes": [
+          "بلند کردن باسن و قوس دادن کمر",
+          "گذاشتن رولر زیر کمر یا گردن",
+          "کشیدن سر با دست‌ها"
+        ],
+        "whenToStop": "با درد تیز، درد دنده یا گزگز دست‌ها توقف کنید.",
+        "progression": "باز کردن دست‌ها بالای سر هنگام باز شدن پشت.",
+        "regression": "باز کردن ستون پشتی روی پشتی صندلی."
+      }
+    },
+    {
+      "id": "ex_prone_y",
+      "review": "pending",
+      "region": "shoulder",
+      "category": "strength",
+      "difficulty": "intermediate",
+      "stage": [
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Mat / light weight",
+        "fa": "زیرانداز / وزنه سبک"
+      },
+      "goal": {
+        "en": "Lower trapezius strengthening",
+        "fa": "تقویت ذوزنقه تحتانی"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 10,
+        "holdSeconds": 2,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Overhead positions may provoke symptoms in a painful or unstable shoulder; start below the painful range. Lying face down may not suit neck pain or pregnancy.",
+        "fa": "حالت دست بالای سر ممکن است در شانه دردناک یا ناپایدار علائم را تحریک کند؛ پایین‌تر از دامنه دردناک شروع کنید. دمر خوابیدن ممکن است در گردن‌درد یا بارداری مناسب نباشد."
+      },
+      "en": {
+        "name": "Prone Y Raise",
+        "purpose": "Strengthen the lower trapezius to control the shoulder blade when reaching overhead.",
+        "howTo": [
+          "Lie face down with a small towel under the forehead.",
+          "Reach the arms overhead in a Y shape with the thumbs pointing up.",
+          "Draw the shoulder blades gently down and back, then lift the arms a few centimetres.",
+          "Hold briefly and lower slowly."
+        ],
+        "commonMistakes": [
+          "Shrugging the shoulders toward the ears",
+          "Arching the low back or lifting the head",
+          "Lifting too high with momentum"
+        ],
+        "whenToStop": "Stop with sharp shoulder or neck pain.",
+        "progression": "Add a light weight (0.5–1 kg) or longer holds.",
+        "regression": "Prone T raise, or wall slides."
+      },
+      "fa": {
+        "name": "بالا آوردن دست‌ها به شکل Y (دمر)",
+        "purpose": "تقویت بخش پایینی ذوزنقه برای کنترل کتف هنگام بالا بردن دست.",
+        "howTo": [
+          "دمر دراز بکشید و یک حوله کوچک زیر پیشانی بگذارید.",
+          "دست‌ها را به شکل Y بالای سر قرار دهید؛ شست‌ها رو به بالا.",
+          "کتف‌ها را آرام به پایین و عقب بکشید و دست‌ها را چند سانتی‌متر بالا بیاورید.",
+          "کوتاه نگه دارید و آرام پایین بیاورید."
+        ],
+        "commonMistakes": [
+          "بالا انداختن شانه‌ها به سمت گوش",
+          "قوس دادن کمر یا بلند کردن سر",
+          "بالا بردن زیاد و با تکان"
+        ],
+        "whenToStop": "با درد تیز شانه یا گردن توقف کنید.",
+        "progression": "افزودن وزنه سبک (۰٫۵ تا ۱ کیلوگرم) یا مکث طولانی‌تر.",
+        "regression": "بالا آوردن دست‌ها به شکل T، یا سُر دادن دست‌ها روی دیوار."
+      }
+    },
+    {
+      "id": "ex_wrist_ext_eccentric",
+      "review": "pending",
+      "region": "elbow",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Light dumbbell",
+        "fa": "دمبل سبک"
+      },
+      "goal": {
+        "en": "Wrist extensor tendon loading",
+        "fa": "بارگذاری تاندون بازکننده‌های مچ"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 15,
+        "restSeconds": 60,
+        "painLimit": 4,
+        "tempo": "1-0-4",
+        "loadType": "free_weight"
+      },
+      "precautions": {
+        "en": "Mild discomfort during loading is acceptable if it settles by the next day; reduce load if pain increases. Numbness, weakness or pain spreading from the neck needs assessment for other causes.",
+        "fa": "ناراحتی خفیف هنگام بارگذاری قابل قبول است اگر تا روز بعد برطرف شود؛ اگر درد بیشتر شد بار را کم کنید. بی‌حسی، ضعف یا دردی که از گردن پخش می‌شود نیاز به ارزیابی علل دیگر دارد."
+      },
+      "en": {
+        "name": "Eccentric Wrist Extension",
+        "purpose": "Progressive loading of the wrist extensor tendons for lateral elbow pain (tennis elbow).",
+        "howTo": [
+          "Sit and rest your forearm on your thigh or a table, palm down, with the hand past the edge.",
+          "Use the other hand to help lift the weight so the wrist is bent up.",
+          "Remove the helping hand and lower the weight slowly over about four seconds.",
+          "Help it back up with the other hand and repeat."
+        ],
+        "commonMistakes": [
+          "Dropping the weight quickly",
+          "Lifting the forearm off the support",
+          "Using a weight that is too heavy"
+        ],
+        "whenToStop": "Stop with sharp elbow pain, or if pain is clearly worse the next morning.",
+        "progression": "Increase the weight slowly.",
+        "regression": "Isometric wrist extension: press the back of the hand up into the other hand without moving."
+      },
+      "fa": {
+        "name": "پایین آوردن اکسنتریک مچ (بازکننده‌ها)",
+        "purpose": "بارگذاری تدریجی تاندون‌های بازکننده مچ در درد بیرونی آرنج (آرنج تنیس‌بازان).",
+        "howTo": [
+          "بنشینید و ساعد را روی ران یا میز بگذارید؛ کف دست رو به پایین و دست بیرون از لبه.",
+          "با کمک دست دیگر وزنه را بالا بیاورید تا مچ رو به بالا خم شود.",
+          "دست کمکی را بردارید و وزنه را در حدود چهار ثانیه آرام پایین بیاورید.",
+          "با کمک دست دیگر دوباره بالا بیاورید و تکرار کنید."
+        ],
+        "commonMistakes": [
+          "پایین افتادن سریع وزنه",
+          "بلند شدن ساعد از روی تکیه‌گاه",
+          "استفاده از وزنه خیلی سنگین"
+        ],
+        "whenToStop": "با درد تیز آرنج، یا اگر درد صبح روز بعد به‌وضوح بیشتر شد، توقف کنید.",
+        "progression": "افزایش آهسته وزنه.",
+        "regression": "انقباض ایستای مچ: پشت دست را بدون حرکت به دست دیگر فشار دهید."
+      }
+    },
+    {
+      "id": "ex_wrist_flex_eccentric",
+      "review": "pending",
+      "region": "elbow",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Light dumbbell",
+        "fa": "دمبل سبک"
+      },
+      "goal": {
+        "en": "Wrist flexor tendon loading",
+        "fa": "بارگذاری تاندون خم‌کننده‌های مچ"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 15,
+        "restSeconds": 60,
+        "painLimit": 4,
+        "tempo": "1-0-4",
+        "loadType": "free_weight"
+      },
+      "precautions": {
+        "en": "Mild discomfort during loading is acceptable if it settles by the next day; reduce load if pain increases. Numbness, weakness or pain spreading from the neck needs assessment for other causes. Tingling in the ring and little fingers may come from the ulnar nerve and needs reassessment.",
+        "fa": "ناراحتی خفیف هنگام بارگذاری قابل قبول است اگر تا روز بعد برطرف شود؛ اگر درد بیشتر شد بار را کم کنید. بی‌حسی، ضعف یا دردی که از گردن پخش می‌شود نیاز به ارزیابی علل دیگر دارد. گزگز انگشت حلقه و کوچک ممکن است از عصب اولنار باشد و نیاز به ارزیابی دوباره دارد."
+      },
+      "en": {
+        "name": "Eccentric Wrist Flexion",
+        "purpose": "Progressive loading of the wrist flexor tendons for medial elbow pain (golfer's elbow).",
+        "howTo": [
+          "Sit and rest your forearm on your thigh or a table, palm up, with the hand past the edge.",
+          "Use the other hand to help curl the weight up.",
+          "Remove the helping hand and lower the weight slowly over about four seconds.",
+          "Help it back up with the other hand and repeat."
+        ],
+        "commonMistakes": [
+          "Dropping the weight quickly",
+          "Lifting the forearm off the support",
+          "Using a weight that is too heavy"
+        ],
+        "whenToStop": "Stop with sharp elbow pain, or if pain is clearly worse the next morning.",
+        "progression": "Increase the weight slowly.",
+        "regression": "Isometric wrist flexion: press the palm up into the other hand without moving."
+      },
+      "fa": {
+        "name": "پایین آوردن اکسنتریک مچ (خم‌کننده‌ها)",
+        "purpose": "بارگذاری تدریجی تاندون‌های خم‌کننده مچ در درد داخلی آرنج (آرنج گلف‌بازان).",
+        "howTo": [
+          "بنشینید و ساعد را روی ران یا میز بگذارید؛ کف دست رو به بالا و دست بیرون از لبه.",
+          "با کمک دست دیگر وزنه را بالا بیاورید.",
+          "دست کمکی را بردارید و وزنه را در حدود چهار ثانیه آرام پایین بیاورید.",
+          "با کمک دست دیگر دوباره بالا بیاورید و تکرار کنید."
+        ],
+        "commonMistakes": [
+          "پایین افتادن سریع وزنه",
+          "بلند شدن ساعد از روی تکیه‌گاه",
+          "استفاده از وزنه خیلی سنگین"
+        ],
+        "whenToStop": "با درد تیز آرنج، یا اگر درد صبح روز بعد به‌وضوح بیشتر شد، توقف کنید.",
+        "progression": "افزایش آهسته وزنه.",
+        "regression": "انقباض ایستای مچ: کف دست را بدون حرکت به دست دیگر فشار دهید."
+      }
+    },
+    {
+      "id": "ex_elbow_flex_ext",
+      "review": "pending",
+      "region": "elbow",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "post-op"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Elbow range of motion",
+        "fa": "دامنه حرکتی آرنج"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "painLimit": 3,
+        "timesPerDay": 3
+      },
+      "precautions": {
+        "en": "After an elbow fracture, dislocation or surgery, follow the surgeon's range limits and timing. Avoid forceful passive stretching of a stiff elbow.",
+        "fa": "پس از شکستگی، دررفتگی یا جراحی آرنج، محدودیت دامنه و زمان‌بندی جراح را رعایت کنید. از کشش غیرفعال و پرزور آرنج خشک پرهیز کنید."
+      },
+      "en": {
+        "name": "Active Elbow Bend and Straighten",
+        "purpose": "Restore bending and straightening of the elbow, for example after immobilization.",
+        "howTo": [
+          "Stand or sit with the upper arm relaxed at your side.",
+          "Bend the elbow slowly as far as is comfortable, bringing the hand toward the shoulder.",
+          "Hold briefly, then straighten the elbow fully.",
+          "Keep the shoulder relaxed throughout."
+        ],
+        "commonMistakes": [
+          "Lifting the shoulder or moving the upper arm forward",
+          "Bouncing at the end of range",
+          "Forcing through pain"
+        ],
+        "whenToStop": "Stop with sharp pain, a block to movement, or increasing swelling.",
+        "progression": "Gentle overpressure with the other hand at the end of range, if the clinician agrees.",
+        "regression": "Assisted movement with the other hand, or with the forearm supported on a table."
+      },
+      "fa": {
+        "name": "خم و صاف کردن فعال آرنج",
+        "purpose": "بازگرداندن خم و صاف شدن آرنج، مثلاً بعد از دوره بی‌حرکتی.",
+        "howTo": [
+          "بایستید یا بنشینید؛ بازو شل کنار بدن.",
+          "آرنج را آرام تا جایی که راحت است خم کنید و دست را به سمت شانه بیاورید.",
+          "کوتاه نگه دارید، سپس آرنج را کامل صاف کنید.",
+          "در تمام مدت شانه شل بماند."
+        ],
+        "commonMistakes": [
+          "بالا آوردن شانه یا جلو بردن بازو",
+          "تکان دادن در انتهای دامنه",
+          "ادامه به زور با وجود درد"
+        ],
+        "whenToStop": "با درد تیز، سد حرکتی یا افزایش تورم توقف کنید.",
+        "progression": "فشار ملایم با دست دیگر در انتهای دامنه، با موافقت درمانگر.",
+        "regression": "حرکت با کمک دست دیگر، یا با ساعد تکیه‌داده روی میز."
+      }
+    },
+    {
+      "id": "ex_forearm_rotation",
+      "review": "pending",
+      "region": "elbow",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Hammer or light bar",
+        "fa": "چکش یا میله سبک"
+      },
+      "goal": {
+        "en": "Forearm rotation strength and range",
+        "fa": "قدرت و دامنه چرخش ساعد"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "restSeconds": 60,
+        "painLimit": 3,
+        "tempo": "2-0-2",
+        "loadType": "free_weight"
+      },
+      "precautions": {
+        "en": "After a forearm or wrist fracture, start only when the clinician confirms healing allows rotation. Pain on the little-finger side of the wrist needs reassessment.",
+        "fa": "پس از شکستگی ساعد یا مچ، فقط وقتی شروع کنید که درمانگر تأیید کند ترمیم اجازه چرخش می‌دهد. درد سمت انگشت کوچک مچ نیاز به ارزیابی دوباره دارد."
+      },
+      "en": {
+        "name": "Forearm Rotation with Hammer",
+        "purpose": "Restore turning the palm up and down (supination and pronation) with a light lever.",
+        "howTo": [
+          "Sit or stand with the elbow bent to 90 degrees and tucked against your side.",
+          "Hold a hammer by the handle with the head pointing up.",
+          "Slowly turn the palm down so the hammer tips to one side, then return to upright.",
+          "Turn the palm up so it tips to the other side, then return."
+        ],
+        "commonMistakes": [
+          "Moving the elbow away from the side",
+          "Letting the hammer drop quickly",
+          "Holding far down the handle before you are ready"
+        ],
+        "whenToStop": "Stop with sharp elbow or wrist pain.",
+        "progression": "Hold the handle further from the head to lengthen the lever.",
+        "regression": "Hold closer to the head, or turn the forearm without any weight."
+      },
+      "fa": {
+        "name": "چرخش ساعد با چکش",
+        "purpose": "بازگرداندن چرخش کف دست به بالا و پایین (سوپینیشن و پرونیشن) با یک اهرم سبک.",
+        "howTo": [
+          "بنشینید یا بایستید؛ آرنج ۹۰ درجه خم و چسبیده به پهلو.",
+          "دسته چکش را بگیرید؛ سر چکش رو به بالا.",
+          "آرام کف دست را رو به پایین بچرخانید تا چکش به یک طرف کج شود، سپس به حالت عمودی برگردید.",
+          "کف دست را رو به بالا بچرخانید تا چکش به طرف دیگر کج شود و برگردید."
+        ],
+        "commonMistakes": [
+          "دور شدن آرنج از پهلو",
+          "رها شدن سریع چکش",
+          "گرفتن انتهای دسته پیش از آمادگی"
+        ],
+        "whenToStop": "با درد تیز آرنج یا مچ توقف کنید.",
+        "progression": "دسته را دورتر از سر چکش بگیرید تا اهرم بلندتر شود.",
+        "regression": "دسته را نزدیک سر چکش بگیرید، یا ساعد را بدون وزنه بچرخانید."
+      }
+    },
+    {
+      "id": "ex_wrist_flex_ext_arom",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "post-op"
+      ],
+      "equipment": {
+        "en": "Table or thigh",
+        "fa": "میز یا ران"
+      },
+      "goal": {
+        "en": "Wrist range of motion",
+        "fa": "دامنه حرکتی مچ"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "painLimit": 3,
+        "timesPerDay": 3
+      },
+      "precautions": {
+        "en": "After a fracture or surgery, follow the surgeon's or clinician's timing and range limits. Increasing pain or swelling, or colour or temperature changes in the hand, need prompt review.",
+        "fa": "پس از شکستگی یا جراحی، زمان‌بندی و محدودیت دامنه جراح یا درمانگر را رعایت کنید. افزایش درد یا تورم، یا تغییر رنگ یا دمای دست نیاز به بررسی سریع دارد."
+      },
+      "en": {
+        "name": "Active Wrist Flexion and Extension",
+        "purpose": "Restore bending the wrist up and down, for example after a wrist fracture once the cast is off.",
+        "howTo": [
+          "Rest your forearm on a table or your thigh with the hand past the edge, palm down.",
+          "Slowly lift the hand as far as is comfortable, keeping the fingers relaxed.",
+          "Then let the hand bend down as far as is comfortable.",
+          "Move smoothly; repeat with the palm facing up if instructed."
+        ],
+        "commonMistakes": [
+          "Making a tight fist",
+          "Lifting the forearm off the support",
+          "Pushing into sharp pain"
+        ],
+        "whenToStop": "Stop with sharp pain, increasing swelling, or numbness in the fingers.",
+        "progression": "Gentle overpressure with the other hand, if the clinician agrees.",
+        "regression": "Smaller range, or move the hand with help from the other hand."
+      },
+      "fa": {
+        "name": "خم و باز کردن فعال مچ",
+        "purpose": "بازگرداندن خم شدن مچ به بالا و پایین، مثلاً پس از شکستگی مچ و برداشتن گچ.",
+        "howTo": [
+          "ساعد را روی میز یا ران بگذارید؛ دست بیرون از لبه و کف دست رو به پایین.",
+          "دست را آرام تا جایی که راحت است بالا بیاورید؛ انگشتان شل باشند.",
+          "سپس بگذارید دست تا جایی که راحت است پایین خم شود.",
+          "نرم حرکت کنید؛ در صورت توصیه، با کف دست رو به بالا هم تکرار کنید."
+        ],
+        "commonMistakes": [
+          "مشت کردن محکم دست",
+          "بلند شدن ساعد از روی تکیه‌گاه",
+          "فشار تا حد درد تیز"
+        ],
+        "whenToStop": "با درد تیز، افزایش تورم یا بی‌حسی انگشتان توقف کنید.",
+        "progression": "فشار ملایم با دست دیگر، با موافقت درمانگر.",
+        "regression": "دامنه کمتر، یا حرکت با کمک دست دیگر."
+      }
+    },
+    {
+      "id": "ex_tendon_glides",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic",
+        "post-op"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Finger tendon gliding",
+        "fa": "لغزش تاندون‌های انگشتان"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "painLimit": 3,
+        "timesPerDay": 3
+      },
+      "precautions": {
+        "en": "After a tendon repair, follow the hand surgeon's or hand therapist's protocol exactly; active fist-making may be restricted early. Numbness in the fingers (for example carpal tunnel symptoms) needs assessment.",
+        "fa": "پس از ترمیم تاندون، دقیقاً طبق پروتکل جراح یا درمانگر دست عمل کنید؛ مشت کردن فعال ممکن است در هفته‌های اول ممنوع باشد. بی‌حسی انگشتان (مثلاً علائم تونل کارپ) نیاز به ارزیابی دارد."
+      },
+      "en": {
+        "name": "Finger Tendon Glides",
+        "purpose": "Keep the finger tendons gliding and the fingers moving after a hand or wrist injury.",
+        "howTo": [
+          "Start with the fingers straight.",
+          "Make a hook: bend the fingertips down while the big knuckles stay straight.",
+          "Make a full fist, then a tabletop (big knuckles bent, fingers straight).",
+          "Return to straight fingers between positions; move slowly and hold each one briefly."
+        ],
+        "commonMistakes": [
+          "Moving too fast between positions",
+          "Bending the wrist instead of the fingers",
+          "Skipping the straight position between steps"
+        ],
+        "whenToStop": "Stop with sharp pain, numbness or increasing swelling.",
+        "progression": "Add a light squeeze at the full fist, or more sessions through the day.",
+        "regression": "Help the fingers into each position with the other hand."
+      },
+      "fa": {
+        "name": "تمرین لغزش تاندون انگشتان",
+        "purpose": "حفظ لغزش تاندون‌ها و حرکت انگشتان پس از آسیب دست یا مچ.",
+        "howTo": [
+          "با انگشتان صاف شروع کنید.",
+          "حالت قلاب: نوک انگشتان را خم کنید و بند بزرگ انگشتان صاف بماند.",
+          "مشت کامل، سپس حالت میز (بند بزرگ خم و انگشتان صاف).",
+          "بین هر حالت به انگشتان صاف برگردید؛ آرام حرکت کنید و هر حالت را کوتاه نگه دارید."
+        ],
+        "commonMistakes": [
+          "جابه‌جایی سریع بین حالت‌ها",
+          "خم کردن مچ به جای انگشتان",
+          "برنگشتن به حالت صاف بین مراحل"
+        ],
+        "whenToStop": "با درد تیز، بی‌حسی یا افزایش تورم توقف کنید.",
+        "progression": "فشار ملایم در حالت مشت کامل، یا دفعات بیشتر در طول روز.",
+        "regression": "با دست دیگر به انگشتان برای رفتن به هر حالت کمک کنید."
+      }
+    },
+    {
+      "id": "ex_grip_squeeze",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Soft ball or therapy putty",
+        "fa": "توپ نرم یا خمیر درمانی"
+      },
+      "goal": {
+        "en": "Grip strengthening",
+        "fa": "تقویت قدرت گرفتن"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Pain at the base of the thumb (for example thumb arthritis) may need a modified grip. After a fracture or tendon repair, start resisted grip only when the clinician allows. With high blood pressure, avoid long maximal squeezes.",
+        "fa": "درد قاعده شست (مثلاً آرتروز شست) ممکن است به شیوه گرفتن متفاوت نیاز داشته باشد. پس از شکستگی یا ترمیم تاندون، فشار با مقاومت فقط با اجازه درمانگر. در فشار خون بالا از فشار حداکثری و طولانی پرهیز کنید."
+      },
+      "en": {
+        "name": "Grip Squeeze with Soft Ball",
+        "purpose": "Rebuild grip strength for everyday tasks.",
+        "howTo": [
+          "Rest your forearm on a table or your thigh and hold a soft ball in the hand.",
+          "Squeeze the ball gently with all the fingers.",
+          "Hold, then release slowly.",
+          "Keep the wrist straight and the shoulder relaxed."
+        ],
+        "commonMistakes": [
+          "Squeezing as hard as possible from the start",
+          "Bending the wrist",
+          "Holding the breath"
+        ],
+        "whenToStop": "Stop with sharp pain in the wrist, thumb base or fingers.",
+        "progression": "Firmer ball or putty, or longer holds.",
+        "regression": "Softer ball, or a rolled towel."
+      },
+      "fa": {
+        "name": "فشردن توپ نرم",
+        "purpose": "بازسازی قدرت گرفتن برای کارهای روزمره.",
+        "howTo": [
+          "ساعد را روی میز یا ران بگذارید و توپ نرم را در دست بگیرید.",
+          "توپ را با همه انگشتان آرام فشار دهید.",
+          "نگه دارید و آرام رها کنید.",
+          "مچ صاف و شانه شل بماند."
+        ],
+        "commonMistakes": [
+          "فشار حداکثری از همان ابتدا",
+          "خم کردن مچ",
+          "حبس نفس"
+        ],
+        "whenToStop": "با درد تیز در مچ، قاعده شست یا انگشتان توقف کنید.",
+        "progression": "توپ یا خمیر سفت‌تر، یا مکث طولانی‌تر.",
+        "regression": "توپ نرم‌تر یا حوله لوله‌شده."
+      }
+    },
+    {
+      "id": "ex_wrist_flexor_stretch",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "stretch",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Wrist flexor flexibility",
+        "fa": "انعطاف خم‌کننده‌های مچ"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 1,
+        "holdSeconds": 30,
+        "side": "both"
+      },
+      "precautions": {
+        "en": "Tingling or numbness during the stretch suggests nerve tension (for example carpal tunnel or the median nerve) and needs reassessment. After a wrist fracture, only when the clinician allows.",
+        "fa": "گزگز یا بی‌حسی هنگام کشش ممکن است نشانه کشیدگی عصب (مثلاً تونل کارپ یا عصب مدیان) باشد و نیاز به ارزیابی دوباره دارد. پس از شکستگی مچ فقط با اجازه درمانگر."
+      },
+      "en": {
+        "name": "Wrist Flexor Stretch",
+        "purpose": "Gently stretch the muscles on the palm side of the forearm.",
+        "howTo": [
+          "Hold the arm out in front with the elbow straight and the palm facing forward.",
+          "With the other hand, gently pull the fingers back toward you.",
+          "Feel a mild stretch along the inside of the forearm.",
+          "Hold, then release slowly."
+        ],
+        "commonMistakes": [
+          "Pulling hard into pain",
+          "Bending the elbow",
+          "Bouncing"
+        ],
+        "whenToStop": "Stop with tingling or numbness in the hand, or sharp pain.",
+        "progression": "Longer holds, more often through the day.",
+        "regression": "Stretch with the elbow slightly bent, or with the palm flat on a table."
+      },
+      "fa": {
+        "name": "کشش خم‌کننده‌های مچ",
+        "purpose": "کشش ملایم عضلات سمت کف دست در ساعد.",
+        "howTo": [
+          "دست را با آرنج صاف جلوی بدن بگیرید؛ کف دست رو به جلو.",
+          "با دست دیگر انگشتان را آرام به سمت خودتان بکشید.",
+          "کشش ملایمی در سمت داخل ساعد حس کنید.",
+          "نگه دارید و آرام رها کنید."
+        ],
+        "commonMistakes": [
+          "کشیدن محکم تا حد درد",
+          "خم کردن آرنج",
+          "تکان دادن"
+        ],
+        "whenToStop": "با گزگز یا بی‌حسی دست، یا درد تیز توقف کنید.",
+        "progression": "نگه داشتن طولانی‌تر و دفعات بیشتر در روز.",
+        "regression": "کشش با آرنج کمی خم، یا با کف دست روی میز."
+      }
+    },
+    {
+      "id": "ex_calf_stretch_wall",
+      "review": "pending",
+      "region": "ankle-foot",
+      "category": "stretch",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Wall",
+        "fa": "دیوار"
+      },
+      "goal": {
+        "en": "Calf flexibility",
+        "fa": "انعطاف عضلات ساق"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 1,
+        "holdSeconds": 30,
+        "side": "both"
+      },
+      "precautions": {
+        "en": "For insertional Achilles tendinopathy, avoid strong end-range stretching, which compresses the tendon insertion. New calf pain with swelling or warmth needs urgent medical review.",
+        "fa": "در تاندینوپاتی محل اتصال آشیل، از کشش شدید تا انتهای دامنه پرهیز کنید، چون محل اتصال تاندون را فشرده می‌کند. درد تازه ساق همراه با تورم یا گرمی نیاز به بررسی فوری پزشکی دارد."
+      },
+      "en": {
+        "name": "Standing Calf Stretch at Wall",
+        "purpose": "Stretch the calf (gastrocnemius, with the knee straight) and improve ankle dorsiflexion.",
+        "howTo": [
+          "Stand facing a wall with your hands on it, one foot forward and the other back.",
+          "Keep the back knee straight and the back heel on the floor, toes pointing forward.",
+          "Bend the front knee and move the hips toward the wall until you feel a stretch in the back calf.",
+          "Hold, then switch legs; bend the back knee slightly to stretch the lower calf (soleus)."
+        ],
+        "commonMistakes": [
+          "Back heel lifting off the floor",
+          "Back foot turned outward",
+          "Arching the low back"
+        ],
+        "whenToStop": "Stop with sharp Achilles or heel pain, or calf pain that does not ease.",
+        "progression": "Longer holds, or stretch with the forefoot on a low step.",
+        "regression": "A smaller lean, or a seated stretch with a towel around the foot."
+      },
+      "fa": {
+        "name": "کشش ساق کنار دیوار",
+        "purpose": "کشش عضله ساق (دوقلو، با زانوی صاف) و بهبود خم شدن مچ پا به بالا.",
+        "howTo": [
+          "رو به دیوار بایستید و دست‌ها را روی آن بگذارید؛ یک پا جلو و پای دیگر عقب.",
+          "زانوی پای عقب صاف و پاشنه آن روی زمین بماند؛ انگشتان رو به جلو.",
+          "زانوی جلو را خم کنید و لگن را به سمت دیوار ببرید تا کشش را در ساق پای عقب حس کنید.",
+          "نگه دارید و پا را عوض کنید؛ برای کشش بخش پایینی ساق (سولئوس) زانوی عقب را کمی خم کنید."
+        ],
+        "commonMistakes": [
+          "بلند شدن پاشنه پای عقب",
+          "چرخیدن پای عقب به بیرون",
+          "قوس دادن کمر"
+        ],
+        "whenToStop": "با درد تیز آشیل یا پاشنه، یا درد ساق که آرام نمی‌شود، توقف کنید.",
+        "progression": "نگه داشتن طولانی‌تر، یا کشش با جلوی پا روی یک پله کوتاه.",
+        "regression": "خم شدن کمتر به جلو، یا کشش نشسته با حوله دور پا."
+      }
+    },
+    {
+      "id": "ex_hamstring_stretch_strap",
+      "review": "pending",
+      "region": "hip",
+      "category": "stretch",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Strap or towel",
+        "fa": "بند یا حوله"
+      },
+      "goal": {
+        "en": "Hamstring flexibility",
+        "fa": "انعطاف همسترینگ"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 1,
+        "holdSeconds": 30,
+        "side": "both"
+      },
+      "precautions": {
+        "en": "Leg symptoms during the stretch may reflect nerve sensitivity rather than muscle tightness; reassess if they appear. After hip replacement, follow the surgeon's hip-flexion limits; after a recent hamstring tear, stretch only within the clinician's plan.",
+        "fa": "علائم پا هنگام کشش ممکن است نشانه حساسیت عصب باشد نه سفتی عضله؛ در این صورت دوباره ارزیابی شود. پس از تعویض مفصل لگن، محدودیت خم شدن لگن جراح را رعایت کنید؛ پس از پارگی اخیر همسترینگ فقط طبق برنامه درمانگر کشش دهید."
+      },
+      "en": {
+        "name": "Supine Hamstring Stretch with Strap",
+        "purpose": "Stretch the back of the thigh with the low back supported on the floor.",
+        "howTo": [
+          "Lie on your back with a strap or towel around the sole of one foot.",
+          "Keep the other leg straight on the floor, or bent if that is more comfortable.",
+          "Raise the strapped leg with the knee straight until you feel a stretch behind the thigh.",
+          "Hold, then lower slowly and switch legs."
+        ],
+        "commonMistakes": [
+          "Pulling hard into pain",
+          "Lifting the hips or head off the floor",
+          "Bending the knee of the stretched leg"
+        ],
+        "whenToStop": "Stop if you feel tingling, burning or pain running down the leg.",
+        "progression": "Longer holds, or a slightly higher leg position.",
+        "regression": "Keep the knee slightly bent, or raise the leg less."
+      },
+      "fa": {
+        "name": "کشش همسترینگ به پشت با بند",
+        "purpose": "کشش پشت ران در حالی که کمر روی زمین حمایت می‌شود.",
+        "howTo": [
+          "به پشت دراز بکشید و بند یا حوله را دور کف یک پا بیندازید.",
+          "پای دیگر صاف روی زمین بماند، یا اگر راحت‌تر است خم باشد.",
+          "پای بند‌دار را با زانوی صاف بالا بیاورید تا کشش را پشت ران حس کنید.",
+          "نگه دارید، آرام پایین بیاورید و پا را عوض کنید."
+        ],
+        "commonMistakes": [
+          "کشیدن محکم تا حد درد",
+          "بلند شدن باسن یا سر از زمین",
+          "خم شدن زانوی پای در حال کشش"
+        ],
+        "whenToStop": "اگر گزگز، سوزش یا دردی که به پایین پا می‌رود حس کردید، توقف کنید.",
+        "progression": "نگه داشتن طولانی‌تر یا بالا بردن کمی بیشتر پا.",
+        "regression": "زانو را کمی خم نگه دارید یا پا را کمتر بالا بیاورید."
+      }
+    },
+    {
+      "id": "ex_supine_hip_abduction_slide",
+      "review": "pending",
+      "region": "post-op",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "acute",
+        "post-op"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Hip abduction after surgery",
+        "fa": "دور کردن لگن پس از جراحی"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "painLimit": 3,
+        "timesPerDay": 2
+      },
+      "precautions": {
+        "en": "Follow the surgeon's approach-specific hip precautions and weight-bearing status. If the surgeon has restricted adduction, do not cross the legs or the midline.",
+        "fa": "احتیاط‌های لگن متناسب با نوع جراحی و وضعیت تحمل وزن تعیین‌شده توسط جراح را رعایت کنید. اگر جراح نزدیک کردن پا را محدود کرده، پاها را روی هم نیندازید و از خط وسط عبور نکنید."
+      },
+      "en": {
+        "name": "Supine Hip Abduction Slide",
+        "purpose": "Early hip abductor activation and range, for example after hip replacement or hip fracture surgery.",
+        "howTo": [
+          "Lie on your back with the legs straight and the toes pointing up.",
+          "Tighten the thigh and slide one leg out to the side along the bed.",
+          "Keep the kneecap and toes pointing to the ceiling.",
+          "Slide back toward the middle, without crossing the midline."
+        ],
+        "commonMistakes": [
+          "Rolling the leg outward",
+          "Crossing the midline on the way back",
+          "Lifting the leg instead of sliding it"
+        ],
+        "whenToStop": "Stop with sharp groin or hip pain, a feeling of the hip giving way, or new calf pain or swelling.",
+        "progression": "Side-lying hip abduction, when the surgeon allows.",
+        "regression": "Assisted slide on a towel or sliding board, or with help from a carer."
+      },
+      "fa": {
+        "name": "باز کردن پا به پهلو در حالت خوابیده",
+        "purpose": "فعال‌سازی زودهنگام دورکننده‌های لگن و حفظ دامنه، مثلاً پس از تعویض مفصل لگن یا جراحی شکستگی لگن.",
+        "howTo": [
+          "به پشت دراز بکشید؛ پاها صاف و انگشتان رو به بالا.",
+          "ران را سفت کنید و یک پا را روی تخت به پهلو بلغزانید.",
+          "کشکک و انگشتان پا رو به سقف بمانند.",
+          "به سمت وسط برگردید بدون اینکه از خط وسط بدن عبور کنید."
+        ],
+        "commonMistakes": [
+          "چرخیدن پا به بیرون",
+          "عبور از خط وسط هنگام برگشت",
+          "بلند کردن پا به جای لغزاندن"
+        ],
+        "whenToStop": "با درد تیز کشاله یا لگن، حس در رفتن لگن، یا درد یا تورم تازه ساق توقف کنید.",
+        "progression": "دور کردن پا در حالت به پهلو، با اجازه جراح.",
+        "regression": "لغزاندن با کمک حوله یا تخته لغزنده، یا با کمک همراه."
       }
     }
   ]

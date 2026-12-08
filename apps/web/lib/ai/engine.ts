@@ -15,7 +15,7 @@ import {
 import type { ExerciseFa } from "@/lib/data/exerciseFa";
 import {
   detectSafetySignals,
-  hasClinicalSafetyClearance,
+  hasCaseSafetyClearance,
   safetyFlagLabels,
 } from "@/lib/clinical/safety";
 
@@ -247,9 +247,9 @@ export function buildEducation(c: PatientCase): {
   contact: string[];
   homeAdvice: string[];
 } {
-  if (!hasClinicalSafetyClearance(c.safetyScreen)) {
+  if (!hasCaseSafetyClearance(c)) {
     throw new Error(
-      "Patient advice cannot be generated until the structured safety screen is complete and clear."
+      "Patient advice cannot be generated until the structured safety screen is complete and clear and the case text describes no warning sign."
     );
   }
   const region = c.region ? getRegion(c.region) : undefined;

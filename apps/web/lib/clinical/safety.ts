@@ -1,6 +1,7 @@
 import { redFlags, riskFactorIdSet } from "@/lib/data/redFlags";
 import type {
   CaseSafetyScreen,
+  PatientCase,
   SafetyDisposition,
 } from "@/lib/types";
 
@@ -100,6 +101,9 @@ const signalRules: SignalRule[] = [
       /\b(?:difficulty|trouble)\s+(?:starting|initiating)\s+(?:urination|urine flow|to urinate)\b/i,
       /\b(?:loss|change)\s+of\s+(?:bladder|bowel)\s+control\b|\b(?:urinary|fa?ecal)\s+incontin(?:ence|ance)\b/i,
       /\b(?:saddle|perineal|perianal|genital)\s+(?:ana?esthesia|numbness|sensory loss|loss of sensation)\b/i,
+      /\b(?:lost|losing)\s+(?:my\s+|his\s+|her\s+)?(?:bladder|bowel)\s+control\b/i,
+      /\b(?:lost|losing|loss\s+of|can't|cannot|unable\s+to)\s+control\s+(?:of\s+|over\s+)?(?:my\s+|the\s+|his\s+|her\s+)?(?:bladder|bowels?|urine)\b/i,
+      /\bnumb(?:ness)?\s+(?:between\s+(?:my|the)\s+legs|around\s+(?:my|the)\s+(?:groin|genitals|back\s+passage))\b/i,
       /احتباس\s*ادرار|بند\s*آمدن\s*ادرار/i,
       /(?:نمی|نمي)[\s-]*(?:توانم|تواند).{0,12}ادرار\s*(?:کنم|کند)|قادر\s+نیست.{0,12}ادرار/i,
       /مشکل.{0,15}(?:شروع|آغاز).{0,10}ادرار/i,
@@ -117,7 +121,10 @@ const signalRules: SignalRule[] = [
     patterns: [
       /\bchest\s+(?:pain|pressure|tightness|heaviness)\b|\bcrushing\s+(?:chest\s+)?pain\b/i,
       /\b(?:severe\s+)?shortness\s+of\s+breath\b|\bdyspn(?:ea|oea)\b|\bdifficulty\s+breathing\b/i,
+      /\bshort\s+of\s+breath\b|\bbreathless(?:ness)?\b|\b(?:can't|cannot|can\s+not)\s+(?:catch\s+(?:my|his|her)\s+)?breathe?\b/i,
       /(?:درد|فشار|سنگینی|گرفتگی).{0,12}(?:قفسه\s*)?سینه|فشار\s+روی\s+سینه/i,
+      /سینه\s*(?:ام|م|اش|ش)?\s+(?:\S+\s+){0,3}?(?:درد|تیر\s*می|فشار|سنگین)/i,
+      /نفس\s*تنگی|نفس\s*(?:م)?\s*(?:بند\s*(?:می|آمده|اومده)|کم\s*(?:می|آورده|میارم))/i,
       /تنگی[\s-]*نفس|مشکل.{0,10}(?:نفس|تنفس)|نفس.{0,8}(?:نمی|نمي)[\s-]*رسد/i,
       /(?:ألم|ضغط|ثقل|ضيق).{0,10}(?:في\s+)?الصدر/i,
       /ضيق\s+(?:شديد\s+)?(?:في\s+)?التنفس|صعوبة\s+التنفس/i,
@@ -130,7 +137,9 @@ const signalRules: SignalRule[] = [
       /\b(?:progressive|worsening|increasing)\s+(?:bilateral\s+)?(?:weakness|numbness|neurolog(?:ic|ical)\s+deficit)\b/i,
       /\b(?:bilateral|both)\s+(?:leg|arm|limb)s?\s+weakness.{0,25}\b(?:progressive|worsening|increasing)\b/i,
       /\b(?:weakness|numbness).{0,25}\b(?:both|bilateral)\s+(?:leg|arm|limb)s?\b.{0,20}\b(?:worsening|progressive)\b/i,
+      /\b(?:legs?|arms?|hands?|feet|foot)\s+(?:are\s+|is\s+|keeps?\s+)?(?:getting|becoming|growing)\s+(?:weaker|number|more\s+numb)\b/i,
       /(?:ضعف|بی[\s-]?حسی).{0,25}(?:پیشرونده|رو\s+به\s+(?:افزایش|بدتر)|بدتر\s+می[\s-]?شود)/i,
+      /ضعیف\s*تر\s+(?:شده|می\s*شود|میشه|می\s*شوند)|(?:ضعف|بی[\s-]?حسی).{0,20}(?:بیشتر|زیادتر)\s+(?:شده|می\s*شود|میشه)/i,
       /ضعف.{0,20}(?:هر\s*دو|دو[\s-]*طرفه).{0,16}(?:پا|دست).{0,20}(?:بدتر|پیشرونده|افزایش)/i,
       /(?:ضعف|خدر).{0,25}(?:متزايد|يتفاقم|يزداد)/i,
       /ضعف.{0,20}(?:ثنائي|كلتا\s+الساقين|الساقين).{0,20}(?:متزايد|يتفاقم|يزداد)/i,
@@ -141,6 +150,10 @@ const signalRules: SignalRule[] = [
     disposition: "urgent",
     patterns: [
       /\bfever\s+(?:and|with)\s+(?:chills|rigors)\b|\bhigh\s+fever\b/i,
+      // Fever with musculoskeletal pain is a red flag on its own (rf_fever).
+      /\bfever(?:ish)?\b|\bpyrexi(?:a|al)\b/i,
+      /(?<![\p{L}])تب(?![\p{L}])/iu,
+      /(?<![\p{L}])حمى(?![\p{L}])/iu,
       /\b(?:immunosuppress(?:ed|ion|ive)?|immunocompromised)\b/i,
       /\b(?:chemotherapy|chemo)\b.{0,30}\bfever\b|\bfever\b.{0,30}\b(?:chemotherapy|chemo)\b/i,
       /تب\s*(?:و|همراه)\s*لرز|تب\s+(?:بالا|شدید)/i,
@@ -158,6 +171,9 @@ const signalRules: SignalRule[] = [
       /\b(?:unilateral|one[\s-]?sided|left|right)\s+(?:calf|lower\s+leg).{0,24}\b(?:pain|swelling|swollen|tenderness)\b/i,
       /\b(?:pain|swelling|swollen|tenderness)\b.{0,24}\b(?:unilateral|one[\s-]?sided|left|right)\s+(?:calf|lower\s+leg)\b/i,
       /\b(?:left|right)\s+calf\s+(?:is|became|looks?)\s+(?:swollen|painful|tender)\b/i,
+      /\b(?:swollen|hot|red|warm)\s+(?:and\s+(?:swollen|hot|red|warm|tender|painful)\s+)?calf\b/i,
+      /\bcalf\b.{0,20}\b(?:swollen|swelling)\b.{0,20}\b(?:hot|warm|red|tender|painful)\b/i,
+      /ساق.{0,15}(?:ورم|متورم).{0,25}(?:گرم|داغ|قرمز|حساس)/i,
       /(?:ساق|پشت\s*ساق)\s+(?:راست|چپ).{0,24}(?:ورم|متورم|درد|حساس)/i,
       /(?:ورم|متورم|درد|حساس).{0,24}(?:ساق|پشت\s*ساق)\s+(?:راست|چپ)/i,
       /(?:یک|يك)[\s-]*طرفه.{0,12}(?:ساق|پشت\s*ساق).{0,20}(?:ورم|متورم|درد)|(?:ورم|متورم|درد).{0,20}(?:یک|يك)[\s-]*طرفه.{0,12}(?:ساق|پشت\s*ساق)/i,
@@ -165,6 +181,17 @@ const signalRules: SignalRule[] = [
       /(?:تورم|متورمة|ألم|مؤلمة).{0,24}(?:ربلة|بطة\s+الساق|الساق)\s+(?:اليمنى|اليسرى)/i,
       /(?:أحادي|من\s+جهة\s+واحدة).{0,15}(?:ربلة|بطة\s+الساق).{0,20}(?:تورم|ألم)/i,
       /(?:تورم|ألم).{0,20}(?:أحادي|من\s+جهة\s+واحدة).{0,15}(?:ربلة|بطة\s+الساق)/i,
+    ],
+  },
+  {
+    // Cervical arterial dysfunction / stroke features (rf_cad).
+    id: "neurovascular",
+    disposition: "emergency",
+    patterns: [
+      /\bdouble\s+vision\b|\bdiplopia\b|\bslurred\s+speech\b|\bdysarthria\b|\bdrop\s+attacks?\b/i,
+      /\bfac(?:e|ial)\s+(?:is\s+)?droop(?:ing|y)?\b|\b(?:worst|thunderclap)\s+headache\b/i,
+      /دوبینی|دو\s*تا\s*(?:می|مي)\s*بینم|(?:تکلم|حرف\s*زدن).{0,12}(?:مختل|سخت|نامفهوم)|زبان\s*(?:م)?\s+سنگین|افتادگی\s+(?:صورت|دهان)|بدترین\s+سردرد/i,
+      /ازدواج\s+الرؤية|رؤية\s+مزدوجة|ثقل\s+(?:في\s+)?اللسان|تدلي\s+الوجه|أسوأ\s+صداع/i,
     ],
   },
 ];
@@ -185,6 +212,13 @@ const historicalMarker =
   /\b(?:previously|in\s+the\s+past|used\s+to|last\s+(?:year|month|week))\b|(?:قبلا|قبلاً|در\s+گذشته|سال\s+قبل|ماه\s+قبل)|(?:سابقا|سابقاً|في\s+السابق|الماضي)/i;
 const explicitCurrentAbsence =
   /\b(?:do(?:es)?\s+not\s+(?:have|report|experience)(?:\s+it)?\s+(?:now|currently)|no\s+longer\s+(?:has|have|reports?|experiences?)|not\s+present\s+now|resolved\s+now|gone\s+now)\b|(?:الان|اکنون|در\s+حال\s+حاضر).{0,24}(?:ندار(?:م|د)|نیست|وجود\s+ندارد)|(?:الآن|حاليا|حالياً).{0,24}(?:لا\s+أعاني|لا\s+يوجد|ليس\s+لدي|غير\s+موجود)/i;
+/**
+ * Words that assert a finding. A negation does not reach past one of these,
+ * so "denies leg pain, reports chest pain" or "درد سینه دارد و تب ندارد"
+ * keep the asserted finding.
+ */
+const affirmation =
+  /\b(?:reports?|reported|reporting|has|have|having|complains?|complaining|presents?|presenting|developed|describes?|notes?|now)\b|(?<!\S)(?:دار(?:د|م|ه|ند|یم)|داشت(?:ه|م)?|هست|است|شده|کرده|می\s*کند)(?!\S)|(?:يشكو|لديه|لدي|يعاني|أعاني)(?!\s+من\s+لا)/i;
 const currentContext =
   /\b(?:now|currently|today|new(?:ly)?)\b|(?:الان|اکنون|امروز|جدید)|(?:الآن|حاليا|حالياً|اليوم|جديد)/i;
 
@@ -245,12 +279,18 @@ function isNegated(clause: string, matchIndex: number, matchLength: number): boo
 
   if (priorNegation) {
     const between = before.slice(priorNegation.index + priorNegation[0].length);
-    if (tokenCount(between) <= 6 && !currentContext.test(between)) return true;
+    // "does not have a fever": a verb right after the negation belongs to it.
+    const rest = between.replace(/^\s*(?:have|has|had|having|report|reports|experience|get)\b/i, "");
+    if (tokenCount(between) <= 6 && !currentContext.test(between) && !affirmation.test(rest)) {
+      return true;
+    }
   }
 
   return afterNegations.some((pattern) => {
     const match = pattern.exec(after);
-    return Boolean(match && tokenCount(after.slice(0, match.index)) <= 6);
+    if (!match) return false;
+    const gap = after.slice(0, match.index);
+    return tokenCount(gap) <= 6 && !affirmation.test(gap);
   });
 }
 
@@ -284,5 +324,44 @@ export function detectSafetySignals(text: string): SafetySignal[] {
 
   return [...found.values()].sort(
     (a, b) => dispositionRank[b.disposition] - dispositionRank[a.disposition]
+  );
+}
+
+/** Case fields that describe the current presentation (not past history). */
+type PresentationText = Partial<
+  Pick<PatientCase, "mainComplaint" | "painLocation" | "mechanism" | "aggravating" | "functionalLimitations">
+>;
+
+/**
+ * Warning signals written in the case's current-presentation text. History
+ * and medication fields are left out: they hold risk factors and resolved
+ * events that the structured screen records separately.
+ */
+export function caseTextSafetySignals(patientCase: PresentationText | null | undefined): SafetySignal[] {
+  if (!patientCase) return [];
+  return detectSafetySignals(
+    [
+      patientCase.mainComplaint,
+      patientCase.painLocation,
+      patientCase.mechanism,
+      patientCase.aggravating,
+      patientCase.functionalLimitations,
+    ]
+      .filter(Boolean)
+      .join(". ")
+  );
+}
+
+/**
+ * Clearance for treatment, education and plan workflows: a clear structured
+ * screen, and no warning sign written in the case's own presentation text.
+ * A screen marked clear does not outweigh "chest pain" in the complaint.
+ */
+export function hasCaseSafetyClearance(
+  patientCase: (PresentationText & { safetyScreen?: CaseSafetyScreen }) | null | undefined
+): boolean {
+  return (
+    hasClinicalSafetyClearance(patientCase?.safetyScreen) &&
+    caseTextSafetySignals(patientCase).length === 0
   );
 }

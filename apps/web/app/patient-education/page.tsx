@@ -6,7 +6,7 @@ import { buildEducation, delay } from "@/lib/ai/engine";
 import { buildEducationFa, type EducationHandout } from "@/lib/ai/educationFa";
 import { useText } from "@/lib/i18n/text";
 import { useLocale } from "@/lib/store/LocaleContext";
-import { hasClinicalSafetyClearance } from "@/lib/clinical/safety";
+import { caseTextSafetySignals, hasCaseSafetyClearance } from "@/lib/clinical/safety";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Form";
@@ -36,7 +36,8 @@ export default function PatientEducationPage() {
   const [error, setError] = useState<string | null>(null);
   const generationToken = useRef(0);
 
-  const safetyCleared = hasClinicalSafetyClearance(currentCase?.safetyScreen);
+  const textSignals = caseTextSafetySignals(currentCase);
+  const safetyCleared = hasCaseSafetyClearance(currentCase);
 
   async function generate() {
     if (!currentCase) return;
@@ -166,6 +167,8 @@ export default function PatientEducationPage() {
             <p className="mt-1 text-xs leading-relaxed text-[var(--color-ink-soft)]">
               {safetyCleared
                 ? t.gatePassedBody
+                : textSignals.length > 0 && currentCase.safetyScreen?.disposition === "clear"
+                  ? t.textSignal
                 : t.gateLockedBody(
                     t.disposition[currentCase.safetyScreen?.disposition ?? "not-screened"] ??
                       currentCase.safetyScreen?.disposition ??

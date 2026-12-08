@@ -19,7 +19,7 @@ import type { BodyRegionId } from "@/lib/types";
  * findings record the version they were captured with.
  */
 
-export const KNOWLEDGE_VERSION = "physio-kb-3";
+export const KNOWLEDGE_VERSION = "physio-kb-4";
 
 export type Answer = "yes" | "no" | "unknown";
 export type TestResult = "positive" | "negative" | "equivocal";
@@ -58,6 +58,12 @@ export interface HypothesisRule {
   features: { question: string; when: "yes" | "no"; weight: number }[];
   tests: { test: string; positive: number; negative: number }[];
   age?: { atLeast?: number; below?: number; weight: number }[];
+  /**
+   * Tests that could harm the patient if this hypothesis is true (e.g. a hop
+   * test on a femoral neck stress fracture). They are never suggested while
+   * the hypothesis has any support.
+   */
+  unsafeTests?: string[];
 }
 
 export interface ScreeningRule extends LocalizedText {
@@ -588,6 +594,9 @@ const hip: RegionKnowledge = {
       requiresMedicalReview: true,
       features: [{ question: "h_runner_load", when: "yes", weight: 3 }],
       tests: [{ test: "h_hop_pain", positive: 2, negative: -1 }],
+      // Loading a possible femoral neck stress fracture risks displacement:
+      // stop loading and refer for imaging instead (see screening rule).
+      unsafeTests: ["h_hop_pain"],
     },
   ],
   screeningRules: [
@@ -657,7 +666,9 @@ const ankleFoot: RegionKnowledge = {
       label: { en: "Achilles tendon rupture", fa: "پارگی تاندون آشیل" },
       requiresMedicalReview: true,
       features: [{ question: "a_calf_pop", when: "yes", weight: 3 }],
-      tests: [{ test: "a_thompson", positive: 3, negative: -3 }],
+      // A negative Thompson test does not cancel a typical history: partial
+      // and missed ruptures occur, so a negative result only weakly argues against.
+      tests: [{ test: "a_thompson", positive: 3, negative: -1 }],
     },
     {
       id: "a_plantar_heel",

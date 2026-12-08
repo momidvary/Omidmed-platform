@@ -29,7 +29,8 @@ const WARNING_REGIONS: Record<string, BodyRegionId[]> = {
   rf_ce_bladder: ["low-back", "hip"],
   rf_ce_sexual: ["low-back", "hip"],
   rf_neuro_bilateral: ["low-back", "neck", "shoulder", "hip"],
-  rf_umn: ["neck", "shoulder"],
+  // Myelopathy can present as leg or gait symptoms, so low back and hip too.
+  rf_umn: ["neck", "shoulder", "low-back", "hip"],
   rf_cad: ["neck", "shoulder"],
   rf_gca: ["neck", "shoulder"],
   rf_aaa: ["low-back", "hip"],

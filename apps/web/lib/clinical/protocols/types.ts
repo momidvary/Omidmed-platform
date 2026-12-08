@@ -13,7 +13,7 @@ import type { BodyRegionId } from "@/lib/types";
  * the home-program builder.
  */
 
-export const PROTOCOLS_VERSION = "physio-protocols-3";
+export const PROTOCOLS_VERSION = "physio-protocols-4";
 
 export interface ProtocolPhase {
   id: string;

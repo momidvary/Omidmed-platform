@@ -7,10 +7,10 @@ import { buildScene, round2, type GlowShape, type PropShape, type Scene } from "
 import { cn } from "@/lib/utils";
 
 /*
- * "Coach in the gym" rendering of the shared animation engine: the same
- * keyframes drive every exercise, drawn as an athlete in a gym (or seen from
- * above on the gym floor for rotation exercises). Colours are fixed rather
- * than themed because the stage is its own dark-framed scene.
+ * "Coach in the studio" rendering of the shared animation engine: the same
+ * keyframes drive every exercise, drawn as an outlined athlete on a plain,
+ * light stage (or seen from above on the floor for rotation exercises).
+ * Colours are fixed rather than themed because the stage is its own scene.
  */
 
 type Lang = "fa" | "en";
@@ -52,15 +52,23 @@ const text = {
 
 /* ── Palette ───────────────────────────────────────────────────── */
 
+/*
+ * A calm "studio" look: a light, uncluttered backdrop so the body is the only
+ * thing that reads at a glance, clothes that contrast with skin and floor,
+ * an outline around every limb, and limbs on the far side drawn darker so
+ * left and right never blur together.
+ */
 const C = {
-  skin: "#C08460", skinFar: "#9E6848", hair: "#1E1A17",
-  shirt: "#1F3A34", shorts: "#20242A", shortsFar: "#121418",
-  shoe: "#F4F4F2", shoeFar: "#D2D4D2", shoeEdge: "#C9CCD0",
-  wallTop: "#ECE8E1", wallBottom: "#DCD6CC", wood: "#C49A6C", woodLine: "#B08559",
-  frame: "#2B3035", glassTop: "#FBFDFD", glassBottom: "#D5E5E7", bars: "#B68A5C", rungs: "#CFA779",
-  floorTop: "#4C5157", floorBottom: "#2C3035", floorLine: "#575C62",
-  mat: "#127A66", matEdge: "#0A5446", box: "#3B3F44", boxTop: "#5A6066",
-  band: "#E4572E", glow: "#F08A3C", guide: "#0E7C66", track: "#F2A541",
+  skin: "#D49A74", skinFar: "#A8714F", skinShade: "#B47D5A", hair: "#2B211C",
+  shirt: "#0F8F7A", shirtFar: "#0A6B5B", shorts: "#2E4057", shortsFar: "#1F2C3D",
+  shoe: "#FFFFFF", shoeFar: "#C9D2D6", sole: "#2E4057",
+  outline: "#1B2A33",
+  skyTop: "#F4F8F7", skyBottom: "#E3EEEB", wall: "#E9F1EF",
+  floorTop: "#D3E0DC", floorBottom: "#C2D3CE", floorLine: "#B4C8C2",
+  mat: "#7CC7B6", matEdge: "#4FA893",
+  box: "#5B6B78", boxTop: "#7D8D99",
+  band: "#E4572E", stick: "#B9895A", weight: "#2E4057",
+  glow: "#FF7A45", guide: "#0F8F7A", track: "#F08A24", shadow: "#1B2A33",
 };
 
 const fmt = (p: Pt) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
@@ -72,18 +80,20 @@ const dirR = (deg: number): Pt => {
 const along = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 const SEG_STYLE: Partial<Record<SegName, { width: number; color: string; cover?: { color: string; to: number; extra: number } }>> = {
-  farThigh: { width: 14, color: C.skinFar, cover: { color: C.shortsFar, to: 0.5, extra: 2 } },
+  farThigh: { width: 14, color: C.skinFar, cover: { color: C.shortsFar, to: 0.55, extra: 2 } },
   farShin: { width: 11, color: C.skinFar },
   farFoot: { width: 7, color: C.shoeFar },
-  farUpperArm: { width: 9, color: C.skinFar, cover: { color: C.shirt, to: 0.42, extra: 2 } },
+  farUpperArm: { width: 9, color: C.skinFar, cover: { color: C.shirtFar, to: 0.45, extra: 2 } },
   farForearm: { width: 8, color: C.skinFar },
-  neck: { width: 8, color: C.skin },
-  nearThigh: { width: 15, color: C.skin, cover: { color: C.shorts, to: 0.5, extra: 2 } },
+  neck: { width: 8, color: C.skinShade },
+  nearThigh: { width: 15, color: C.skin, cover: { color: C.shorts, to: 0.55, extra: 2 } },
   nearShin: { width: 12, color: C.skin },
   nearFoot: { width: 8, color: C.shoe },
-  nearUpperArm: { width: 10, color: C.skin, cover: { color: C.shirt, to: 0.42, extra: 2 } },
+  nearUpperArm: { width: 10, color: C.skin, cover: { color: C.shirt, to: 0.45, extra: 2 } },
   nearForearm: { width: 9, color: C.skin },
 };
+/** Outline thickness added around every body part. */
+const RIM = 2.4;
 
 /* ── Scenery ───────────────────────────────────────────────────── */
 
@@ -91,57 +101,53 @@ function Backdrop({ scene, ids }: { scene: Scene; ids: Record<string, string> })
   const [x0, y0, w, h] = scene.box;
   const bottom = y0 + h + 4;
   if (scene.backdrop === "floor") {
-    const lines = Array.from({ length: 8 }, (_, i) => y0 + ((i + 1) * h) / 8);
+    const step = w / 10;
+    const lines = Array.from({ length: 11 }, (_, i) => x0 + i * step);
     return (
       <g aria-hidden="true">
         <rect x={x0 - 4} y={y0 - 4} width={w + 8} height={h + 8} fill={`url(#${ids.floor})`} />
-        {lines.map((y) => <line key={y} x1={x0 - 4} y1={y} x2={x0 + w + 4} y2={y} stroke={C.floorLine} strokeWidth={0.6} />)}
+        {lines.map((x) => <line key={x} x1={x} y1={y0 - 4} x2={x} y2={y0 + h + 4} stroke={C.floorLine} strokeWidth={0.6} opacity={0.6} />)}
       </g>
     );
   }
-  const s = w / 400; // decor scale
   const pos = (v: number) => Math.max(0, v);
-  const barTop = Math.max(y0, FLOOR - 150 * s);
-  const winX = x0 + w * 0.05;
-  const winY = Math.max(y0 + h * 0.06, FLOOR - 190 * s);
-  const winW = 92 * s;
-  const winH = Math.min(84 * s, FLOOR - winY - 40 * s);
-  const barX = x0 + w * 0.62;
-  const panelX = x0 + w * 0.82;
   return (
     <g aria-hidden="true">
-      <rect x={x0 - 4} y={y0 - 4} width={w + 8} height={pos(Math.min(FLOOR, y0 + h) - y0 + 8)} fill={`url(#${ids.wall})`} />
-      <rect x={panelX} y={y0 - 4} width={w * 0.18 + 4} height={pos(Math.min(FLOOR, y0 + h) - y0 + 8)} fill={C.wood} />
-      {[0.2, 0.4, 0.6, 0.8].map((t) => (
-        <line key={t} x1={panelX + w * 0.18 * t} y1={y0 - 4} x2={panelX + w * 0.18 * t} y2={FLOOR} stroke={C.woodLine} strokeWidth={0.8 * s} />
-      ))}
-      {winH > 20 * s && winY + winH < y0 + h && (
-        <>
-          <rect x={winX} y={winY} width={winW} height={winH} rx={2 * s} fill={C.frame} />
-          <rect x={winX + 3 * s} y={winY + 3 * s} width={winW / 2 - 4.5 * s} height={winH - 6 * s} fill={`url(#${ids.glass})`} />
-          <rect x={winX + winW / 2 + 1.5 * s} y={winY + 3 * s} width={winW / 2 - 4.5 * s} height={winH - 6 * s} fill={`url(#${ids.glass})`} />
-        </>
-      )}
-      <rect x={barX} y={barTop} width={3.5 * s} height={pos(FLOOR - barTop)} fill={C.bars} />
-      <rect x={barX + 34 * s} y={barTop} width={3.5 * s} height={pos(FLOOR - barTop)} fill={C.bars} />
-      {Array.from({ length: 6 }, (_, i) => FLOOR - 18 * s - i * 22 * s)
-        .filter((y) => y > y0)
-        .map((y) => <rect key={y} x={barX + 3.5 * s} y={y} width={30.5 * s} height={2.5 * s} fill={C.rungs} />)}
-      <rect x={x0 - 4} y={FLOOR - 1.5} width={w + 8} height={3} fill={C.frame} />
-      <rect x={x0 - 4} y={FLOOR + 1.5} width={w + 8} height={pos(bottom - FLOOR)} fill={`url(#${ids.floor})`} />
-      {[0.35, 0.75].map((t) => (
-        <line key={t} x1={x0 - 4} y1={FLOOR + 1.5 + (bottom - FLOOR) * t} x2={x0 + w + 4} y2={FLOOR + 1.5 + (bottom - FLOOR) * t} stroke={C.floorLine} strokeWidth={0.6} />
-      ))}
+      <rect x={x0 - 4} y={y0 - 4} width={w + 8} height={pos(FLOOR - y0 + 4)} fill={`url(#${ids.wall})`} />
+      <rect x={x0 - 4} y={FLOOR} width={w + 8} height={pos(bottom - FLOOR)} fill={`url(#${ids.floor})`} />
+      <line x1={x0 - 4} y1={FLOOR} x2={x0 + w + 4} y2={FLOOR} stroke={C.floorLine} strokeWidth={1.2} />
       {scene.mat && (
         <>
-          <polygon
-            points={`${scene.mat.x0 + 6},${FLOOR - 2} ${scene.mat.x1 - 6},${FLOOR - 2} ${scene.mat.x1},${FLOOR + 6} ${scene.mat.x0},${FLOOR + 6}`}
-            fill={C.mat}
-          />
-          <rect x={scene.mat.x0} y={FLOOR + 6} width={scene.mat.x1 - scene.mat.x0} height={2} fill={C.matEdge} />
+          <rect x={scene.mat.x0} y={FLOOR - 2} width={scene.mat.x1 - scene.mat.x0} height={6} rx={3} fill={C.mat} />
+          <rect x={scene.mat.x0 + 2} y={FLOOR + 3} width={scene.mat.x1 - scene.mat.x0 - 4} height={1.5} rx={0.75} fill={C.matEdge} />
         </>
       )}
     </g>
+  );
+}
+
+/** Soft contact shadow under whatever touches (or nearly touches) the floor. */
+function Shadow({ scene }: { scene: Scene }) {
+  if (scene.backdrop === "floor") return null;
+  const pts: Pt[] = [];
+  for (const s of scene.figure) {
+    if (s.kind === "head") pts.push(s.at);
+    else pts.push(s.from, s.to);
+  }
+  const low = pts.filter((p) => p[1] > FLOOR - 40);
+  if (low.length === 0) return null;
+  const xs = low.map((p) => p[0]);
+  const lowest = Math.max(...low.map((p) => p[1]));
+  const x0 = Math.min(...xs);
+  const x1 = Math.max(...xs);
+  // Standing on a step or box: the contact is on the prop, not the floor.
+  const onProp = scene.props.some((s) => s.kind === "rect" && s.tone === "prop" && Math.abs(s.y - lowest) < 6 && x1 >= s.x && x0 <= s.x + s.w);
+  if (onProp) return null;
+  const lift = Math.max(0, FLOOR - lowest);
+  const opacity = Math.max(0.08, 0.22 - lift * 0.004);
+  return (
+    <ellipse aria-hidden="true" cx={round2((x0 + x1) / 2)} cy={FLOOR + 1} rx={round2(Math.max(14, (x1 - x0) / 2 + 10))} ry={4.5}
+      fill={C.shadow} opacity={round2(opacity)} />
   );
 }
 
@@ -151,25 +157,25 @@ function Props({ shapes }: { shapes: PropShape[] }) {
       {shapes.map((s, i) => {
         if (s.kind === "rect") {
           if (s.tone === "wall") {
-            return <rect key={i} x={s.x} y={s.y - 400} width={s.w} height={s.h + 400} fill="#D3CCC1" stroke="#B9B1A5" strokeWidth={1} />;
+            return <rect key={i} x={s.x} y={s.y - 400} width={s.w} height={s.h + 400} fill="#CFDCD8" stroke="#A9BDB7" strokeWidth={1} />;
           }
           return (
             <g key={i}>
-              <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={2} fill={C.box} />
-              <rect x={s.x} y={s.y} width={s.w} height={Math.min(4, s.h)} rx={2} fill={C.boxTop} />
+              <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={3} fill={C.box} stroke={C.outline} strokeWidth={1} />
+              <rect x={s.x + 1} y={s.y + 1} width={s.w - 2} height={Math.min(4, s.h - 1)} rx={2} fill={C.boxTop} />
             </g>
           );
         }
         if (s.kind === "circle") {
-          if (s.tone === "weight") return <circle key={i} cx={s.at[0]} cy={s.at[1]} r={s.r} fill="#1C1F23" stroke="#5A6066" strokeWidth={1.5} />;
+          if (s.tone === "weight") return <circle key={i} cx={s.at[0]} cy={s.at[1]} r={s.r} fill={C.weight} stroke={C.outline} strokeWidth={1.2} />;
           return (
             <g key={i}>
-              <circle cx={s.at[0]} cy={s.at[1]} r={s.r} fill={C.mat} />
-              <circle cx={s.at[0]} cy={s.at[1]} r={s.r * 0.45} fill="none" stroke="#3FA48E" strokeWidth={1.2} />
+              <circle cx={s.at[0]} cy={s.at[1]} r={s.r} fill={C.mat} stroke={C.matEdge} strokeWidth={1.2} />
+              <circle cx={s.at[0]} cy={s.at[1]} r={s.r * 0.45} fill="none" stroke="#FFFFFF" strokeWidth={1.2} opacity={0.7} />
             </g>
           );
         }
-        const stroke = s.tone === "band" ? C.band : s.tone === "stick" ? C.bars : C.frame;
+        const stroke = s.tone === "band" ? C.band : s.tone === "stick" ? C.stick : C.box;
         return (
           <line key={i} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
             stroke={stroke} strokeWidth={s.tone === "band" ? 3.5 : s.width} strokeLinecap="round" />
@@ -187,8 +193,9 @@ function Head({ shape, view }: { shape: Extract<Shape, { kind: "head" }>; view: 
     const f = dirR(faceAngle - 90);
     return (
       <g>
-        <circle cx={at[0] + f[0] * (r - 1)} cy={at[1] + f[1] * (r - 1)} r={3.4} fill={C.skin} />
-        <circle cx={at[0]} cy={at[1]} r={r} fill={C.hair} />
+        <circle cx={at[0] + f[0] * (r - 1)} cy={at[1] + f[1] * (r - 1)} r={3.6} fill={C.skin} stroke={C.outline} strokeWidth={1} />
+        <circle cx={at[0]} cy={at[1]} r={r + 0.8} fill={C.outline} />
+        <circle cx={at[0]} cy={at[1]} r={r - 0.4} fill={C.hair} />
       </g>
     );
   }
@@ -196,17 +203,21 @@ function Head({ shape, view }: { shape: Extract<Shape, { kind: "head" }>; view: 
   const up = dirR(faceAngle + 90);
   if (view === "side") {
     const back: Pt = [at[0] - f[0] * 2.5 + up[0] * 2, at[1] - f[1] * 2.5 + up[1] * 2];
-    const tip: Pt = [at[0] + f[0] * (r + 3.5) + up[0] * 1, at[1] + f[1] * (r + 3.5) + up[1] * 1];
+    const tip: Pt = [at[0] + f[0] * (r + 3) + up[0] * 1, at[1] + f[1] * (r + 3) + up[1] * 1];
     const n1: Pt = [at[0] + f[0] * (r - 2) + up[0] * 4, at[1] + f[1] * (r - 2) + up[1] * 4];
     const n2: Pt = [at[0] + f[0] * (r - 2) - up[0] * 2, at[1] + f[1] * (r - 2) - up[1] * 2];
     const ear: Pt = [at[0] - f[0] * 1.5, at[1] - f[1] * 1.5];
+    const face: Pt = [at[0] + f[0] * 1.5, at[1] + f[1] * 1.5];
     return (
       <g>
+        <circle cx={face[0]} cy={face[1]} r={r + RIM / 2} fill={C.outline} />
+        <circle cx={back[0]} cy={back[1]} r={r + 0.5 + RIM / 2} fill={C.outline} />
+        <polygon points={`${fmt(n1)} ${fmt(tip)} ${fmt(n2)}`} fill={C.skin} stroke={C.outline} strokeWidth={RIM} strokeLinejoin="round" />
         <circle cx={back[0]} cy={back[1]} r={r + 0.5} fill={C.hair} />
-        <circle cx={at[0] + f[0] * 1.5} cy={at[1] + f[1] * 1.5} r={r - 0.5} fill={C.skin} />
+        <circle cx={face[0]} cy={face[1]} r={r - 0.5} fill={C.skin} />
         <polygon points={`${fmt(n1)} ${fmt(tip)} ${fmt(n2)}`} fill={C.skin} />
-        <ellipse cx={ear[0]} cy={ear[1]} rx={2.6} ry={3.2} fill="#A86E4C" />
-        <circle cx={at[0] + f[0] * 6 + up[0] * 3.5} cy={at[1] + f[1] * 6 + up[1] * 3.5} r={1.4} fill={C.hair} />
+        <ellipse cx={ear[0]} cy={ear[1]} rx={2.4} ry={3} fill={C.skinShade} />
+        <circle cx={at[0] + f[0] * 6 + up[0] * 3.5} cy={at[1] + f[1] * 6 + up[1] * 3.5} r={1.4} fill={C.outline} />
       </g>
     );
   }
@@ -218,87 +229,127 @@ function Head({ shape, view }: { shape: Extract<Shape, { kind: "head" }>; view: 
   const n2 = pt(yaw * 9, -4);
   return (
     <g>
+      <circle cx={cap[0]} cy={cap[1]} r={r + 0.5 + RIM / 2} fill={C.outline} />
+      <circle cx={at[0]} cy={at[1]} r={r - 0.5 + RIM / 2} fill={C.outline} />
       <circle cx={cap[0]} cy={cap[1]} r={r + 0.5} fill={C.hair} />
-      <circle cx={at[0]} cy={at[1] } r={r - 0.5} fill={C.skin} />
-      <circle cx={e1[0]} cy={e1[1]} r={1.5} fill={C.hair} />
-      <circle cx={e2[0]} cy={e2[1]} r={1.5} fill={C.hair} />
-      <line x1={n1[0]} y1={n1[1]} x2={n2[0]} y2={n2[1]} stroke="#A86E4C" strokeWidth={1.4} strokeLinecap="round" />
+      <circle cx={at[0]} cy={at[1]} r={r - 0.5} fill={C.skin} />
+      <circle cx={e1[0]} cy={e1[1]} r={1.5} fill={C.outline} />
+      <circle cx={e2[0]} cy={e2[1]} r={1.5} fill={C.outline} />
+      <line x1={n1[0]} y1={n1[1]} x2={n2[0]} y2={n2[1]} stroke={C.skinShade} strokeWidth={1.4} strokeLinecap="round" />
+    </g>
+  );
+}
+
+/** One body part, outline first, so overlapping limbs stay distinct. */
+function Limb({ s }: { s: Extract<Shape, { kind: "line" }> }) {
+  const style = SEG_STYLE[s.seg];
+  if (!style) return null;
+  const isFoot = s.seg === "nearFoot" || s.seg === "farFoot";
+  const isForearm = s.seg === "nearForearm" || s.seg === "farForearm";
+  const end = style.cover ? along(s.from, s.to, style.cover.to) : null;
+  return (
+    <g>
+      <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
+        stroke={C.outline} strokeWidth={style.width + RIM} strokeLinecap="round" />
+      {isForearm && <circle cx={s.to[0]} cy={s.to[1]} r={style.width / 2 + 0.8 + RIM / 2} fill={C.outline} />}
+      <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
+        stroke={style.color} strokeWidth={style.width} strokeLinecap="round" />
+      {isFoot && (
+        <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
+          stroke={C.sole} strokeWidth={1.4} strokeLinecap="round" opacity={0.55} transform="translate(0 2.6)" />
+      )}
+      {end && style.cover && (
+        <>
+          <line x1={s.from[0]} y1={s.from[1]} x2={end[0]} y2={end[1]}
+            stroke={C.outline} strokeWidth={style.width + style.cover.extra + RIM} strokeLinecap="round" />
+          <line x1={s.from[0]} y1={s.from[1]} x2={end[0]} y2={end[1]}
+            stroke={style.cover.color} strokeWidth={style.width + style.cover.extra} strokeLinecap="round" />
+        </>
+      )}
+      {isForearm && <circle cx={s.to[0]} cy={s.to[1]} r={style.width / 2 + 0.8} fill={style.color} />}
     </g>
   );
 }
 
 function Athlete({ shapes, headView }: { shapes: Shape[]; headView: "side" | "front" | "top" }) {
   return (
-    <g>
+    <g strokeLinejoin="round">
       {shapes.map((s, i) => {
         if (s.kind === "head") return <Head key={i} shape={s} view={headView} />;
         if (s.kind === "spine") {
+          const d = `M${fmt(s.from)} Q${fmt(s.control)} ${fmt(s.to)}`;
           return (
-            <path key={i} d={`M${fmt(s.from)} Q${fmt(s.control)} ${fmt(s.to)}`} fill="none"
-              stroke={C.shirt} strokeWidth={s.width + 4} strokeLinecap="round" />
+            <g key={i}>
+              <path d={d} fill="none" stroke={C.outline} strokeWidth={s.width + 4 + RIM} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={C.shirt} strokeWidth={s.width + 4} strokeLinecap="round" />
+            </g>
           );
         }
         if (s.from[0] === s.to[0] && s.from[1] === s.to[1]) return null;
         if (s.part) {
+          const color = s.part === "shoulders" ? C.shirt : C.shorts;
           return (
-            <line key={i} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
-              stroke={s.part === "shoulders" ? C.shirt : C.shorts} strokeWidth={s.width + 4} strokeLinecap="round" />
+            <g key={i}>
+              <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} stroke={C.outline} strokeWidth={s.width + 4 + RIM} strokeLinecap="round" />
+              <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} stroke={color} strokeWidth={s.width + 4} strokeLinecap="round" />
+            </g>
           );
         }
-        const style = SEG_STYLE[s.seg];
-        if (!style) return null;
-        const isFoot = s.seg === "nearFoot" || s.seg === "farFoot";
-        const isForearm = s.seg === "nearForearm" || s.seg === "farForearm";
-        return (
-          <g key={i}>
-            <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
-              stroke={style.color} strokeWidth={style.width} strokeLinecap="round" />
-            {isFoot && s.seg === "nearFoot" && (
-              <line x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]}
-                stroke={C.shoeEdge} strokeWidth={1.2} strokeLinecap="round" opacity={0.9} />
-            )}
-            {style.cover && (() => {
-              const end = along(s.from, s.to, style.cover.to);
-              return <line x1={s.from[0]} y1={s.from[1]} x2={end[0]} y2={end[1]}
-                stroke={style.cover.color} strokeWidth={style.width + style.cover.extra} strokeLinecap="round" />;
-            })()}
-            {isForearm && <circle cx={s.to[0]} cy={s.to[1]} r={style.width / 2 + 0.8} fill={style.color} />}
-          </g>
-        );
+        return <Limb key={i} s={s} />;
       })}
     </g>
   );
 }
 
 function Guide({ scene }: { scene: Scene }) {
+  const track = scene.track;
+  let arrow: string | null = null;
+  if (track.length > 2) {
+    // Arrowhead at the end of the path, pointing along the movement.
+    const tip = track[track.length - 1];
+    const from = track[Math.max(0, track.length - 4)];
+    const dx = tip[0] - from[0];
+    const dy = tip[1] - from[1];
+    const len = Math.hypot(dx, dy);
+    if (len > 1) {
+      const ux = dx / len;
+      const uy = dy / len;
+      const a: Pt = [tip[0] - ux * 7 - uy * 4.5, tip[1] - uy * 7 + ux * 4.5];
+      const b: Pt = [tip[0] - ux * 7 + uy * 4.5, tip[1] - uy * 7 - ux * 4.5];
+      arrow = `${fmt(a)} ${fmt(tip)} ${fmt(b)}`;
+    }
+  }
   return (
-    <g aria-hidden="true" opacity={0.85}>
-      {scene.track.length > 1 && (
-        <polyline points={scene.track.map(fmt).join(" ")} fill="none" stroke={C.track}
-          strokeWidth={2.2} strokeDasharray="1 6" strokeLinecap="round" />
+    <g aria-hidden="true">
+      <g opacity={0.55}>
+        {scene.ghost.map((s, i) => {
+          if (s.kind === "head") return <circle key={i} cx={s.at[0]} cy={s.at[1]} r={s.r} fill="none" stroke={C.guide} strokeWidth={1.6} strokeDasharray="3 3" />;
+          if (s.kind === "spine") return <path key={i} d={`M${fmt(s.from)} Q${fmt(s.control)} ${fmt(s.to)}`} fill="none" stroke={C.guide} strokeWidth={1.6} strokeDasharray="3 3" />;
+          if (s.from[0] === s.to[0] && s.from[1] === s.to[1]) return null;
+          return <line key={i} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} stroke={C.guide} strokeWidth={1.6} strokeDasharray="3 3" strokeLinecap="round" />;
+        })}
+      </g>
+      {track.length > 1 && (
+        <polyline points={track.map(fmt).join(" ")} fill="none" stroke={C.track}
+          strokeWidth={2.4} strokeDasharray="0.1 5.5" strokeLinecap="round" />
       )}
-      {scene.ghost.map((s, i) => {
-        if (s.kind === "head") return <circle key={i} cx={s.at[0]} cy={s.at[1]} r={s.r} fill="none" stroke={C.guide} strokeWidth={1.8} strokeDasharray="3 4" />;
-        if (s.kind === "spine") return <path key={i} d={`M${fmt(s.from)} Q${fmt(s.control)} ${fmt(s.to)}`} fill="none" stroke={C.guide} strokeWidth={1.8} strokeDasharray="3 4" />;
-        if (s.from[0] === s.to[0] && s.from[1] === s.to[1]) return null;
-        return <line key={i} x1={s.from[0]} y1={s.from[1]} x2={s.to[0]} y2={s.to[1]} stroke={C.guide} strokeWidth={1.8} strokeDasharray="3 4" strokeLinecap="round" />;
-      })}
+      {arrow && <polyline points={arrow} fill="none" stroke={C.track} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />}
     </g>
   );
 }
 
 function Glow({ glow, level, filter }: { glow: GlowShape[]; level: number; filter: string }) {
   return (
-    <g filter={`url(#${filter})`} aria-hidden="true">
+    <g filter={`url(#${filter})`} aria-hidden="true" style={{ mixBlendMode: "multiply" }}>
       {glow.map((g, i) => (
         <line key={i} x1={g.from[0]} y1={g.from[1]} x2={g.to[0]} y2={g.to[1]}
-          stroke={C.glow} strokeWidth={g.width + 4} strokeLinecap="round" opacity={(0.1 + 0.7 * level).toFixed(2)} />
+          stroke={C.glow} strokeWidth={g.width + 3} strokeLinecap="round" opacity={(0.2 + 0.65 * level).toFixed(2)} />
       ))}
     </g>
   );
 }
 
-/** One still frame of the coach in the gym; also used for library thumbnails. */
+/** One still frame of the coach in the studio; also used for library thumbnails. */
 export function ExerciseFigureSvg({
   motion, p, alternate = false, glow = 0.5, guide = true, label, className,
 }: {
@@ -311,7 +362,7 @@ export function ExerciseFigureSvg({
   className?: string;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const ids = { wall: `w${uid}`, glass: `g${uid}`, floor: `f${uid}`, blur: `b${uid}` };
+  const ids = { wall: `w${uid}`, floor: `f${uid}`, blur: `b${uid}` };
   const scene = buildScene(motion, p, alternate);
   return (
     <svg
@@ -323,12 +374,12 @@ export function ExerciseFigureSvg({
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>
-        <linearGradient id={ids.wall} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.wallTop} /><stop offset="1" stopColor={C.wallBottom} /></linearGradient>
-        <linearGradient id={ids.glass} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.glassTop} /><stop offset="1" stopColor={C.glassBottom} /></linearGradient>
+        <linearGradient id={ids.wall} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.skyTop} /><stop offset="1" stopColor={C.skyBottom} /></linearGradient>
         <linearGradient id={ids.floor} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.floorTop} /><stop offset="1" stopColor={C.floorBottom} /></linearGradient>
-        <filter id={ids.blur} filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000"><feGaussianBlur stdDeviation="3.5" /></filter>
+        <filter id={ids.blur} filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000"><feGaussianBlur stdDeviation="2.5" /></filter>
       </defs>
       <Backdrop scene={scene} ids={ids} />
+      <Shadow scene={scene} />
       <Props shapes={scene.props} />
       {guide && <Guide scene={scene} />}
       <Athlete shapes={scene.figure} headView={scene.headView} />
@@ -444,7 +495,7 @@ export function ExerciseAnimation({
 
   return (
     <div ref={box} className={cn("space-y-3", className)}>
-      <div className="relative overflow-hidden rounded-2xl bg-[#14211D]">
+      <div className="relative overflow-hidden rounded-2xl border border-[#CFDCD8] bg-[#E3EEEB]">
         <ExerciseFigureSvg
           motion={motion}
           p={frame.p}
@@ -454,21 +505,21 @@ export function ExerciseAnimation({
           label={t.label(name)}
           className="block aspect-[5/3] h-auto w-full"
         />
-        <div className="absolute inset-x-2.5 top-2.5 flex gap-1 rounded-full bg-[#14211D]/80 p-1" aria-hidden="true">
+        <div className="absolute inset-x-2.5 top-2.5 flex gap-1 rounded-full bg-white/85 p-1 shadow-sm ring-1 ring-[#1B2A33]/10" aria-hidden="true">
           {chips.map((chip, i) => (
             <span
               key={chip}
               className={cn(
                 "flex-1 truncate rounded-full px-2 py-1 text-center text-xs font-semibold transition-colors sm:text-xs",
-                i === activeChip ? "bg-white text-[#14211D]" : "bg-white/10 text-white"
+                i === activeChip ? "bg-[#0F8F7A] text-white" : "text-[#1B2A33]/70"
               )}
             >
               {chip}
             </span>
           ))}
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20" aria-hidden="true">
-          <div className="h-1 bg-[#F2A541] ltr:origin-left rtl:origin-right" style={{ transform: `scaleX(${frame.progress.toFixed(3)})` }} />
+        <div className="absolute inset-x-0 bottom-0 h-1 bg-[#1B2A33]/10" aria-hidden="true">
+          <div className="h-1 bg-[#F08A24] ltr:origin-left rtl:origin-right" style={{ transform: `scaleX(${frame.progress.toFixed(3)})` }} />
         </div>
       </div>
 
@@ -477,7 +528,7 @@ export function ExerciseAnimation({
           type="button"
           onClick={() => setPlaying((v) => !v)}
           aria-label={playing ? t.pause : t.play}
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#14211D] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1B2A33] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
         >
           {playing ? (
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" /><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" /></svg>
@@ -518,7 +569,7 @@ export function ExerciseAnimation({
           onClick={() => setGuide((v) => !v)}
           className={cn(
             "min-h-11 rounded-xl border px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
-            guide ? "border-[#F2A541] bg-[#FFF4E3] text-[#14211D]" : "border-[var(--color-border)] text-[var(--color-ink-soft)]"
+            guide ? "border-[#F08A24] bg-[#FFF4E3] text-[#1B2A33]" : "border-[var(--color-border)] text-[var(--color-ink-soft)]"
           )}
         >
           {t.guide}

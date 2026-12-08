@@ -337,6 +337,7 @@ export const exercises: Exercise[] = [
       ...exercise,
       category: meta.category,
       defaultDosage: meta.defaultDosage,
+      precautions: meta.precautions?.en,
       review: exerciseFa[exercise.id] ? "approved" : "pending",
     };
   }),

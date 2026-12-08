@@ -1,7 +1,7 @@
 import type { Exercise } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/translations";
 import { describeDosage } from "@/lib/clinical/dosage";
-import { catalogEntry } from "@/lib/data/exerciseCatalog";
+import { catalogEntry, legacyExerciseMeta } from "@/lib/data/exerciseCatalog";
 import { exerciseFa, type ExerciseFa } from "@/lib/data/exerciseFa";
 
 /*
@@ -272,6 +272,6 @@ export function localizeExercise(ex: Exercise, locale: Locale): Exercise {
     whenToStop: fa.whenToStop,
     progression: fa.progression,
     regression: fa.regression,
-    precautions: catalogEntry(ex.id)?.precautions?.fa ?? ex.precautions,
+    precautions: (catalogEntry(ex.id)?.precautions ?? legacyExerciseMeta[ex.id]?.precautions)?.fa ?? ex.precautions,
   };
 }

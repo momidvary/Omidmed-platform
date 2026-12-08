@@ -150,7 +150,7 @@ function fittedViewBox(motion: Motion): string {
   let x0 = Math.min(...xs) - pad;
   let x1 = Math.max(...xs) + pad;
   let y0 = Math.min(...ys) - pad;
-  const y1 = FLOOR + 26;
+  const y1 = FLOOR + 20;
   let w = x1 - x0;
   let h = y1 - y0;
   const ratio = VIEW_W / VIEW_H;

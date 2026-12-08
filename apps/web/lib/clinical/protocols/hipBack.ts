@@ -1,5 +1,5 @@
 import { HOOS, IHOT_HAGOS, NPRS, OARSI_TESTS, ODI, PSFS, STARTBACK } from "@/lib/clinical/protocols/outcomes";
-import { L, type Protocol } from "@/lib/clinical/protocols/types";
+import { L, R, type Protocol } from "@/lib/clinical/protocols/types";
 
 export const hipProtocols: Protocol[] = [
   {
@@ -51,9 +51,9 @@ export const hipProtocols: Protocol[] = [
     outcomes: [NPRS, HOOS, OARSI_TESTS],
     watchFor: [L("Night pain, fever or rapid loss of function", "درد شبانه، تب یا افت سریع عملکرد"), L("Groin pain on loading in a runner (exclude stress fracture)", "درد کشاله با بارگذاری در دونده (رد شکستگی استرسی)")],
     references: [
-      "Koc TA Jr, et al. Hip Pain and Mobility Deficits—Hip Osteoarthritis: Revision 2025. J Orthop Sports Phys Ther. 2025;55(11):CPG1–CPG31.",
-      "NICE. Osteoarthritis in over 16s: diagnosis and management (NG226). National Institute for Health and Care Excellence; 2022.",
-      "Bannuru RR, et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578–1589.",
+      R("Koc TA Jr, et al. Hip Pain and Mobility Deficits—Hip Osteoarthritis: Revision 2025. J Orthop Sports Phys Ther. 2025;55(11):CPG1–CPG31.", { pmid: "41165671", doi: "10.2519/jospt.2025.0301" }),
+      R("NICE. Osteoarthritis in over 16s: diagnosis and management (NG226). National Institute for Health and Care Excellence; 2022.", { url: "https://www.nice.org.uk/guidance/ng226" }),
+      R("Bannuru RR, et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578–1589.", { pmid: "31278997", doi: "10.1016/j.joca.2019.06.011" }),
     ],
   },
   {
@@ -102,8 +102,8 @@ export const hipProtocols: Protocol[] = [
     outcomes: [NPRS, PSFS],
     watchFor: [L("Severe night pain or swelling over the trochanter", "درد شدید شبانه یا ورم روی تروکانتر")],
     references: [
-      "Mellor R, et al. Education plus exercise versus corticosteroid injection use versus a wait and see approach on global outcome and pain from gluteal tendinopathy: prospective, single blinded, randomised clinical trial. BMJ. 2018;361:k1662.",
-      "Grimaldi A, et al. Gluteal Tendinopathy: A Review of Mechanisms, Assessment and Management. Sports Med. 2015;45(8):1107–1119.",
+      R("Mellor R, et al. Education plus exercise versus corticosteroid injection use versus a wait and see approach on global outcome and pain from gluteal tendinopathy: prospective, single blinded, randomised clinical trial. BMJ. 2018;361:k1662.", { pmid: "29720374", doi: "10.1136/bmj.k1662" }),
+      R("Grimaldi A, et al. Gluteal Tendinopathy: A Review of Mechanisms, Assessment and Management. Sports Med. 2015;45(8):1107–1119.", { pmid: "25969366", doi: "10.1007/s40279-015-0336-5" }),
     ],
   },
   {
@@ -151,9 +151,9 @@ export const hipProtocols: Protocol[] = [
     outcomes: [NPRS, IHOT_HAGOS, PSFS],
     watchFor: [L("Mechanical locking or no improvement after 3 months: orthopaedic opinion", "قفل مکانیکی یا عدم بهبود پس از ۳ ماه: نظر ارتوپد")],
     references: [
-      "Enseki KR, et al. Hip Pain and Movement Dysfunction Associated With Nonarthritic Hip Joint Pain: A Revision. J Orthop Sports Phys Ther. 2023;53(7):CPG1–CPG70.",
-      "Griffin DR, et al. The 2016 Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement. Br J Sports Med. 2016;50(19):1169–1176.",
-      "Kemp JL, et al. Physiotherapist-led treatment for young to middle-aged active adults with hip-related pain: consensus recommendations from the International Hip-related Pain Research Network, Zurich 2018. Br J Sports Med. 2020;54(9):504–511.",
+      R("Enseki KR, et al. Hip Pain and Movement Dysfunction Associated With Nonarthritic Hip Joint Pain: A Revision. J Orthop Sports Phys Ther. 2023;53(7):CPG1–CPG70.", { pmid: "37383013", doi: "10.2519/jospt.2023.0302" }),
+      R("Griffin DR, et al. The 2016 Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement. Br J Sports Med. 2016;50(19):1169–1176.", { pmid: "27629403", doi: "10.1136/bjsports-2016-096743" }),
+      R("Kemp JL, et al. Physiotherapist-led treatment for young to middle-aged active adults with hip-related pain: consensus recommendations from the International Hip-related Pain Research Network, Zurich 2018. Br J Sports Med. 2020;54(9):504–511.", { pmid: "31732651", doi: "10.1136/bjsports-2019-101458" }),
     ],
   },
 ];
@@ -212,10 +212,10 @@ export const lowBackProtocols: Protocol[] = [
       L("Progressive neurological deficit, unexplained weight loss, fever or history of cancer", "نقص عصبی پیشرونده، کاهش وزن بی‌دلیل، تب یا سابقه سرطان"),
     ],
     references: [
-      "NICE. Low back pain and sciatica in over 16s: assessment and management (NG59). National Institute for Health and Care Excellence; 2016 (updated 2020).",
-      "George SZ, et al. Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1–CPG60.",
-      "World Health Organization. WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings. Geneva: WHO; 2023.",
-      "Hill JC, et al. Comparison of stratified primary care management for low back pain with current best practice (STarT Back): a randomised controlled trial. Lancet. 2011;378(9802):1560–1571.",
+      R("NICE. Low back pain and sciatica in over 16s: assessment and management (NG59). National Institute for Health and Care Excellence; 2016 (updated 2020).", { url: "https://www.nice.org.uk/guidance/ng59" }),
+      R("George SZ, et al. Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1–CPG60.", { pmid: "34719942", doi: "10.2519/jospt.2021.0304" }),
+      R("World Health Organization. WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings. Geneva: WHO; 2023.", { url: "https://www.who.int/publications/i/item/9789240081789" }),
+      R("Hill JC, et al. Comparison of stratified primary care management for low back pain with current best practice (STarT Back): a randomised controlled trial. Lancet. 2011;378(9802):1560–1571.", { pmid: "21963002", doi: "10.1016/S0140-6736(11)60937-9" }),
     ],
   },
   {
@@ -268,8 +268,8 @@ export const lowBackProtocols: Protocol[] = [
       L("Severe pain not settling after 6–12 weeks: specialist opinion", "درد شدید که پس از ۶ تا ۱۲ هفته آرام نشود: نظر متخصص"),
     ],
     references: [
-      "NICE. Low back pain and sciatica in over 16s: assessment and management (NG59). National Institute for Health and Care Excellence; 2016 (updated 2020).",
-      "George SZ, et al. Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1–CPG60.",
+      R("NICE. Low back pain and sciatica in over 16s: assessment and management (NG59). National Institute for Health and Care Excellence; 2016 (updated 2020).", { url: "https://www.nice.org.uk/guidance/ng59" }),
+      R("George SZ, et al. Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1–CPG60.", { pmid: "34719942", doi: "10.2519/jospt.2021.0304" }),
     ],
   },
   {
@@ -320,9 +320,9 @@ export const lowBackProtocols: Protocol[] = [
       L("Calf pain on walking relieved by standing still (exclude vascular claudication)", "درد ساق با راه رفتن که با ایستادن آرام می‌شود (رد لنگش عروقی)"),
     ],
     references: [
-      "Bussières A, et al. Non-surgical interventions for lumbar spinal stenosis leading to neurogenic claudication: a clinical practice guideline. J Pain. 2021;22(9):1015–1039.",
-      "Delitto A, et al. Surgery Versus Nonsurgical Treatment of Lumbar Spinal Stenosis: A Randomized Trial. Ann Intern Med. 2015;162(7):465–473.",
-      "Schneider MJ, et al. Comparative Clinical Effectiveness of Nonsurgical Treatment Methods in Patients With Lumbar Spinal Stenosis: A Randomized Clinical Trial. JAMA Netw Open. 2019;2(1):e186828.",
+      R("Bussières A, et al. Non-surgical interventions for lumbar spinal stenosis leading to neurogenic claudication: a clinical practice guideline. J Pain. 2021;22(9):1015–1039.", { pmid: "33857615", doi: "10.1016/j.jpain.2021.03.147" }),
+      R("Delitto A, et al. Surgery Versus Nonsurgical Treatment of Lumbar Spinal Stenosis: A Randomized Trial. Ann Intern Med. 2015;162(7):465–473.", { pmid: "25844995", doi: "10.7326/M14-1420" }),
+      R("Schneider MJ, et al. Comparative Clinical Effectiveness of Nonsurgical Treatment Methods in Patients With Lumbar Spinal Stenosis: A Randomized Clinical Trial. JAMA Netw Open. 2019;2(1):e186828.", { pmid: "30646197", doi: "10.1001/jamanetworkopen.2018.6828" }),
     ],
   },
 ];

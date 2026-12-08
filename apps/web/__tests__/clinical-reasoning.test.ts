@@ -174,6 +174,33 @@ describe("hypothesis ranking", () => {
     );
   });
 
+  it("ranks the expanded hip and ankle hypotheses on their typical findings", () => {
+    const groin = rankHypotheses(
+      "hip",
+      findings({ h_groin: "yes", h_kick_change_direction: "yes" }, { h_adductor_palpation: "positive", h_adductor_resisted: "positive" }),
+      25
+    )!;
+    expect(groin.hypotheses[0].id).toBe("h_adductor");
+    const hamstring = rankHypotheses(
+      "hip",
+      findings({ h_posterior_thigh_sudden: "yes" }, { h_hamstring_palpation: "positive", h_hamstring_resisted: "positive" }),
+      24
+    )!;
+    expect(hamstring.hypotheses[0].id).toBe("h_hamstring");
+    const insertional = rankHypotheses(
+      "ankle-foot",
+      findings({ a_achilles_load: "yes", a_posterior_heel: "yes" }, { a_insertion_palpation: "positive", a_achilles_palpation: "negative" }),
+      45
+    )!;
+    expect(insertional.hypotheses[0].id).toBe("a_achilles_insertional");
+    const midportion = rankHypotheses(
+      "ankle-foot",
+      findings({ a_achilles_load: "yes" }, { a_achilles_palpation: "positive", a_insertion_palpation: "negative" }),
+      45
+    )!;
+    expect(midportion.hypotheses[0].id).toBe("a_achilles_tendinopathy");
+  });
+
   it("maps scores to support levels", () => {
     expect(supportLevel(5)).toBe("stronger");
     expect(supportLevel(2)).toBe("some");

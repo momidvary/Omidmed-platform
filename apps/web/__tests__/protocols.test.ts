@@ -63,7 +63,15 @@ describe("condition protocols", () => {
       expect(protocol.outcomes.length, protocol.id).toBeGreaterThanOrEqual(2);
       expect(protocol.watchFor.length, protocol.id).toBeGreaterThan(0);
       expect(protocol.references.length, protocol.id).toBeGreaterThan(0);
-      for (const reference of protocol.references) expect(reference).toMatch(/(19|20)\d\d/);
+      for (const reference of protocol.references) {
+        expect(reference.citation).toMatch(/(19|20)\d\d/);
+        // Every reference is traceable: a PubMed id, or a publisher URL for
+        // guidelines outside PubMed (NICE, WHO).
+        expect(reference.pmid || reference.url, reference.citation).toBeTruthy();
+        if (reference.pmid) expect(reference.pmid).toMatch(/^\d{7,8}$/);
+        if (reference.doi) expect(reference.doi).toMatch(/^10\.\d{4,9}\/\S+$/);
+        if (reference.url) expect(reference.url).toMatch(/^https:\/\/(www\.)?(nice\.org\.uk|who\.int)\//);
+      }
       const texts = [
         protocol.title, protocol.summary, ...protocol.principles, ...protocol.watchFor,
         ...protocol.outcomes.map((o) => o.detail),
@@ -81,6 +89,35 @@ describe("condition protocols", () => {
     expect(protocolForHypothesis("n_wad")?.id).toBe("neck_mechanical");
     expect(protocolsUsingExercise("ex_eccentric_heel_drop").map((p) => p.id)).toContain("achilles_tendinopathy");
     expect(protocolById("missing")).toBeUndefined();
+  });
+
+  it("cover the expanded outpatient conditions, each linked to its hypothesis", () => {
+    const expected: Record<string, string> = {
+      rc_tear_nonop: "s_cuff_tear",
+      shoulder_instability: "s_instability",
+      acj_injury: "s_acj",
+      adductor_groin: "h_adductor",
+      hamstring_strain: "h_hamstring",
+      syndesmosis_sprain: "a_syndesmosis",
+      achilles_insertional: "a_achilles_insertional",
+    };
+    for (const [id, hypothesis] of Object.entries(expected)) {
+      expect(protocolForHypothesis(hypothesis)?.id, hypothesis).toBe(id);
+    }
+  });
+
+  it("never load insertional Achilles tendinopathy into dorsiflexion off a step", () => {
+    const insertional = protocolById("achilles_insertional")!;
+    for (const phase of insertional.phases) expect(phase.exercises).not.toContain("ex_eccentric_heel_drop");
+  });
+
+  it("cite the same PMID with the same DOI everywhere", () => {
+    const doiByPmid = new Map<string, string | undefined>();
+    for (const reference of protocols.flatMap((p) => p.references)) {
+      if (!reference.pmid) continue;
+      if (doiByPmid.has(reference.pmid)) expect(reference.doi, reference.pmid).toBe(doiByPmid.get(reference.pmid));
+      else doiByPmid.set(reference.pmid, reference.doi);
+    }
   });
 });
 

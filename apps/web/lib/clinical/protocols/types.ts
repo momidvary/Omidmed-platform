@@ -13,7 +13,7 @@ import type { BodyRegionId } from "@/lib/types";
  * the home-program builder.
  */
 
-export const PROTOCOLS_VERSION = "physio-protocols-3";
+export const PROTOCOLS_VERSION = "physio-protocols-5";
 
 export interface ProtocolPhase {
   id: string;
@@ -39,6 +39,19 @@ export interface OutcomeMeasure {
   detail: LocalizedText;
 }
 
+/**
+ * A guideline or study a protocol draws on. Journal articles carry the PMID
+ * (and DOI) checked against PubMed; guidelines outside PubMed (NICE, WHO)
+ * carry the publisher's URL. Identifiers are never invented: an entry
+ * without a verified identifier is not added.
+ */
+export interface ProtocolReference {
+  citation: string;
+  pmid?: string;
+  doi?: string;
+  url?: string;
+}
+
 export interface Protocol {
   id: string;
   region: BodyRegionId;
@@ -57,7 +70,13 @@ export interface Protocol {
   outcomes: OutcomeMeasure[];
   /** Findings that call for re-assessment or referral during rehab. */
   watchFor: LocalizedText[];
-  references: string[];
+  references: ProtocolReference[];
 }
 
 export const L = (en: string, fa: string): LocalizedText => ({ en, fa });
+
+/** A reference with its verified identifiers. */
+export const R = (citation: string, ids: Omit<ProtocolReference, "citation">): ProtocolReference => ({ citation, ...ids });
+
+export const pubmedUrl = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+export const doiUrl = (doi: string) => `https://doi.org/${doi}`;

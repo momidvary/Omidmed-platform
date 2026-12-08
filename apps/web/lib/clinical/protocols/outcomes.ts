@@ -142,3 +142,35 @@ export const HEEL_RAISE: OutcomeMeasure = {
   name: "Single-leg heel raise test",
   detail: L("Repetitions to fatigue on each side; aim for symmetry before return to running.", "تعداد بالا رفتن روی پنجه تک‌پا تا خستگی در هر سمت؛ هدف، تقارن پیش از بازگشت به دویدن."),
 };
+
+export const WOSI: OutcomeMeasure = {
+  name: "WOSI",
+  detail: L(
+    "Western Ontario Shoulder Instability Index, at baseline and every 4–6 weeks; with apprehension, strength and confidence before return to sport.",
+    "شاخص بی‌ثباتی شانه وسترن انتاریو (WOSI)، در شروع و هر ۴ تا ۶ هفته؛ همراه با بررسی ترس، قدرت و اعتماد به شانه پیش از بازگشت به ورزش."
+  ),
+};
+
+export const HAGOS: OutcomeMeasure = {
+  name: "HAGOS",
+  detail: L(
+    "Copenhagen Hip and Groin Outcome Score for young and active adults with hip or groin pain, at baseline and every 4–6 weeks.",
+    "پرسشنامه HAGOS (کپنهاگ) برای بزرگسالان جوان و فعال با درد لگن یا کشاله، در شروع و هر ۴ تا ۶ هفته."
+  ),
+};
+
+export const ADDUCTOR_SQUEEZE: OutcomeMeasure = {
+  name: "Adductor squeeze test",
+  detail: L(
+    "Pain (0–10) and, if available, dynamometer force during a bilateral adductor squeeze, every 2–4 weeks; pain-free and near-symmetric strength before full return to sport.",
+    "درد (۰ تا ۱۰) و در صورت امکان نیروی دینامومتر در تست فشردن ادداکتورها، هر ۲ تا ۴ هفته؛ بدون درد و قدرت تقریباً قرینه پیش از بازگشت کامل به ورزش."
+  ),
+};
+
+export const HAMSTRING_LSI: OutcomeMeasure = {
+  name: "Hamstring strength and length (LSI)",
+  detail: L(
+    "Pain-free isometric knee-flexion strength and active knee-extension range compared with the other side, every 1–2 weeks; near-symmetry is a common return-to-sport criterion.",
+    "قدرت ایزومتریک فلکشن زانو بدون درد و دامنه اکستنشن فعال زانو در مقایسه با سمت مقابل، هر ۱ تا ۲ هفته؛ تقارن نزدیک، معیار رایج بازگشت به ورزش است."
+  ),
+};

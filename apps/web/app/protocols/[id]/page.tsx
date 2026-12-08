@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { EmptyState } from "@/components/ui/Misc";
 import { motionFor } from "@/lib/animation/motions";
 import { hypothesisLabel, protocolById } from "@/lib/clinical/protocols";
+import { doiUrl, pubmedUrl } from "@/lib/clinical/protocols/types";
 import { exercises } from "@/lib/data/exercises";
 import { localizeExercise } from "@/lib/data/exerciseLibraryFa";
 import { isMockMode } from "@/lib/config";
@@ -209,7 +210,30 @@ export default function ProtocolDetailPage() {
       <section aria-labelledby="refs">
         <h2 id="refs" className="mb-2 text-base font-bold text-[var(--color-ink)]">{t.references}</h2>
         <ol className="list-decimal space-y-1.5 ps-5 text-xs leading-relaxed text-[var(--color-ink-soft)]" dir="ltr">
-          {protocol.references.map((r) => <li key={r} className="text-left">{r}</li>)}
+          {protocol.references.map((r) => (
+            <li key={r.citation} className="text-left">
+              {r.citation}
+              {(r.pmid || r.doi || r.url) && (
+                <span className="ms-1.5 inline-flex flex-wrap gap-x-2">
+                  {r.pmid && (
+                    <a href={pubmedUrl(r.pmid)} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-primary-strong)] underline">
+                      PubMed {r.pmid}
+                    </a>
+                  )}
+                  {r.doi && (
+                    <a href={doiUrl(r.doi)} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-primary-strong)] underline">
+                      DOI
+                    </a>
+                  )}
+                  {r.url && (
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-primary-strong)] underline">
+                      {t.source}
+                    </a>
+                  )}
+                </span>
+              )}
+            </li>
+          ))}
         </ol>
       </section>
     </div>

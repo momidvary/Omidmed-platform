@@ -19,7 +19,7 @@ import type { BodyRegionId } from "@/lib/types";
  * findings record the version they were captured with.
  */
 
-export const KNOWLEDGE_VERSION = "physio-kb-3";
+export const KNOWLEDGE_VERSION = "physio-kb-5";
 
 export type Answer = "yes" | "no" | "unknown";
 export type TestResult = "positive" | "negative" | "equivocal";
@@ -521,6 +521,8 @@ const hip: RegionKnowledge = {
     { id: "h_young_active", en: "Young, active; pain in deep flexion or pivoting", fa: "فرد جوان و فعال؛ درد در فلکشن عمیق یا چرخش" },
     { id: "h_back_leg", en: "Low back pain with leg symptoms", fa: "کمردرد همراه علائم پا" },
     { id: "h_runner_load", en: "Rapid training-load increase with groin pain on weight bearing", fa: "افزایش سریع حجم تمرین با درد کشاله هنگام تحمل وزن" },
+    { id: "h_kick_change_direction", en: "Medial groin pain with kicking, sprinting or change of direction", fa: "درد داخل کشاله با ضربه زدن به توپ، دویدن سریع یا تغییر جهت" },
+    { id: "h_posterior_thigh_sudden", en: "Sudden posterior thigh pain while sprinting or in a fast stretch", fa: "درد ناگهانی پشت ران هنگام دویدن سریع یا کشش سریع" },
   ],
   tests: [
     { id: "h_ir_restricted", en: "Passive internal rotation restricted (<15° or clearly reduced)", fa: "محدودیت چرخش داخلی پاسیو (کمتر از ۱۵ درجه یا کاهش واضح)" },
@@ -532,6 +534,10 @@ const hip: RegionKnowledge = {
     { id: "h_resisted_abduction", en: "Resisted abduction reproduces lateral pain", fa: "ابداکشن مقاومتی درد کناری را بازتولید می‌کند" },
     { id: "h_lumbar_screen", en: "Lumbar screen reproduces the hip/leg pain", fa: "غربالگری کمر درد ران/پا را بازتولید می‌کند" },
     { id: "h_hop_pain", en: "Pain with hopping on the affected leg", fa: "درد با لی‌لی روی پای درگیر" },
+    { id: "h_adductor_palpation", en: "Adductor longus tenderness near its pubic origin", fa: "حساسیت ادداکتور لونگوس نزدیک محل اتصال به استخوان عانه در لمس" },
+    { id: "h_adductor_resisted", en: "Resisted adduction (e.g. squeeze test) reproduces the groin pain", fa: "ادداکشن مقاومتی (مثلاً تست فشردن زانوها) درد کشاله را بازتولید می‌کند" },
+    { id: "h_hamstring_palpation", en: "Localised posterior thigh tenderness over the hamstring", fa: "حساسیت موضعی پشت ران روی عضله همسترینگ در لمس" },
+    { id: "h_hamstring_resisted", en: "Resisted knee flexion or hip extension reproduces posterior thigh pain", fa: "فلکشن مقاومتی زانو یا اکستنشن مقاومتی ران درد پشت ران را بازتولید می‌کند" },
   ],
   hypotheses: [
     {
@@ -576,6 +582,28 @@ const hip: RegionKnowledge = {
       age: [{ atLeast: 50, weight: -1 }],
     },
     {
+      id: "h_adductor",
+      label: { en: "Adductor-related groin pain", fa: "درد کشاله مرتبط با ادداکتورها" },
+      features: [
+        { question: "h_kick_change_direction", when: "yes", weight: 2 },
+        { question: "h_groin", when: "yes", weight: 1 },
+      ],
+      // Doha agreement: adductor tenderness plus pain on resisted adduction.
+      tests: [
+        { test: "h_adductor_palpation", positive: 2, negative: -2 },
+        { test: "h_adductor_resisted", positive: 2, negative: -1 },
+      ],
+    },
+    {
+      id: "h_hamstring",
+      label: { en: "Hamstring strain injury", fa: "آسیب کشیدگی همسترینگ" },
+      features: [{ question: "h_posterior_thigh_sudden", when: "yes", weight: 3 }],
+      tests: [
+        { test: "h_hamstring_palpation", positive: 2, negative: -2 },
+        { test: "h_hamstring_resisted", positive: 1, negative: -1 },
+      ],
+    },
+    {
       id: "h_lumbar",
       label: { en: "Referred pain from the lumbar spine", fa: "درد ارجاعی از ستون فقرات کمری" },
       features: [{ question: "h_back_leg", when: "yes", weight: 3 }],
@@ -596,6 +624,12 @@ const hip: RegionKnowledge = {
       fa: "درد کشاله هنگام تحمل وزن پس از افزایش بار تمرین (دوندگان، نظامیان) — بارگذاری را متوقف و برای رد شکستگی استرسی گردن فمور جهت تصویربرداری ارجاع دهید.",
       source: "Clinical consensus; verify against local referral pathways",
     },
+    {
+      en: "Sudden posterior thigh injury with a large bruise, a palpable gap, or inability to walk normally: refer promptly for imaging and orthopaedic review to exclude a proximal hamstring tendon avulsion.",
+      fa: "آسیب ناگهانی پشت ران همراه کبودی وسیع، فرورفتگی قابل لمس یا ناتوانی در راه رفتن عادی: برای رد کنده شدن تاندون پروگزیمال همسترینگ، سریعاً جهت تصویربرداری و بررسی ارتوپدی ارجاع دهید.",
+      source: "Martin RL et al., JOSPT 2022 (hamstring strain injury CPG); verify against local referral pathways",
+      traumaOnly: { questions: ["h_posterior_thigh_sudden"] },
+    },
   ],
 };
 
@@ -610,6 +644,7 @@ const ankleFoot: RegionKnowledge = {
     { id: "a_calf_pop", en: "Sudden 'kicked in the calf' pain or pop with push-off weakness", fa: "درد ناگهانی «انگار به پشت ساق لگد خورده» یا صدای پاپ با ضعف در هل دادن" },
     { id: "a_achilles_load", en: "Gradual Achilles pain with running/jumping and morning stiffness", fa: "درد تدریجی آشیل با دویدن/پرش و خشکی صبحگاهی" },
     { id: "a_first_step_heel", en: "First-step heel pain in the morning", fa: "درد کف پاشنه در اولین قدم‌های صبح" },
+    { id: "a_posterior_heel", en: "Pain at the back of the heel, worse with shoe pressure or uphill walking", fa: "درد پشت پاشنه که با فشار کفش یا راه رفتن در سربالایی بدتر می‌شود" },
   ],
   tests: [
     { id: "a_anterior_drawer", en: "Anterior drawer test (ankle)", fa: "تست کشوی قدامی مچ پا" },
@@ -619,6 +654,7 @@ const ankleFoot: RegionKnowledge = {
     { id: "a_syndesmosis_palpation", en: "Anterior syndesmosis tenderness", fa: "حساسیت سیندسموز قدامی در لمس" },
     { id: "a_thompson", en: "Thompson (calf squeeze) test", fa: "تست تامپسون (فشردن ساق)", accuracy: { target: "Achilles tendon rupture", sensitivity: 0.96, specificity: 0.93, source: "Maffulli, Am J Sports Med 1998" } },
     { id: "a_achilles_palpation", en: "Mid-portion Achilles tenderness (2–6 cm above insertion)", fa: "حساسیت بخش میانی آشیل (۲ تا ۶ سانتی‌متر بالای محل اتصال)" },
+    { id: "a_insertion_palpation", en: "Tenderness at the Achilles insertion on the calcaneus (within 2 cm)", fa: "حساسیت محل اتصال آشیل به استخوان پاشنه (تا ۲ سانتی‌متر) در لمس" },
     { id: "a_windlass", en: "Windlass test", fa: "تست ویندلس", accuracy: { target: "Plantar fasciopathy", sensitivity: 0.32, specificity: 1, source: "De Garceau et al., Foot Ankle Int 2003" } },
     { id: "a_heel_palpation", en: "Medial calcaneal tubercle tenderness", fa: "حساسیت برجستگی داخلی پاشنه در لمس" },
   ],
@@ -648,9 +684,21 @@ const ankleFoot: RegionKnowledge = {
     },
     {
       id: "a_achilles_tendinopathy",
-      label: { en: "Achilles tendinopathy", fa: "تاندینوپاتی آشیل" },
+      label: { en: "Mid-portion Achilles tendinopathy", fa: "تاندینوپاتی بخش میانی آشیل" },
       features: [{ question: "a_achilles_load", when: "yes", weight: 3 }],
       tests: [{ test: "a_achilles_palpation", positive: 2, negative: -1 }],
+    },
+    {
+      id: "a_achilles_insertional",
+      label: { en: "Insertional Achilles tendinopathy", fa: "تاندینوپاتی محل اتصال آشیل (اینسرشنال)" },
+      features: [
+        { question: "a_achilles_load", when: "yes", weight: 2 },
+        { question: "a_posterior_heel", when: "yes", weight: 2 },
+      ],
+      tests: [
+        { test: "a_insertion_palpation", positive: 2, negative: -2 },
+        { test: "a_achilles_palpation", positive: -1, negative: 0 },
+      ],
     },
     {
       id: "a_achilles_rupture",

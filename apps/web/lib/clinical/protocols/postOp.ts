@@ -1,5 +1,5 @@
 import { HOOS, KOOS, LEFS, NPRS, OARSI_TESTS, PSFS, SHOULDER_ROM, SPADI } from "@/lib/clinical/protocols/outcomes";
-import { L, type OutcomeMeasure, type Protocol } from "@/lib/clinical/protocols/types";
+import { L, R, type OutcomeMeasure, type Protocol } from "@/lib/clinical/protocols/types";
 
 /*
  * Rehabilitation after surgery. Unlike the condition protocols, these start
@@ -128,9 +128,9 @@ export const postOpProtocols: Protocol[] = [
       ),
     ],
     references: [
-      "Jette DU et al. Physical therapist management of total knee arthroplasty (APTA clinical practice guideline). Phys Ther 2020",
-      "NICE NG157. Joint replacement (primary): hip, knee and shoulder. 2020",
-      "Dobson F et al. OARSI recommended performance-based tests of physical function. Osteoarthritis Cartilage 2013",
+      R("Jette DU et al. Physical therapist management of total knee arthroplasty (APTA clinical practice guideline). Phys Ther 2020", { pmid: "32542403", doi: "10.1093/ptj/pzaa099" }),
+      R("NICE NG157. Joint replacement (primary): hip, knee and shoulder. 2020", { url: "https://www.nice.org.uk/guidance/ng157" }),
+      R("Dobson F et al. OARSI recommended performance-based tests of physical function. Osteoarthritis Cartilage 2013", { pmid: "23680877", doi: "10.1016/j.joca.2013.05.002" }),
     ],
   },
   {
@@ -221,9 +221,9 @@ export const postOpProtocols: Protocol[] = [
       ),
     ],
     references: [
-      "NICE NG157. Joint replacement (primary): hip, knee and shoulder. 2020",
-      "Smith TO et al. Assistive devices, hip precautions, environmental modifications and training to prevent dislocation and improve function after hip arthroplasty. Cochrane Database Syst Rev 2016",
-      "Di Monaco M, Castiglioni C. Which type of exercise therapy is effective after hip arthroplasty? A systematic review of randomized controlled trials. Eur J Phys Rehabil Med 2013",
+      R("NICE NG157. Joint replacement (primary): hip, knee and shoulder. 2020", { url: "https://www.nice.org.uk/guidance/ng157" }),
+      R("Smith TO et al. Assistive devices, hip precautions, environmental modifications and training to prevent dislocation and improve function after hip arthroplasty. Cochrane Database Syst Rev 2016", { pmid: "27374001", doi: "10.1002/14651858.CD010815.pub2" }),
+      R("Di Monaco M, Castiglioni C. Which type of exercise therapy is effective after hip arthroplasty? A systematic review of randomized controlled trials. Eur J Phys Rehabil Med 2013", { pmid: "24172644" }),
     ],
   },
   {
@@ -317,8 +317,8 @@ export const postOpProtocols: Protocol[] = [
       ),
     ],
     references: [
-      "Thigpen CA et al. The American Society of Shoulder and Elbow Therapists' consensus statement on rehabilitation following arthroscopic rotator cuff repair. J Shoulder Elbow Surg 2016",
-      "Houck DA et al. Early versus delayed motion after rotator cuff repair: a systematic review of overlapping meta-analyses. Am J Sports Med 2017",
+      R("Thigpen CA et al. The American Society of Shoulder and Elbow Therapists' consensus statement on rehabilitation following arthroscopic rotator cuff repair. J Shoulder Elbow Surg 2016", { pmid: "26995456", doi: "10.1016/j.jse.2015.12.018" }),
+      R("Houck DA et al. Early versus delayed motion after rotator cuff repair: a systematic review of overlapping meta-analyses. Am J Sports Med 2017", { pmid: "28288280", doi: "10.1177/0363546517692543" }),
     ],
   },
   {
@@ -405,8 +405,8 @@ export const postOpProtocols: Protocol[] = [
       ),
     ],
     references: [
-      "Lin CWC et al. Rehabilitation for ankle fractures in adults. Cochrane Database Syst Rev 2012",
-      "Bretherton CP et al. Early versus delayed weight-bearing following operatively treated ankle fracture (WAX): a non-inferiority randomised controlled trial. Lancet 2024",
+      R("Lewis SR, et al. Rehabilitation for ankle fractures in adults. Cochrane Database Syst Rev. 2024;9:CD005595.", { pmid: "39312389", doi: "10.1002/14651858.CD005595.pub4" }),
+      R("Bretherton CP et al. Early versus delayed weight-bearing following operatively treated ankle fracture (WAX): a non-inferiority randomised controlled trial. Lancet 2024", { pmid: "38848738", doi: "10.1016/S0140-6736(24)00710-4" }),
     ],
   },
 ];

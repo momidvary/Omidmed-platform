@@ -2,19 +2,27 @@ import { kneeProtocols } from "@/lib/clinical/protocols/knee";
 import { hipProtocols, lowBackProtocols } from "@/lib/clinical/protocols/hipBack";
 import { ankleProtocols, neckProtocols, shoulderProtocols } from "@/lib/clinical/protocols/upperAnkle";
 import { postOpProtocols } from "@/lib/clinical/protocols/postOp";
+import {
+  additionalAnkleProtocols,
+  additionalHipProtocols,
+  additionalShoulderProtocols,
+} from "@/lib/clinical/protocols/additional";
 import type { Protocol } from "@/lib/clinical/protocols/types";
 import { regionKnowledge, type LocalizedText } from "@/lib/clinical/reasoning/knowledge";
 
 export { PROTOCOLS_VERSION } from "@/lib/clinical/protocols/types";
-export type { OutcomeMeasure, Protocol, ProtocolPhase } from "@/lib/clinical/protocols/types";
+export type { OutcomeMeasure, Protocol, ProtocolPhase, ProtocolReference } from "@/lib/clinical/protocols/types";
 
 export const protocols: readonly Protocol[] = [
   ...lowBackProtocols,
   ...neckProtocols,
   ...shoulderProtocols,
+  ...additionalShoulderProtocols,
   ...hipProtocols,
+  ...additionalHipProtocols,
   ...kneeProtocols,
   ...ankleProtocols,
+  ...additionalAnkleProtocols,
   ...postOpProtocols,
 ];
 

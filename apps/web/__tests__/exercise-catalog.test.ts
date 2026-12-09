@@ -8,10 +8,13 @@ import { legacyPatientContentFa, localizeExercise } from "@/lib/data/exerciseLib
 import { exercises } from "@/lib/data/exercises";
 import { EXERCISE_CATEGORIES } from "@/lib/types";
 
-const migration = readFileSync(
-  join(__dirname, "../../../database/migrations/031_exercise_library_expansion.sql"),
-  "utf8"
-);
+const readMigration = (file: string) =>
+  readFileSync(join(__dirname, "../../../database/migrations", file), "utf8");
+// Each library migration inserts its own exercises as inactive version 1 rows.
+const libraryMigrations = [
+  { tag: "031", sql: readMigration("031_exercise_library_expansion.sql") },
+  { tag: "033", sql: readMigration("033_exercise_library_more.sql") },
+];
 const sqlRow = (id: string, content: unknown) =>
   `('${id}', '${JSON.stringify(content).replaceAll("'", "''")}'::jsonb)`;
 const persian = /[؀-ۿ]/;
@@ -21,7 +24,7 @@ describe("expanded exercise library", () => {
     const ids = exercises.map((exercise) => exercise.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBe(16 + catalogEntries.length);
-    expect(catalogEntries.length).toBeGreaterThanOrEqual(45);
+    expect(catalogEntries.length).toBeGreaterThanOrEqual(60);
   });
 
   it("keeps the prescribable set to reviewed exercises only", () => {
@@ -30,19 +33,32 @@ describe("expanded exercise library", () => {
     for (const entry of catalogEntries) expect(entry.review, entry.id).toBe("pending");
   });
 
-  it("stores every pending exercise in migration 031 with the exact patient text", () => {
+  it("stores every pending exercise in exactly one library migration with the exact patient text", () => {
     const pending = exercises.filter((exercise) => exercise.review === "pending");
     for (const exercise of pending) {
       const entry = catalogEntries.find((candidate) => candidate.id === exercise.id);
       const content = entry ? patientContentOf(entry) : legacyPatientContentFa(exercise.id);
       expect(content, exercise.id).toBeDefined();
-      expect(migration.includes(sqlRow(exercise.id, content)), exercise.id).toBe(true);
+      const holders = libraryMigrations.filter(({ sql }) => sql.includes(sqlRow(exercise.id, content)));
+      expect(holders.map(({ tag }) => tag), exercise.id).toHaveLength(1);
     }
-    const rows = migration.match(/^ {2}\('ex_[a-z0-9_]+', '/gm) ?? [];
-    expect(rows).toHaveLength(pending.length);
-    // Rows are inserted inactive; activation is a separate reviewed migration.
-    expect(migration).toMatch(/'hex'\),\s+false\s+from pg_temp\.exercise_library_031/);
-    expect(migration).not.toMatch(/active\s*=\s*true/);
+    let rowCount = 0;
+    for (const { tag, sql } of libraryMigrations) {
+      rowCount += (sql.match(/^ {2}\('ex_[a-z0-9_]+', '/gm) ?? []).length;
+      // Rows are inserted inactive; activation is a separate reviewed migration.
+      expect(sql).toMatch(new RegExp(`'hex'\\),\\s+false\\s+from pg_temp\\.exercise_library_${tag}`));
+      expect(sql).toMatch(/on conflict \(exercise_id, version\) do nothing/);
+      expect(sql).not.toMatch(/active\s*=\s*true/);
+    }
+    expect(rowCount).toBe(pending.length);
+  });
+
+  it("adds library-only regions for the upper back, elbow and wrist/hand", () => {
+    const regions = new Set(exercises.map((exercise) => exercise.region));
+    for (const region of ["thoracic", "elbow", "wrist-hand"] as const) {
+      expect(regions.has(region), region).toBe(true);
+      expect(exercises.filter((exercise) => exercise.region === region).length, region).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("keeps patient content within the database bounds", () => {

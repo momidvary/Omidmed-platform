@@ -29,7 +29,7 @@ export interface Scene {
 }
 
 export function figureOptions(motion: Motion): FigureOptions {
-  return { view: motion.view ?? "side", face: motion.face ?? 1 };
+  return { view: motion.view ?? "side", face: motion.face ?? 1, hands: motion.hands ?? false };
 }
 
 function staticProp(prop: Prop): PropShape[] {
@@ -93,6 +93,8 @@ function glowShapes(glow: readonly Glow[], sk: Skeleton, opts: FigureOptions): G
     farThigh: ["farHip", "farKnee"], farShin: ["farKnee", "farAnkle"], farFoot: ["farAnkle", "farToe"],
     nearUpperArm: ["nearShoulder", "nearElbow"], nearForearm: ["nearElbow", "nearWrist"],
     farUpperArm: ["farShoulder", "farElbow"], farForearm: ["farElbow", "farWrist"],
+    nearPalm: ["nearWrist", "nearKnuckle"], nearFingers: ["nearKnuckle", "nearFingertip"],
+    farPalm: ["farWrist", "farKnuckle"], farFingers: ["farKnuckle", "farFingertip"],
   };
   return glow.map((g) => {
     if (g === "glute") {

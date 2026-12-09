@@ -10,15 +10,11 @@ import { EXERCISE_CATEGORIES } from "@/lib/types";
 
 const readMigration = (file: string) =>
   readFileSync(join(__dirname, "../../../database/migrations", file), "utf8");
-// Catalog version 1 rows for pending exercises, in the order they were added.
-const catalogMigrations = {
-  "031": readMigration("031_exercise_library_expansion.sql"),
-  "034": readMigration("034_elbow_wrist_regions.sql"),
-} as const;
-const migration = Object.values(catalogMigrations).join("\n");
-const ELBOW_WRIST_IDS = [
-  "ex_wrist_ext_isometric", "ex_wrist_ext_eccentric", "ex_forearm_rotation",
-  "ex_grip_strength", "ex_tendon_gliding", "ex_thumb_opposition",
+// Each library migration inserts its own exercises as inactive version 1 rows.
+const libraryMigrations = [
+  { tag: "031", sql: readMigration("031_exercise_library_expansion.sql") },
+  { tag: "033", sql: readMigration("033_exercise_library_more.sql") },
+  { tag: "034", sql: readMigration("034_elbow_wrist_regions.sql") },
 ];
 const sqlRow = (id: string, content: unknown) =>
   `('${id}', '${JSON.stringify(content).replaceAll("'", "''")}'::jsonb)`;
@@ -29,7 +25,7 @@ describe("expanded exercise library", () => {
     const ids = exercises.map((exercise) => exercise.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBe(16 + catalogEntries.length);
-    expect(catalogEntries.length).toBeGreaterThanOrEqual(45);
+    expect(catalogEntries.length).toBeGreaterThanOrEqual(60);
   });
 
   it("keeps the prescribable set to reviewed exercises only", () => {
@@ -38,40 +34,42 @@ describe("expanded exercise library", () => {
     for (const entry of catalogEntries) expect(entry.review, entry.id).toBe("pending");
   });
 
-  it("stores every pending exercise in a catalog migration with the exact patient text", () => {
+  it("stores every pending exercise in exactly one library migration with the exact patient text", () => {
     const pending = exercises.filter((exercise) => exercise.review === "pending");
     for (const exercise of pending) {
       const entry = catalogEntries.find((candidate) => candidate.id === exercise.id);
       const content = entry ? patientContentOf(entry) : legacyPatientContentFa(exercise.id);
       expect(content, exercise.id).toBeDefined();
-      expect(migration.includes(sqlRow(exercise.id, content)), exercise.id).toBe(true);
+      const holders = libraryMigrations.filter(({ sql }) => sql.includes(sqlRow(exercise.id, content)));
+      expect(holders.map(({ tag }) => tag), exercise.id).toHaveLength(1);
     }
-    const rows = migration.match(/^ {2}\('ex_[a-z0-9_]+', '/gm) ?? [];
-    expect(rows).toHaveLength(pending.length);
-    // Rows are inserted inactive; activation is a separate reviewed migration.
-    for (const [version, sql] of Object.entries(catalogMigrations)) {
-      expect(sql).toMatch(new RegExp(`'hex'\\),\\s+false\\s+from pg_temp\\.exercise_library_${version}`));
+    let rowCount = 0;
+    for (const { tag, sql } of libraryMigrations) {
+      rowCount += (sql.match(/^ {2}\('ex_[a-z0-9_]+', '/gm) ?? []).length;
+      // Rows are inserted inactive; activation is a separate reviewed migration.
+      expect(sql).toMatch(new RegExp(`'hex'\\),\\s+false\\s+from pg_temp\\.exercise_library_${tag}`));
+      expect(sql).toMatch(/on conflict \(exercise_id, version\) do nothing/);
       expect(sql).not.toMatch(/active\s*=\s*true/);
     }
-    // Each exercise is stored once, and the elbow/hand set lives in 034.
-    for (const id of ELBOW_WRIST_IDS) {
-      expect(catalogMigrations["034"].includes(`  ('${id}', '`), id).toBe(true);
-      expect(catalogMigrations["031"].includes(`  ('${id}', '`), id).toBe(false);
+    expect(rowCount).toBe(pending.length);
+  });
+
+  it("adds library-only regions for the upper back, elbow and wrist/hand", () => {
+    const regions = new Set(exercises.map((exercise) => exercise.region));
+    for (const region of ["thoracic", "elbow", "wrist-hand"] as const) {
+      expect(regions.has(region), region).toBe(true);
+      expect(exercises.filter((exercise) => exercise.region === region).length, region).toBeGreaterThanOrEqual(3);
     }
   });
 
-  it("adds elbow and wrist-hand exercises with conservative clinician precautions", () => {
+  it("adds the elbow and hand exercises the new protocols need, with conservative precautions", () => {
     const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
-    for (const id of ELBOW_WRIST_IDS) {
-      const exercise = byId.get(id);
-      expect(exercise, id).toBeDefined();
-      expect(["elbow", "wrist-hand"]).toContain(exercise!.region);
-      expect(exercise!.review, id).toBe("pending");
+    for (const id of ["ex_wrist_ext_isometric", "ex_thumb_opposition"]) {
+      expect(byId.get(id)?.review, id).toBe("pending");
+      expect(libraryMigrations.find(({ tag }) => tag === "034")!.sql.includes(`  ('${id}', '`), id).toBe(true);
     }
-    expect(byId.get("ex_tendon_gliding")!.precautions).toMatch(/limited/);
-    expect(byId.get("ex_tendon_gliding")!.precautions).toMatch(/thenar wasting/);
     expect(byId.get("ex_thumb_opposition")!.precautions).toMatch(/de Quervain/);
-    expect(laddersFor("ex_wrist_ext_eccentric").map((ladder) => ladder.id)).toContain("forearm_loading");
+    expect(laddersFor("ex_wrist_ext_isometric").map((ladder) => ladder.id)).toContain("forearm_loading");
   });
 
   it("keeps patient content within the database bounds", () => {

@@ -84,6 +84,7 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/030_exercise_dosage_details.sql
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/031_exercise_library_expansion.sql
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/032_safety_risk_factors.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/migrations/033_exercise_library_more.sql
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/034_elbow_wrist_regions.sql
       - name: Validate every deferred constraint on the clean schema
         run: |

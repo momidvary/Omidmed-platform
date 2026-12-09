@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ExerciseFigureSvg } from "@/components/clinical/ExerciseAnimation";
 import { describeDosage } from "@/lib/clinical/dosage";
 import { motionFor } from "@/lib/animation/motions";
@@ -9,36 +9,37 @@ import { exercises } from "@/lib/data/exercises";
 import { localizeExercise } from "@/lib/data/exerciseLibraryFa";
 import { useText } from "@/lib/i18n/text";
 import { useLocale } from "@/lib/store/LocaleContext";
+import { matchesSearch } from "@/lib/text/searchNormalize";
 import { EXERCISE_CATEGORIES } from "@/lib/types";
-import type { BodyRegionId, Difficulty, Exercise, ExerciseCategory, Stage } from "@/lib/types";
+import type { Difficulty, Exercise, ExerciseCategory, ExerciseRegionId, Stage } from "@/lib/types";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input, Select } from "@/components/ui/Form";
 import { Icon } from "@/components/ui/Icon";
 import { EmptyState, PageIntro } from "@/components/ui/Misc";
 import { cn } from "@/lib/utils";
+import { librarySearchText } from "./searchIndex";
 import { exerciseLibraryText } from "./text";
+import { useLibraryFilters } from "./useLibraryFilters";
 
 /** Regions that have at least one exercise, in a clinical order. */
-const REGIONS: BodyRegionId[] = (["low-back", "neck", "shoulder", "elbow", "wrist-hand", "hip", "knee", "ankle-foot", "post-op"] as const)
-  .filter((id) => exercises.some((exercise) => exercise.region === id));
+const REGIONS: ExerciseRegionId[] = ([
+  "low-back", "thoracic", "neck", "shoulder", "elbow", "wrist-hand", "hip", "knee", "ankle-foot", "post-op",
+] as const).filter((id) => exercises.some((exercise) => exercise.region === id));
+
+/** Text searched for each exercise, in both languages, folded once. */
+const searchText = new Map(exercises.map((ex) => [ex.id, librarySearchText(ex)]));
 
 export default function ExerciseLibraryPage() {
-  const { locale } = useLocale();
   const t = useText(exerciseLibraryText);
-  const [query, setQuery] = useState("");
-  const [region, setRegion] = useState<BodyRegionId | "">("");
-  const [category, setCategory] = useState<ExerciseCategory | "">("");
-  const [review, setReview] = useState<Exercise["review"] | "">("");
-  const [difficulty, setDifficulty] = useState<Difficulty | "">("");
-  const [stage, setStage] = useState<Stage | "">("");
+  const {
+    query, setQuery, region, setRegion, category, setCategory, review, setReview,
+    difficulty, setDifficulty, stage, setStage, clearFilters,
+  } = useLibraryFilters();
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     return exercises.filter((ex) => {
-      const local = localizeExercise(ex, locale);
-      const haystack = `${ex.name} ${ex.purpose} ${ex.goal} ${ex.equipment} ${local.name} ${local.purpose} ${local.goal} ${local.equipment}`;
-      if (q && !haystack.toLowerCase().includes(q)) return false;
+      if (query && !matchesSearch(searchText.get(ex.id) ?? "", query)) return false;
       if (region && ex.region !== region) return false;
       if (category && ex.category !== category) return false;
       if (review && ex.review !== review) return false;
@@ -46,12 +47,9 @@ export default function ExerciseLibraryPage() {
       if (stage && !ex.stage.includes(stage)) return false;
       return true;
     });
-  }, [query, region, category, review, difficulty, stage, locale]);
+  }, [query, region, category, review, difficulty, stage]);
 
   const hasFilters = query || region || category || review || difficulty || stage;
-  const clearFilters = () => {
-    setQuery(""); setRegion(""); setCategory(""); setReview(""); setDifficulty(""); setStage("");
-  };
   const approvedCount = exercises.filter((ex) => ex.review === "approved").length;
 
   return (

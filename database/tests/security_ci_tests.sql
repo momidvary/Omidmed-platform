@@ -1628,19 +1628,15 @@ begin
   if exists (
     select 1 from public.exercise_catalog_versions catalog
     where catalog.exercise_id in (
-            'ex_wrist_ext_isometric', 'ex_wrist_ext_eccentric',
-            'ex_forearm_rotation', 'ex_grip_strength', 'ex_tendon_gliding',
-            'ex_thumb_opposition'
+            'ex_wrist_ext_isometric', 'ex_thumb_opposition'
           )
       and catalog.active
   ) or (
     select count(*) from public.exercise_catalog_versions catalog
     where catalog.exercise_id in (
-            'ex_wrist_ext_isometric', 'ex_wrist_ext_eccentric',
-            'ex_forearm_rotation', 'ex_grip_strength', 'ex_tendon_gliding',
-            'ex_thumb_opposition'
+            'ex_wrist_ext_isometric', 'ex_thumb_opposition'
           )
-  ) <> 6 then
+  ) <> 2 then
     raise exception 'FAIL: elbow and wrist exercises must be stored inactive';
   end if;
 end $$;

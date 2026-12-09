@@ -1,5 +1,5 @@
 import type { PageText } from "@/lib/i18n/text";
-import type { BodyRegionId, Difficulty, ExerciseCategory, Stage } from "@/lib/types";
+import type { Difficulty, ExerciseCategory, ExerciseRegionId, Stage } from "@/lib/types";
 
 const en = {
   title: "Exercise Library",
@@ -57,8 +57,9 @@ const en = {
   regression: "Regression",
   regionShort: {
     neck: "Neck", shoulder: "Shoulder", "low-back": "Low back", hip: "Hip",
-    knee: "Knee", "ankle-foot": "Ankle & foot", elbow: "Elbow", "wrist-hand": "Wrist & hand", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
-  } as Record<BodyRegionId, string>,
+    knee: "Knee", "ankle-foot": "Ankle & foot", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
+    thoracic: "Upper back", elbow: "Elbow", "wrist-hand": "Wrist & hand",
+  } as Record<ExerciseRegionId, string>,
   all: "All",
   regionFilter: "Body region",
   moreFilters: "More filters",
@@ -148,7 +149,8 @@ export const exerciseLibraryText: PageText<typeof en> = {
     regression: "پسرفت",
     regionShort: {
       neck: "گردن", shoulder: "شانه", "low-back": "کمر", hip: "لگن و ران",
-      knee: "زانو", "ankle-foot": "مچ و کف پا", elbow: "آرنج", "wrist-hand": "مچ دست و دست", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
+      knee: "زانو", "ankle-foot": "مچ و کف پا", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
+      thoracic: "ستون پشتی (بالای کمر)", elbow: "آرنج", "wrist-hand": "مچ و دست",
     },
     all: "همه",
     regionFilter: "ناحیه بدن",

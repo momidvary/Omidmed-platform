@@ -37,6 +37,13 @@ export type BodyRegionId =
   | "neuro"
   | "sports";
 
+/**
+ * Regions the exercise library groups exercises by. Thoracic exercises exist
+ * in the library only; the upper back is not yet a case region (no
+ * assessment or clinical-reasoning module).
+ */
+export type ExerciseRegionId = BodyRegionId | "thoracic";
+
 export interface PatientCase {
   id: string;
   /** Owning clinic in real-data mode; absent for local demo records. */
@@ -139,7 +146,7 @@ export interface ClinicalReasoning {
 export interface Exercise {
   id: string;
   name: string;
-  region: BodyRegionId;
+  region: ExerciseRegionId;
   goal: string;
   difficulty: Difficulty;
   equipment: string;

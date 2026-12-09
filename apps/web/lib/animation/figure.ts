@@ -23,18 +23,22 @@ export const L = {
   foot: 15,
   upperArm: 34,
   forearm: 32,
+  palm: 9,
+  fingers: 8,
 } as const;
 
 export type SegName =
   | "trunk" | "neck"
   | "nearThigh" | "nearShin" | "nearFoot" | "farThigh" | "farShin" | "farFoot"
-  | "nearUpperArm" | "nearForearm" | "farUpperArm" | "farForearm";
+  | "nearUpperArm" | "nearForearm" | "farUpperArm" | "farForearm"
+  | "nearPalm" | "nearFingers" | "farPalm" | "farFingers";
 
 export type JointName =
   | "hip" | "shoulder" | "head"
   | "nearHip" | "farHip" | "nearShoulder" | "farShoulder"
   | "nearKnee" | "nearAnkle" | "nearToe" | "farKnee" | "farAnkle" | "farToe"
-  | "nearElbow" | "nearWrist" | "farElbow" | "farWrist";
+  | "nearElbow" | "nearWrist" | "farElbow" | "farWrist"
+  | "nearKnuckle" | "nearFingertip" | "farKnuckle" | "farFingertip";
 
 export type PinName = "nearAnkle" | "farAnkle" | "nearToe" | "farToe" | "nearWrist" | "farWrist";
 export type LimbName = "legN" | "legF" | "armN" | "armF";
@@ -46,8 +50,10 @@ export interface LimbPose {
   a: number;
   /** Lower segment angle (shin / forearm). */
   b: number;
-  /** Foot angle (legs only). */
+  /** Foot angle (legs), or palm angle (arms, when the motion draws hands). */
   c?: number;
+  /** Finger angle (arms, when the motion draws hands). */
+  d?: number;
 }
 
 export interface Pose {
@@ -81,6 +87,8 @@ export interface FigureOptions {
   view: "side" | "front";
   /** +1: belly toward the right of the trunk direction's left normal (see belly()). */
   face: 1 | -1;
+  /** Draw palms and fingers (wrist and hand exercises). Otherwise a hand is a fist at the wrist. */
+  hands?: boolean;
 }
 
 export interface Skeleton {
@@ -101,7 +109,9 @@ export const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /* ── Interpolation ─────────────────────────────────────────────── */
 
 function lerpLimb(a: LimbPose, b: LimbPose, t: number): LimbPose {
-  return { a: lerp(a.a, b.a, t), b: lerp(a.b, b.b, t), c: lerp(a.c ?? 0, b.c ?? 0, t) };
+  const out: LimbPose = { a: lerp(a.a, b.a, t), b: lerp(a.b, b.b, t), c: lerp(a.c ?? 0, b.c ?? 0, t) };
+  if (a.d !== undefined || b.d !== undefined) out.d = lerp(a.d ?? 0, b.d ?? 0, t);
+  return out;
 }
 
 function lerpTarget(a: Target, b: Target, t: number): Target {
@@ -214,7 +224,7 @@ function fk(pose: Pose, opts: FigureOptions, origin: Pt): Record<JointName, Pt> 
   const arm = (sh: Pt, limb: LimbPose, s: "near" | "far") => {
     const elbow = add(sh, dir(limb.a), L.upperArm * len(`${s}UpperArm`));
     const wrist = add(elbow, dir(limb.b), L.forearm * len(`${s}Forearm`));
-    return { elbow, wrist };
+    return { elbow, wrist, ...handFrom(wrist, limb, s, opts, len) };
   };
   const ln = leg(nearHip, pose.legN, "near");
   const lf = leg(farHip, pose.legF, "far");
@@ -225,7 +235,19 @@ function fk(pose: Pose, opts: FigureOptions, origin: Pt): Record<JointName, Pt> 
     nearKnee: ln.knee, nearAnkle: ln.ankle, nearToe: ln.toe,
     farKnee: lf.knee, farAnkle: lf.ankle, farToe: lf.toe,
     nearElbow: an.elbow, nearWrist: an.wrist, farElbow: af.elbow, farWrist: af.wrist,
+    nearKnuckle: an.knuckle, nearFingertip: an.fingertip, farKnuckle: af.knuckle, farFingertip: af.fingertip,
   };
+}
+
+/** Palm and finger points from the wrist; collapsed onto the wrist when hands are not drawn. */
+function handFrom(
+  wrist: Pt, limb: LimbPose, s: "near" | "far", opts: FigureOptions, len: (seg: SegName) => number
+): { knuckle: Pt; fingertip: Pt } {
+  if (!opts.hands) return { knuckle: wrist, fingertip: wrist };
+  const palm = limb.c ?? limb.b;
+  const knuckle = add(wrist, dir(palm), L.palm * len(`${s}Palm`));
+  const fingertip = add(knuckle, dir(limb.d ?? palm), L.fingers * len(`${s}Fingers`));
+  return { knuckle, fingertip };
 }
 
 function resolveTarget(target: Target, joints: Record<JointName, Pt>): Pt {
@@ -271,6 +293,9 @@ export function solve(pose: Pose, opts: FigureOptions): Skeleton {
     );
     joints[`${s}Elbow`] = mid;
     joints[`${s}Wrist`] = end;
+    const hand = handFrom(end, pose[limb], s, opts, len);
+    joints[`${s}Knuckle`] = hand.knuckle;
+    joints[`${s}Fingertip`] = hand.fingertip;
   }
   const mid = lerpPt(joints.hip, joints.shoulder, 0.5);
   const back = belly(pose.trunk, opts.face).map((v) => -v) as Pt;
@@ -295,6 +320,8 @@ export type Shape =
 const SEGMENTS: { seg: SegName; from: JointName; to: JointName; width: number; layer: Layer }[] = [
   { seg: "farUpperArm", from: "farShoulder", to: "farElbow", width: 7, layer: "far" },
   { seg: "farForearm", from: "farElbow", to: "farWrist", width: 6, layer: "far" },
+  { seg: "farPalm", from: "farWrist", to: "farKnuckle", width: 6, layer: "far" },
+  { seg: "farFingers", from: "farKnuckle", to: "farFingertip", width: 4, layer: "far" },
   { seg: "farThigh", from: "farHip", to: "farKnee", width: 12, layer: "far" },
   { seg: "farShin", from: "farKnee", to: "farAnkle", width: 10, layer: "far" },
   { seg: "farFoot", from: "farAnkle", to: "farToe", width: 6, layer: "far" },
@@ -304,6 +331,8 @@ const SEGMENTS: { seg: SegName; from: JointName; to: JointName; width: number; l
   { seg: "nearFoot", from: "nearAnkle", to: "nearToe", width: 6, layer: "near" },
   { seg: "nearUpperArm", from: "nearShoulder", to: "nearElbow", width: 7, layer: "near" },
   { seg: "nearForearm", from: "nearElbow", to: "nearWrist", width: 6, layer: "near" },
+  { seg: "nearPalm", from: "nearWrist", to: "nearKnuckle", width: 6, layer: "near" },
+  { seg: "nearFingers", from: "nearKnuckle", to: "nearFingertip", width: 4, layer: "near" },
 ];
 
 export const SEGMENT_JOINTS: Record<SegName, [JointName, JointName]> = {

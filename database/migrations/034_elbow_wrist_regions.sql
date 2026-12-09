@@ -1,4 +1,4 @@
--- Elbow and wrist/hand body regions, plus their first pending exercises.
+-- Elbow and wrist/hand case regions, plus two more pending exercises.
 --
 -- 1. Case intake and structured findings accept two new region ids:
 --    'elbow' and 'wrist-hand'. The payload validator from migration 020 is
@@ -8,15 +8,16 @@
 --    Every existing row already satisfies the old, narrower list, so the new
 --    checks validate immediately. Nothing about access control changes.
 --
--- 2. Six new exercises are stored as catalog version 1 with active = false,
---    exactly like migration 031. Inactive rows are reference content only;
---    the prescription snapshot trigger (migration 016) accepts active rows
---    exclusively, so none of these can enter a prescription until a
---    physiotherapist reviews the content and a later migration activates it.
+-- 2. Two new exercises (isometric wrist extension, thumb opposition) are
+--    stored as catalog version 1 with active = false, exactly like 031/033.
+--    Inactive rows are reference content only; the prescription snapshot
+--    trigger (migration 016) accepts active rows exclusively, so neither can
+--    enter a prescription until a physiotherapist reviews the content and a
+--    later migration activates it.
 --    The JSON is generated from apps/web/lib/data/exerciseLibrary.json and is
 --    checked byte-for-byte by apps/web/__tests__/exercise-catalog.test.ts.
 --
--- Safe to run more than once. Run after 032_safety_risk_factors.sql.
+-- Safe to run more than once. Run after 033_exercise_library_more.sql.
 
 begin;
 
@@ -173,10 +174,6 @@ create temporary table exercise_library_034 (
 
 insert into pg_temp.exercise_library_034 (exercise_id, patient_content) values
   ('ex_wrist_ext_isometric', '{"name":"انقباض ایستای بازکننده‌های مچ","purpose":"بارگذاری تاندون‌های بازکننده مچ بدون حرکت، وقتی آرنج هنوز حساس است.","howTo":["بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست بیرون از لبه میز باشد.","دست دیگر را روی پشت این دست بگذارید.","دست را به سمت بالا به دست دیگر فشار دهید، بدون اینکه مچ حرکت کند.","یکنواخت نگه دارید و بعد آرام شل کنید."],"commonMistakes":["فشار زیاد در شروع","بلند شدن ساعد از روی میز","حبس نفس"],"whenToStop":"اگر درد آرنج از حد توافق‌شده بیشتر شد یا صبح روز بعد بدتر بود، توقف کنید."}'::jsonb),
-  ('ex_wrist_ext_eccentric', '{"name":"پایین آوردن آهسته مچ با وزنه","purpose":"افزایش قدرت بازکننده‌های مچ در درد خارج آرنج، با پایین آوردن آهسته و کنترل‌شده.","howTo":["بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست با یک وزنه سبک بیرون از لبه میز باشد.","با کمک دست دیگر مچ را تا بالا ببرید.","دست کمکی را بردارید و وزنه را در حدود سه ثانیه آهسته پایین بیاورید.","دوباره با کمک بالا ببرید و تکرار کنید."],"commonMistakes":["پایین انداختن سریع وزنه","بلند شدن آرنج از روی میز","فشار بیش از حد لازم در گرفتن"],"whenToStop":"اگر درد آرنج از حد توافق‌شده بیشتر شد یا روز بعد بدتر بود، توقف کنید."}'::jsonb),
-  ('ex_forearm_rotation', '{"name":"چرخاندن ساعد با چکش","purpose":"تقویت چرخاندن کف دست به بالا و پایین برای کارهای روزمره مثل پیچ‌گوشتی یا دستگیره در.","howTo":["بنشینید؛ آرنج حدود ۹۰ درجه خم و ساعد روی ران یا میز باشد.","چکش را عمودی و نزدیک به سر آن بگیرید.","آهسته کف دست را رو به پایین بچرخانید و به وسط برگردید.","آهسته کف دست را رو به بالا بچرخانید و به وسط برگردید."],"commonMistakes":["دور شدن آرنج از بدن","چرخاندن سریع","گرفتن خیلی زود از انتهای دسته"],"whenToStop":"با درد تیز آرنج یا دردی که بعد از تمرین بدتر می‌ماند، توقف کنید."}'::jsonb),
-  ('ex_grip_strength', '{"name":"فشردن توپ برای قدرت گرفتن","purpose":"افزایش قدرت گرفتن برای حمل، باز کردن و نگه داشتن وسایل.","howTo":["بنشینید، ساعد را تکیه دهید و یک توپ نرم یا خمیر تمرینی در دست بگیرید.","با کل دست آرام و یکنواخت فشار دهید.","چند ثانیه نگه دارید.","آهسته رها کنید و انگشتان را کامل باز کنید."],"commonMistakes":["فشار دادن با حداکثر قدرت","خم شدن مچ به پایین","حبس نفس"],"whenToStop":"با درد تیز آرنج، مچ یا شست، یا بی‌حسی تازه توقف کنید."}'::jsonb),
-  ('ex_tendon_gliding', '{"name":"لغزاندن تاندون‌های انگشتان","purpose":"حرکت دادن تاندون‌های انگشتان در کل مسیرشان برای کاهش خشکی.","howTo":["با انگشتان صاف و مچ در حالت طبیعی شروع کنید.","فقط نوک انگشتان را به شکل قلاب خم کنید و دوباره صاف کنید.","مشت کامل کنید و دوباره صاف کنید.","انگشتان را صاف نگه دارید و فقط از بند پایه خم کنید (مثل رومیزی)، بعد صاف کنید."],"commonMistakes":["خم شدن مچ","عجله در رفتن از یک حالت به حالت بعد","فشار تا حد درد یا گزگز"],"whenToStop":"اگر گزگز یا بی‌حسی بیشتر شد و بعد از تمرین باقی ماند، توقف کنید."}'::jsonb),
   ('ex_thumb_opposition', '{"name":"رساندن شست به انگشتان","purpose":"حفظ حرکت و کنترل شست برای گرفتن و نگه داشتن.","howTo":["ساعد را روی میز بگذارید؛ دست باز و شل باشد.","نوک شست را به نوبت به نوک هر انگشت برسانید و یک حلقه گرد بسازید.","سپس شست را کاملاً از کف دست دور کنید و باز کنید.","آهسته و در دامنه راحت حرکت کنید."],"commonMistakes":["صاف فشار دادن شست به انگشت به جای حلقه گرد","حرکت دادن مچ","ادامه با درد تیز"],"whenToStop":"با درد تیز در قاعده شست یا مچ توقف کنید."}'::jsonb);
 
 insert into public.exercise_catalog_versions (

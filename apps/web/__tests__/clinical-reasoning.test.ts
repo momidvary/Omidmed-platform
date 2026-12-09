@@ -201,6 +201,52 @@ describe("hypothesis ranking", () => {
     expect(midportion.hypotheses[0].id).toBe("a_achilles_tendinopathy");
   });
 
+  it("ranks the elbow and wrist-hand hypotheses on their typical findings", () => {
+    const lateral = rankHypotheses(
+      "elbow",
+      findings({ e_lateral_grip: "yes", e_neck_arm: "no" }, { e_lateral_palpation: "positive", e_resisted_wrist_ext: "positive" }),
+      44
+    )!;
+    expect(lateral.hypotheses[0].id).toBe("e_lateral");
+    const ulnar = rankHypotheses(
+      "elbow",
+      findings({ e_ulnar_paraesthesia: "yes" }, { e_elbow_flexion_test: "positive", e_lateral_palpation: "negative" }),
+      38
+    )!;
+    expect(ulnar.hypotheses[0].id).toBe("e_ulnar");
+    const cts = rankHypotheses(
+      "wrist-hand",
+      findings({ w_night_numbness: "yes" }, { w_phalen: "positive", w_carpal_compression: "positive" }),
+      52
+    )!;
+    expect(cts.hypotheses[0].id).toBe("w_cts");
+    const dequervain = rankHypotheses(
+      "wrist-hand",
+      findings({ w_radial_wrist_thumb: "yes" }, { w_finkelstein: "positive", w_first_compartment: "positive" }),
+      33
+    )!;
+    expect(dequervain.hypotheses[0].id).toBe("w_dequervain");
+    const thumbOa = rankHypotheses(
+      "wrist-hand",
+      findings({ w_thumb_base: "yes" }, { w_cmc_grind: "positive", w_finkelstein: "negative" }),
+      62
+    )!;
+    expect(thumbOa.hypotheses[0].id).toBe("w_thumb_oa");
+  });
+
+  it("sends suspected elbow and wrist injuries for medical review, not rehab", () => {
+    const biceps = rankHypotheses("elbow", findings({ e_anterior_pop: "yes" }, { e_hook: "positive" }), 46)!;
+    expect(biceps.medicalReview.map((h) => h.id)).toContain("e_distal_biceps");
+    const scaphoid = rankHypotheses("wrist-hand", findings({ w_foosh: "yes" }, { w_snuffbox: "positive" }), 22)!;
+    expect(scaphoid.medicalReview.map((h) => h.id)).toContain("w_scaphoid");
+    const severe = rankHypotheses(
+      "wrist-hand",
+      findings({ w_night_numbness: "yes", w_constant_numbness: "yes" }, { w_thenar_weakness: "positive" }),
+      64
+    )!;
+    expect(severe.medicalReview.map((h) => h.id)).toContain("w_cts_severe");
+  });
+
   it("maps scores to support levels", () => {
     expect(supportLevel(5)).toBe("stronger");
     expect(supportLevel(2)).toBe("some");
@@ -270,6 +316,17 @@ describe("screening rules", () => {
     expect(screeningRuleApplies(ottawaKnee, { k_twisting: "yes" }, "")).toBe(true);
     expect(screeningRuleApplies(ottawaKnee, {}, "Fell on the knee playing football")).toBe(true);
     expect(screeningRuleApplies(ottawaKnee, {}, "زمین خوردن هنگام دویدن")).toBe(true);
+  });
+
+  it("shows the elbow and scaphoid fracture rules only after an injury", () => {
+    const elbowFracture = regionKnowledge.elbow!.screeningRules[0];
+    expect(screeningRuleApplies(elbowFracture, { e_lateral_grip: "yes" }, "Pain after painting the house")).toBe(false);
+    expect(screeningRuleApplies(elbowFracture, { e_trauma: "yes" }, "")).toBe(true);
+    const scaphoid = regionKnowledge["wrist-hand"]!.screeningRules[0];
+    expect(screeningRuleApplies(scaphoid, {}, "Fell on the outstretched hand")).toBe(true);
+    expect(screeningRuleApplies(scaphoid, { w_thumb_base: "yes" }, "")).toBe(false);
+    // Constant numbness or thenar weakness is always flagged.
+    expect(screeningRuleApplies(regionKnowledge["wrist-hand"]!.screeningRules[1], {}, "")).toBe(true);
   });
 
   it("always shows rules without a trauma condition", () => {

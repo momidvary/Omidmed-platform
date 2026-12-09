@@ -31,6 +31,8 @@ export type BodyRegionId =
   | "hip"
   | "knee"
   | "ankle-foot"
+  | "elbow"
+  | "wrist-hand"
   | "post-op"
   | "neuro"
   | "sports";

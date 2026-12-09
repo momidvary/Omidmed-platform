@@ -174,3 +174,43 @@ export const HAMSTRING_LSI: OutcomeMeasure = {
     "قدرت ایزومتریک فلکشن زانو بدون درد و دامنه اکستنشن فعال زانو در مقایسه با سمت مقابل، هر ۱ تا ۲ هفته؛ تقارن نزدیک، معیار رایج بازگشت به ورزش است."
   ),
 };
+
+export const PRTEE: OutcomeMeasure = {
+  name: "PRTEE",
+  detail: L(
+    "Patient-Rated Tennis Elbow Evaluation (pain and function, 0–100) at baseline and every 4–6 weeks.",
+    "پرسشنامه ارزیابی آرنج تنیس‌بازان از دید بیمار (PRTEE، درد و عملکرد، ۰ تا ۱۰۰) در شروع و هر ۴ تا ۶ هفته."
+  ),
+};
+
+export const PAIN_FREE_GRIP: OutcomeMeasure = {
+  name: "Pain-free grip strength",
+  detail: L(
+    "Dynamometer grip force at the onset of pain, elbow straight, compared with the other side; repeat each visit.",
+    "نیروی گرفتن با دینامومتر تا شروع درد، با آرنج صاف، در مقایسه با سمت دیگر؛ در هر جلسه تکرار شود."
+  ),
+};
+
+export const BCTQ: OutcomeMeasure = {
+  name: "Boston Carpal Tunnel Questionnaire",
+  detail: L(
+    "Symptom severity and functional status scales (1–5) at baseline and every 4–6 weeks.",
+    "مقیاس شدت علائم و وضعیت عملکردی پرسشنامه بوستون (۱ تا ۵) در شروع و هر ۴ تا ۶ هفته."
+  ),
+};
+
+export const QUICKDASH: OutcomeMeasure = {
+  name: "QuickDASH",
+  detail: L(
+    "11-item upper-limb disability score (0–100) at baseline and every 4–6 weeks.",
+    "پرسشنامه ۱۱ سؤالی ناتوانی اندام فوقانی (QuickDASH، ۰ تا ۱۰۰) در شروع و هر ۴ تا ۶ هفته."
+  ),
+};
+
+export const GRIP_PINCH: OutcomeMeasure = {
+  name: "Grip and pinch strength",
+  detail: L(
+    "Dynamometer grip and key/tip pinch strength with pain rating, compared with the other hand.",
+    "قدرت گرفتن و گرفتن نوک‌انگشتی (کلیدی و نوک‌به‌نوک) با دینامومتر همراه با نمره درد، در مقایسه با دست دیگر."
+  ),
+};

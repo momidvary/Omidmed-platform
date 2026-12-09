@@ -149,6 +149,8 @@ function pickOutcomeMeasures(c: PatientCase): string[] {
     knee: ["KOOS", "Lower Extremity Functional Scale"],
     hip: ["HOOS", "Lower Extremity Functional Scale"],
     "ankle-foot": ["FAAM", "Lower Extremity Functional Scale"],
+    elbow: ["PRTEE", "Pain-free grip strength", "QuickDASH"],
+    "wrist-hand": ["Boston Carpal Tunnel Questionnaire", "QuickDASH"],
     "post-op": ["Lower Extremity Functional Scale", "Timed Up and Go"],
     neuro: ["Berg Balance Scale", "Timed Up and Go", "10-metre walk test"],
     sports: ["Lower Extremity Functional Scale", "Hop test battery"],

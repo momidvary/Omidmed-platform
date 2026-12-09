@@ -7,6 +7,7 @@ import {
   additionalHipProtocols,
   additionalShoulderProtocols,
 } from "@/lib/clinical/protocols/additional";
+import { elbowProtocols, wristHandProtocols } from "@/lib/clinical/protocols/elbowHand";
 import type { Protocol } from "@/lib/clinical/protocols/types";
 import { regionKnowledge, type LocalizedText } from "@/lib/clinical/reasoning/knowledge";
 
@@ -18,6 +19,8 @@ export const protocols: readonly Protocol[] = [
   ...neckProtocols,
   ...shoulderProtocols,
   ...additionalShoulderProtocols,
+  ...elbowProtocols,
+  ...wristHandProtocols,
   ...hipProtocols,
   ...additionalHipProtocols,
   ...kneeProtocols,

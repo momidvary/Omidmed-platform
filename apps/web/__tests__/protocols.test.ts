@@ -100,6 +100,10 @@ describe("condition protocols", () => {
       hamstring_strain: "h_hamstring",
       syndesmosis_sprain: "a_syndesmosis",
       achilles_insertional: "a_achilles_insertional",
+      lateral_elbow_tendinopathy: "e_lateral",
+      carpal_tunnel: "w_cts",
+      de_quervain: "w_dequervain",
+      thumb_base_oa: "w_thumb_oa",
     };
     for (const [id, hypothesis] of Object.entries(expected)) {
       expect(protocolForHypothesis(hypothesis)?.id, hypothesis).toBe(id);
@@ -109,6 +113,22 @@ describe("condition protocols", () => {
   it("never load insertional Achilles tendinopathy into dorsiflexion off a step", () => {
     const insertional = protocolById("achilles_insertional")!;
     for (const phase of insertional.phases) expect(phase.exercises).not.toContain("ex_eccentric_heel_drop");
+  });
+
+  it("keep elbow and hand protocols conservative and evidence-honest", () => {
+    const lateral = protocolById("lateral_elbow_tendinopathy")!;
+    expect(lateral.summary.en).toMatch(/injection/i);
+    expect(lateral.phases[0].exercises[0]).toBe("ex_wrist_ext_isometric");
+    const cts = protocolById("carpal_tunnel")!;
+    expect(cts.summary.en).toMatch(/limited/);
+    expect(cts.watchFor.map((item) => item.en).join(" ")).toMatch(/thenar/);
+    // Nerve gliding has conflicting evidence: it is not a prescribed phase exercise.
+    for (const phase of cts.phases) expect(phase.exercises).not.toContain("ex_median_nerve_slider");
+    const thumb = protocolById("thumb_base_oa")!;
+    expect(thumb.summary.en).toMatch(/no extra benefit/);
+    for (const id of ["e_distal_biceps", "e_fracture", "w_scaphoid", "w_cts_severe"]) {
+      expect(protocolForHypothesis(id), id).toBeUndefined();
+    }
   });
 
   it("cite the same PMID with the same DOI everywhere", () => {

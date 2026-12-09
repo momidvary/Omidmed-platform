@@ -1524,6 +1524,16 @@ begin
   exception when invalid_parameter_value then null;
   end;
 
+  begin
+    perform public.record_case_assessment_revision(
+      '50000000-0000-4000-8000-000000000001', v_correction_id,
+      'reassessment', 'Unknown body region from an old client', clock_timestamp(),
+      jsonb_set(v_payload, '{region}', '"forearm"'::jsonb)
+    );
+    raise exception 'FAIL: unknown assessment region was accepted';
+  exception when invalid_parameter_value then null;
+  end;
+
   v_payload := jsonb_set(
     v_payload, '{patient_goal}', '"Return to stairs without limitation"'::jsonb
   );
@@ -1563,6 +1573,77 @@ begin
   end;
 end $$;
 reset role;
+
+-- Migration 034: elbow and wrist/hand are accepted everywhere a case region
+-- is validated, and unknown regions are still rejected.
+do $$
+declare
+  v_payload jsonb := jsonb_build_object(
+    'name', 'CI region check', 'age', 40, 'gender', 'female',
+    'region', 'elbow', 'main_complaint', 'Lateral elbow pain',
+    'pain_location', '', 'pain_intensity', 3, 'duration', '',
+    'mechanism', '', 'aggravating', '', 'easing', '',
+    'medical_history', '', 'surgical_history', '', 'imaging', '',
+    'medications', '', 'functional_limitations', '', 'patient_goal', ''
+  );
+  v_region text;
+begin
+  foreach v_region in array array['elbow', 'wrist-hand', 'knee'] loop
+    if not private.is_valid_case_assessment_payload(
+      jsonb_set(v_payload, '{region}', to_jsonb(v_region))
+    ) then
+      raise exception 'FAIL: assessment validator rejects region %', v_region;
+    end if;
+  end loop;
+  foreach v_region in array array['wrist', 'hand', 'Elbow', ''] loop
+    if private.is_valid_case_assessment_payload(
+      jsonb_set(v_payload, '{region}', to_jsonb(v_region))
+    ) then
+      raise exception 'FAIL: assessment validator accepts region %', v_region;
+    end if;
+  end loop;
+  if (
+    select count(*)
+    from pg_catalog.pg_constraint constraint_row
+    where constraint_row.conrelid in (
+            'public.case_assessment_versions'::regclass,
+            'public.case_clinical_findings'::regclass
+          )
+      and constraint_row.contype = 'c'
+      and pg_catalog.pg_get_constraintdef(constraint_row.oid) like '%ankle-foot%'
+  ) <> 2
+  or (
+    select count(*)
+    from pg_catalog.pg_constraint constraint_row
+    where constraint_row.conname in (
+            'case_assessment_versions_clinician_shape_check',
+            'case_clinical_findings_region_check'
+          )
+      and constraint_row.convalidated
+      and pg_catalog.pg_get_constraintdef(constraint_row.oid) like '%''wrist-hand''%'
+      and pg_catalog.pg_get_constraintdef(constraint_row.oid) like '%''elbow''%'
+  ) <> 2 then
+    raise exception 'FAIL: region table checks were not replaced exactly once';
+  end if;
+  if exists (
+    select 1 from public.exercise_catalog_versions catalog
+    where catalog.exercise_id in (
+            'ex_wrist_ext_isometric', 'ex_wrist_ext_eccentric',
+            'ex_forearm_rotation', 'ex_grip_strength', 'ex_tendon_gliding',
+            'ex_thumb_opposition'
+          )
+      and catalog.active
+  ) or (
+    select count(*) from public.exercise_catalog_versions catalog
+    where catalog.exercise_id in (
+            'ex_wrist_ext_isometric', 'ex_wrist_ext_eccentric',
+            'ex_forearm_rotation', 'ex_grip_strength', 'ex_tendon_gliding',
+            'ex_thumb_opposition'
+          )
+  ) <> 6 then
+    raise exception 'FAIL: elbow and wrist exercises must be stored inactive';
+  end if;
+end $$;
 
 do $$
 begin

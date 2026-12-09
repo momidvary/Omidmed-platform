@@ -57,7 +57,7 @@ const en = {
   regression: "Regression",
   regionShort: {
     neck: "Neck", shoulder: "Shoulder", "low-back": "Low back", hip: "Hip",
-    knee: "Knee", "ankle-foot": "Ankle & foot", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
+    knee: "Knee", "ankle-foot": "Ankle & foot", elbow: "Elbow", "wrist-hand": "Wrist & hand", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
   } as Record<BodyRegionId, string>,
   all: "All",
   regionFilter: "Body region",
@@ -148,7 +148,7 @@ export const exerciseLibraryText: PageText<typeof en> = {
     regression: "پسرفت",
     regionShort: {
       neck: "گردن", shoulder: "شانه", "low-back": "کمر", hip: "لگن و ران",
-      knee: "زانو", "ankle-foot": "مچ و کف پا", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
+      knee: "زانو", "ankle-foot": "مچ و کف پا", elbow: "آرنج", "wrist-hand": "مچ دست و دست", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
     },
     all: "همه",
     regionFilter: "ناحیه بدن",

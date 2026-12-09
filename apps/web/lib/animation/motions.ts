@@ -168,6 +168,17 @@ const SIDE_PLANK_BASE: Pose = {
 
 /* ── Motions ───────────────────────────────────────────────────── */
 
+/** Seated with the forearm resting on a table, palm down, hand past the edge. */
+const DESK_ARM: Pose = P(SIT, { armN: { a: -60, b: 0 } });
+function forearmOnDesk(props: Prop[] = []): Motion {
+  return {
+    keys: [DESK_ARM, DESK_ARM],
+    props: [CHAIR, { kind: "box", x: 196, w: 40, h: FLOOR - 142 }, ...props],
+    glow: ["nearForearm"],
+    zoom: { scale: 1.8, at: [225, 130] },
+  };
+}
+
 export const motions: Record<string, Motion> = {
   /* Knee and post-op */
   ex_quad_sets: {
@@ -488,6 +499,16 @@ export const motions: Record<string, Motion> = {
     zoom: { scale: 1.7, at: [215, 70] },
     tempo: 1.4,
   },
+
+  /* Elbow, wrist and hand. The figure has no hand segment, so these show the
+     supported start position with the working forearm highlighted; the
+     written steps describe the small wrist, finger or thumb movement. */
+  ex_wrist_ext_isometric: forearmOnDesk(),
+  ex_wrist_ext_eccentric: forearmOnDesk([{ kind: "weight", at: { joint: "nearWrist", dx: 6, dy: 3 } }]),
+  ex_forearm_rotation: forearmOnDesk([{ kind: "stick", from: { joint: "nearWrist", dx: 3 }, to: { joint: "nearWrist", dx: 3, dy: -18 } }]),
+  ex_grip_strength: forearmOnDesk([{ kind: "weight", at: { joint: "nearWrist", dx: 6 } }]),
+  ex_tendon_gliding: forearmOnDesk(),
+  ex_thumb_opposition: forearmOnDesk(),
 
   /* Shoulder */
   ex_pendulum: {

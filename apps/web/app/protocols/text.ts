@@ -13,7 +13,7 @@ const en = {
   procedure: "Operation",
   regionShort: {
     neck: "Neck", shoulder: "Shoulder", "low-back": "Low back", hip: "Hip",
-    knee: "Knee", "ankle-foot": "Ankle & foot", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
+    knee: "Knee", "ankle-foot": "Ankle & foot", elbow: "Elbow", "wrist-hand": "Wrist & hand", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
   } as Record<string, string>,
   open: (name: string) => `Open protocol: ${name}`,
   breadcrumb: "Breadcrumb",
@@ -54,7 +54,7 @@ export const protocolText: PageText<typeof en> = {
     procedure: "نوع عمل",
     regionShort: {
       neck: "گردن", shoulder: "شانه", "low-back": "کمر", hip: "لگن و ران",
-      knee: "زانو", "ankle-foot": "مچ و کف پا", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
+      knee: "زانو", "ankle-foot": "مچ و کف پا", elbow: "آرنج", "wrist-hand": "مچ دست و دست", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
     },
     open: (name) => `باز کردن پروتکل ${name}`,
     breadcrumb: "مسیر صفحه",

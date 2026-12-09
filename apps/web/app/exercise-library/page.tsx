@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { exerciseLibraryText } from "./text";
 
 /** Regions that have at least one exercise, in a clinical order. */
-const REGIONS: BodyRegionId[] = (["low-back", "neck", "shoulder", "hip", "knee", "ankle-foot", "post-op"] as const)
+const REGIONS: BodyRegionId[] = (["low-back", "neck", "shoulder", "elbow", "wrist-hand", "hip", "knee", "ankle-foot", "post-op"] as const)
   .filter((id) => exercises.some((exercise) => exercise.region === id));
 
 export default function ExerciseLibraryPage() {

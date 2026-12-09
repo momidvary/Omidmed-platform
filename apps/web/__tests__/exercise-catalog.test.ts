@@ -8,10 +8,18 @@ import { legacyPatientContentFa, localizeExercise } from "@/lib/data/exerciseLib
 import { exercises } from "@/lib/data/exercises";
 import { EXERCISE_CATEGORIES } from "@/lib/types";
 
-const migration = readFileSync(
-  join(__dirname, "../../../database/migrations/031_exercise_library_expansion.sql"),
-  "utf8"
-);
+const readMigration = (file: string) =>
+  readFileSync(join(__dirname, "../../../database/migrations", file), "utf8");
+// Catalog version 1 rows for pending exercises, in the order they were added.
+const catalogMigrations = {
+  "031": readMigration("031_exercise_library_expansion.sql"),
+  "034": readMigration("034_elbow_wrist_regions.sql"),
+} as const;
+const migration = Object.values(catalogMigrations).join("\n");
+const ELBOW_WRIST_IDS = [
+  "ex_wrist_ext_isometric", "ex_wrist_ext_eccentric", "ex_forearm_rotation",
+  "ex_grip_strength", "ex_tendon_gliding", "ex_thumb_opposition",
+];
 const sqlRow = (id: string, content: unknown) =>
   `('${id}', '${JSON.stringify(content).replaceAll("'", "''")}'::jsonb)`;
 const persian = /[؀-ۿ]/;
@@ -30,7 +38,7 @@ describe("expanded exercise library", () => {
     for (const entry of catalogEntries) expect(entry.review, entry.id).toBe("pending");
   });
 
-  it("stores every pending exercise in migration 031 with the exact patient text", () => {
+  it("stores every pending exercise in a catalog migration with the exact patient text", () => {
     const pending = exercises.filter((exercise) => exercise.review === "pending");
     for (const exercise of pending) {
       const entry = catalogEntries.find((candidate) => candidate.id === exercise.id);
@@ -41,8 +49,29 @@ describe("expanded exercise library", () => {
     const rows = migration.match(/^ {2}\('ex_[a-z0-9_]+', '/gm) ?? [];
     expect(rows).toHaveLength(pending.length);
     // Rows are inserted inactive; activation is a separate reviewed migration.
-    expect(migration).toMatch(/'hex'\),\s+false\s+from pg_temp\.exercise_library_031/);
-    expect(migration).not.toMatch(/active\s*=\s*true/);
+    for (const [version, sql] of Object.entries(catalogMigrations)) {
+      expect(sql).toMatch(new RegExp(`'hex'\\),\\s+false\\s+from pg_temp\\.exercise_library_${version}`));
+      expect(sql).not.toMatch(/active\s*=\s*true/);
+    }
+    // Each exercise is stored once, and the elbow/hand set lives in 034.
+    for (const id of ELBOW_WRIST_IDS) {
+      expect(catalogMigrations["034"].includes(`  ('${id}', '`), id).toBe(true);
+      expect(catalogMigrations["031"].includes(`  ('${id}', '`), id).toBe(false);
+    }
+  });
+
+  it("adds elbow and wrist-hand exercises with conservative clinician precautions", () => {
+    const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+    for (const id of ELBOW_WRIST_IDS) {
+      const exercise = byId.get(id);
+      expect(exercise, id).toBeDefined();
+      expect(["elbow", "wrist-hand"]).toContain(exercise!.region);
+      expect(exercise!.review, id).toBe("pending");
+    }
+    expect(byId.get("ex_tendon_gliding")!.precautions).toMatch(/limited/);
+    expect(byId.get("ex_tendon_gliding")!.precautions).toMatch(/thenar wasting/);
+    expect(byId.get("ex_thumb_opposition")!.precautions).toMatch(/de Quervain/);
+    expect(laddersFor("ex_wrist_ext_eccentric").map((ladder) => ladder.id)).toContain("forearm_loading");
   });
 
   it("keeps patient content within the database bounds", () => {

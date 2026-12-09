@@ -151,6 +151,19 @@
         "ex_balance_reach",
         "ex_hop_progression"
       ]
+    },
+    {
+      "id": "forearm_loading",
+      "label": {
+        "en": "Elbow and forearm: tendon loading",
+        "fa": "آرنج و ساعد: بارگذاری تاندون"
+      },
+      "steps": [
+        "ex_wrist_ext_isometric",
+        "ex_grip_strength",
+        "ex_wrist_ext_eccentric",
+        "ex_forearm_rotation"
+      ]
     }
   ],
   "legacy": {
@@ -3519,6 +3532,400 @@
         "whenToStop": "با درد تیز، خالی کردن پا یا ورم پس از تمرین توقف کنید.",
         "progression": "پرش به جلو و پهلو، سپس پرش برای مسافت.",
         "regression": "فقط پرش دوپا یا بالا رفتن روی پنجه."
+      }
+    },
+    {
+      "id": "ex_wrist_ext_isometric",
+      "review": "pending",
+      "region": "elbow",
+      "category": "isometric",
+      "difficulty": "beginner",
+      "stage": [
+        "acute",
+        "subacute"
+      ],
+      "equipment": {
+        "en": "Table; other hand or light band",
+        "fa": "میز؛ دست دیگر یا کش سبک"
+      },
+      "goal": {
+        "en": "Low-irritability wrist-extensor loading",
+        "fa": "بارگذاری اکستانسورهای مچ با تحریک کم"
+      },
+      "defaultDosage": {
+        "targetSets": 5,
+        "targetReps": 1,
+        "holdSeconds": 30,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "For lateral elbow tendinopathy when loading is still painful; keep pain within the agreed limit and settled by the next morning. Reassess for neck or nerve sources when symptoms spread or tingle.",
+        "fa": "برای تاندینوپاتی خارج آرنج وقتی بارگذاری هنوز دردناک است؛ درد در حد توافق‌شده بماند و تا صبح روز بعد آرام شود. اگر علائم پخش شد یا گزگز داشت، منشأ گردنی یا عصبی دوباره بررسی شود."
+      },
+      "en": {
+        "name": "Isometric Wrist Extension",
+        "purpose": "Load the wrist extensor tendons without movement while the elbow is still irritable.",
+        "howTo": [
+          "Sit with the forearm resting on a table, palm down, hand over the edge.",
+          "Place the other hand on the back of this hand.",
+          "Push the hand up into the other hand without letting the wrist move.",
+          "Hold steadily, then relax slowly."
+        ],
+        "commonMistakes": [
+          "Pushing too hard at the start",
+          "Lifting the forearm off the table",
+          "Holding the breath"
+        ],
+        "whenToStop": "Stop if elbow pain rises above the agreed limit or is worse the next morning.",
+        "progression": "Hold with the elbow straighter, then move to slow wrist-extension lifts.",
+        "regression": "Push more gently or hold for a shorter time."
+      },
+      "fa": {
+        "name": "انقباض ایستای بازکننده‌های مچ",
+        "purpose": "بارگذاری تاندون‌های بازکننده مچ بدون حرکت، وقتی آرنج هنوز حساس است.",
+        "howTo": [
+          "بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست بیرون از لبه میز باشد.",
+          "دست دیگر را روی پشت این دست بگذارید.",
+          "دست را به سمت بالا به دست دیگر فشار دهید، بدون اینکه مچ حرکت کند.",
+          "یکنواخت نگه دارید و بعد آرام شل کنید."
+        ],
+        "commonMistakes": [
+          "فشار زیاد در شروع",
+          "بلند شدن ساعد از روی میز",
+          "حبس نفس"
+        ],
+        "whenToStop": "اگر درد آرنج از حد توافق‌شده بیشتر شد یا صبح روز بعد بدتر بود، توقف کنید.",
+        "progression": "نگه داشتن با آرنج صاف‌تر و سپس بالا آوردن آهسته مچ.",
+        "regression": "فشار ملایم‌تر یا زمان نگه داشتن کوتاه‌تر."
+      }
+    },
+    {
+      "id": "ex_wrist_ext_eccentric",
+      "review": "pending",
+      "region": "elbow",
+      "category": "strength",
+      "difficulty": "intermediate",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Table; light dumbbell",
+        "fa": "میز؛ دمبل سبک"
+      },
+      "goal": {
+        "en": "Wrist-extensor strength and tendon capacity",
+        "fa": "قدرت بازکننده‌های مچ و ظرفیت تاندون"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 15,
+        "restSeconds": 60,
+        "painLimit": 3,
+        "tempo": "3-0-1"
+      },
+      "precautions": {
+        "en": "Start light and progress the weight only when pain stays within the agreed limit during and after loading. The other hand helps the weight back up so only the slow lowering is loaded.",
+        "fa": "با وزنه سبک شروع شود و وزنه فقط وقتی افزایش یابد که درد در حین و بعد از تمرین در حد توافق‌شده بماند. دست دیگر وزنه را بالا می‌برد تا فقط پایین آوردن آهسته بار داشته باشد."
+      },
+      "en": {
+        "name": "Slow Wrist-Extension Lowering",
+        "purpose": "Build wrist-extensor strength for lateral elbow pain with a slow, controlled lowering.",
+        "howTo": [
+          "Sit with the forearm on a table, palm down, hand over the edge holding a light weight.",
+          "Use the other hand to help the wrist up to the top.",
+          "Let go with the helping hand and lower the weight slowly over about three seconds.",
+          "Help it back up and repeat."
+        ],
+        "commonMistakes": [
+          "Dropping the weight quickly",
+          "Lifting the elbow off the table",
+          "Gripping harder than needed"
+        ],
+        "whenToStop": "Stop if elbow pain rises above the agreed limit or is worse the next day.",
+        "progression": "Add weight gradually, or do the lowering with the elbow straight.",
+        "regression": "Use no weight, or go back to the isometric hold."
+      },
+      "fa": {
+        "name": "پایین آوردن آهسته مچ با وزنه",
+        "purpose": "افزایش قدرت بازکننده‌های مچ در درد خارج آرنج، با پایین آوردن آهسته و کنترل‌شده.",
+        "howTo": [
+          "بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست با یک وزنه سبک بیرون از لبه میز باشد.",
+          "با کمک دست دیگر مچ را تا بالا ببرید.",
+          "دست کمکی را بردارید و وزنه را در حدود سه ثانیه آهسته پایین بیاورید.",
+          "دوباره با کمک بالا ببرید و تکرار کنید."
+        ],
+        "commonMistakes": [
+          "پایین انداختن سریع وزنه",
+          "بلند شدن آرنج از روی میز",
+          "فشار بیش از حد لازم در گرفتن"
+        ],
+        "whenToStop": "اگر درد آرنج از حد توافق‌شده بیشتر شد یا روز بعد بدتر بود، توقف کنید.",
+        "progression": "افزایش تدریجی وزنه، یا انجام با آرنج صاف.",
+        "regression": "بدون وزنه، یا برگشت به انقباض ایستا."
+      }
+    },
+    {
+      "id": "ex_forearm_rotation",
+      "review": "pending",
+      "region": "elbow",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Hammer or weighted bar",
+        "fa": "چکش یا میله وزنه‌دار"
+      },
+      "goal": {
+        "en": "Forearm rotation control and strength",
+        "fa": "کنترل و قدرت چرخش ساعد"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 12,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Hold the hammer near the head first; sliding the hand down the handle makes it harder. Not after an acute elbow injury until fracture or instability has been excluded.",
+        "fa": "ابتدا چکش را نزدیک سر آن بگیرید؛ پایین بردن دست روی دسته تمرین را سخت‌تر می‌کند. بعد از آسیب حاد آرنج تا رد شکستگی یا ناپایداری انجام نشود."
+      },
+      "en": {
+        "name": "Forearm Rotation with a Hammer",
+        "purpose": "Strengthen turning the palm up and down for daily tasks such as using a screwdriver or a door handle.",
+        "howTo": [
+          "Sit with the elbow bent at a right angle and the forearm resting on your thigh or a table.",
+          "Hold a hammer upright, gripping close to its head.",
+          "Slowly turn the palm down, then back to the start.",
+          "Slowly turn the palm up, then back to the start."
+        ],
+        "commonMistakes": [
+          "Moving the elbow away from the body",
+          "Turning quickly",
+          "Gripping too far down the handle too soon"
+        ],
+        "whenToStop": "Stop with sharp elbow pain or pain that stays worse afterwards.",
+        "progression": "Hold the handle further from the head.",
+        "regression": "Turn the forearm without holding anything."
+      },
+      "fa": {
+        "name": "چرخاندن ساعد با چکش",
+        "purpose": "تقویت چرخاندن کف دست به بالا و پایین برای کارهای روزمره مثل پیچ‌گوشتی یا دستگیره در.",
+        "howTo": [
+          "بنشینید؛ آرنج حدود ۹۰ درجه خم و ساعد روی ران یا میز باشد.",
+          "چکش را عمودی و نزدیک به سر آن بگیرید.",
+          "آهسته کف دست را رو به پایین بچرخانید و به وسط برگردید.",
+          "آهسته کف دست را رو به بالا بچرخانید و به وسط برگردید."
+        ],
+        "commonMistakes": [
+          "دور شدن آرنج از بدن",
+          "چرخاندن سریع",
+          "گرفتن خیلی زود از انتهای دسته"
+        ],
+        "whenToStop": "با درد تیز آرنج یا دردی که بعد از تمرین بدتر می‌ماند، توقف کنید.",
+        "progression": "گرفتن دسته در فاصله دورتر از سر چکش.",
+        "regression": "چرخاندن ساعد بدون وسیله."
+      }
+    },
+    {
+      "id": "ex_grip_strength",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "strength",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "Soft ball, putty or towel",
+        "fa": "توپ نرم، خمیر تمرینی یا حوله"
+      },
+      "goal": {
+        "en": "Grip and pinch strength",
+        "fa": "قدرت گرفتن و گرفتن نوک‌انگشتی"
+      },
+      "defaultDosage": {
+        "targetSets": 3,
+        "targetReps": 10,
+        "holdSeconds": 3,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Pain-free or low-pain grip only. In lateral elbow tendinopathy grip with the elbow bent first; in thumb-base osteoarthritis avoid hard key pinch and use a light, open-hand grip.",
+        "fa": "فقط گرفتن بدون درد یا با درد کم. در تاندینوپاتی خارج آرنج ابتدا با آرنج خم انجام شود؛ در آرتروز قاعده شست از فشار محکم بین شست و کنار انگشت اشاره پرهیز و از گرفتن سبک با دست باز استفاده شود."
+      },
+      "en": {
+        "name": "Grip Squeeze",
+        "purpose": "Build grip strength for carrying, opening and holding objects.",
+        "howTo": [
+          "Sit with the forearm supported and hold a soft ball or putty.",
+          "Squeeze gently and steadily with the whole hand.",
+          "Hold for a few seconds.",
+          "Release slowly and fully open the fingers."
+        ],
+        "commonMistakes": [
+          "Squeezing as hard as possible",
+          "Bending the wrist down",
+          "Holding the breath"
+        ],
+        "whenToStop": "Stop with sharp pain in the elbow, wrist or thumb, or new numbness.",
+        "progression": "Firmer putty, longer holds, or grip with the elbow straight.",
+        "regression": "Softer ball or a rolled towel, with a lighter squeeze."
+      },
+      "fa": {
+        "name": "فشردن توپ برای قدرت گرفتن",
+        "purpose": "افزایش قدرت گرفتن برای حمل، باز کردن و نگه داشتن وسایل.",
+        "howTo": [
+          "بنشینید، ساعد را تکیه دهید و یک توپ نرم یا خمیر تمرینی در دست بگیرید.",
+          "با کل دست آرام و یکنواخت فشار دهید.",
+          "چند ثانیه نگه دارید.",
+          "آهسته رها کنید و انگشتان را کامل باز کنید."
+        ],
+        "commonMistakes": [
+          "فشار دادن با حداکثر قدرت",
+          "خم شدن مچ به پایین",
+          "حبس نفس"
+        ],
+        "whenToStop": "با درد تیز آرنج، مچ یا شست، یا بی‌حسی تازه توقف کنید.",
+        "progression": "خمیر سفت‌تر، نگه داشتن طولانی‌تر یا انجام با آرنج صاف.",
+        "regression": "توپ نرم‌تر یا حوله لوله‌شده با فشار سبک‌تر."
+      }
+    },
+    {
+      "id": "ex_tendon_gliding",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "acute",
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Finger-flexor tendon gliding",
+        "fa": "لغزش تاندون‌های خم‌کننده انگشتان"
+      },
+      "defaultDosage": {
+        "targetSets": 1,
+        "targetReps": 5,
+        "holdSeconds": 3,
+        "timesPerDay": 3
+      },
+      "precautions": {
+        "en": "Comfort and mobility exercise only; evidence for exercise in carpal tunnel syndrome is limited. Refer for medical review with constant numbness, weakness or thenar wasting.",
+        "fa": "فقط تمرین راحتی و تحرک است؛ شواهد تمرین در سندرم تونل کارپ محدود است. با بی‌حسی دائم، ضعف یا تحلیل عضلات کف دست زیر شست، برای ارزیابی پزشکی ارجاع شود."
+      },
+      "en": {
+        "name": "Tendon Gliding",
+        "purpose": "Move the finger tendons through their full glide to ease stiffness.",
+        "howTo": [
+          "Start with the fingers straight and the wrist in a neutral position.",
+          "Bend only the tips of the fingers into a hook, then straighten.",
+          "Make a full fist, then straighten.",
+          "Bend at the knuckles with the fingers straight like a table top, then straighten."
+        ],
+        "commonMistakes": [
+          "Bending the wrist",
+          "Rushing through the positions",
+          "Forcing into pain or tingling"
+        ],
+        "whenToStop": "Stop if tingling or numbness increases and stays after the exercise.",
+        "progression": "Hold each position a little longer.",
+        "regression": "Do fewer positions or a smaller range."
+      },
+      "fa": {
+        "name": "لغزاندن تاندون‌های انگشتان",
+        "purpose": "حرکت دادن تاندون‌های انگشتان در کل مسیرشان برای کاهش خشکی.",
+        "howTo": [
+          "با انگشتان صاف و مچ در حالت طبیعی شروع کنید.",
+          "فقط نوک انگشتان را به شکل قلاب خم کنید و دوباره صاف کنید.",
+          "مشت کامل کنید و دوباره صاف کنید.",
+          "انگشتان را صاف نگه دارید و فقط از بند پایه خم کنید (مثل رومیزی)، بعد صاف کنید."
+        ],
+        "commonMistakes": [
+          "خم شدن مچ",
+          "عجله در رفتن از یک حالت به حالت بعد",
+          "فشار تا حد درد یا گزگز"
+        ],
+        "whenToStop": "اگر گزگز یا بی‌حسی بیشتر شد و بعد از تمرین باقی ماند، توقف کنید.",
+        "progression": "نگه داشتن هر حالت کمی طولانی‌تر.",
+        "regression": "حالت‌های کمتر یا دامنه کوچک‌تر."
+      }
+    },
+    {
+      "id": "ex_thumb_opposition",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Thumb range and control",
+        "fa": "دامنه و کنترل شست"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 2,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Gentle, pain-limited range only. In de Quervain tenosynovitis avoid combining thumb bending with the wrist turned toward the little finger while the tendon is irritable.",
+        "fa": "فقط دامنه ملایم و محدود به درد. در تنوسینوویت دکروون تا وقتی تاندون حساس است، خم کردن شست همراه با کج کردن مچ به سمت انگشت کوچک انجام نشود."
+      },
+      "en": {
+        "name": "Thumb Opposition",
+        "purpose": "Keep the thumb moving and controlled for pinching and holding.",
+        "howTo": [
+          "Rest the forearm on a table with the hand open and relaxed.",
+          "Touch the tip of the thumb to the tip of each finger in turn, making a round O shape.",
+          "Then open the thumb wide away from the palm.",
+          "Move slowly and stay within a comfortable range."
+        ],
+        "commonMistakes": [
+          "Pressing the thumb flat against the finger instead of a round O",
+          "Moving the wrist",
+          "Pushing into sharp pain"
+        ],
+        "whenToStop": "Stop with sharp pain at the base of the thumb or the wrist.",
+        "progression": "Hold the O shape with a gentle press, or add light putty pinches.",
+        "regression": "Touch only the first two fingers."
+      },
+      "fa": {
+        "name": "رساندن شست به انگشتان",
+        "purpose": "حفظ حرکت و کنترل شست برای گرفتن و نگه داشتن.",
+        "howTo": [
+          "ساعد را روی میز بگذارید؛ دست باز و شل باشد.",
+          "نوک شست را به نوبت به نوک هر انگشت برسانید و یک حلقه گرد بسازید.",
+          "سپس شست را کاملاً از کف دست دور کنید و باز کنید.",
+          "آهسته و در دامنه راحت حرکت کنید."
+        ],
+        "commonMistakes": [
+          "صاف فشار دادن شست به انگشت به جای حلقه گرد",
+          "حرکت دادن مچ",
+          "ادامه با درد تیز"
+        ],
+        "whenToStop": "با درد تیز در قاعده شست یا مچ توقف کنید.",
+        "progression": "نگه داشتن حلقه با فشار ملایم یا گرفتن خمیر سبک.",
+        "regression": "رساندن شست فقط به دو انگشت اول."
       }
     }
   ]

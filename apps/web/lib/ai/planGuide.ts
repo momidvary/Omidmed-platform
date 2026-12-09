@@ -50,6 +50,26 @@ const motorControl: Partial<Record<BodyRegionId, Record<Lang, string[]>>> = {
       "کنترل تنه در تکالیف عملکردی (بلند کردن، خم شدن، برخاستن از صندلی)",
     ],
   },
+  elbow: {
+    en: [
+      "Graded wrist-extensor and grip loading within tolerable symptoms",
+      "Shoulder and scapular control when proximal impairments are found",
+    ],
+    fa: [
+      "بارگذاری تدریجی اکستانسورهای مچ و گرفتن در حد علائم قابل‌تحمل",
+      "کنترل شانه و کتف در صورت یافتن اختلال در بخش‌های نزدیک",
+    ],
+  },
+  "wrist-hand": {
+    en: [
+      "Pain-limited grip and pinch control in functional tasks",
+      "Joint-protection strategies during repetitive or forceful hand use",
+    ],
+    fa: [
+      "کنترل گرفتن و گرفتن نوک‌انگشتی در حد درد در تکالیف عملکردی",
+      "راهبردهای محافظت از مفصل در استفاده تکراری یا پرفشار از دست",
+    ],
+  },
   hip: {
     en: ["Pelvic control in single-leg stance", "Hip–knee alignment during step and squat tasks"],
     fa: ["کنترل لگن در ایستادن تک‌پا", "هم‌راستایی هیپ و زانو در تکالیف پله و اسکوات"],

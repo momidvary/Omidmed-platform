@@ -173,6 +173,7 @@
         "fa": "آرنج و ساعد: بارگذاری"
       },
       "steps": [
+        "ex_wrist_ext_isometric",
         "ex_grip_squeeze",
         "ex_forearm_rotation",
         "ex_wrist_ext_eccentric"
@@ -4545,6 +4546,137 @@
         "whenToStop": "با درد تیز کشاله یا لگن، حس در رفتن لگن، یا درد یا تورم تازه ساق توقف کنید.",
         "progression": "دور کردن پا در حالت به پهلو، با اجازه جراح.",
         "regression": "لغزاندن با کمک حوله یا تخته لغزنده، یا با کمک همراه."
+      }
+    },
+    {
+      "id": "ex_wrist_ext_isometric",
+      "review": "pending",
+      "region": "elbow",
+      "category": "isometric",
+      "difficulty": "beginner",
+      "stage": [
+        "acute",
+        "subacute"
+      ],
+      "equipment": {
+        "en": "Table; other hand or light band",
+        "fa": "میز؛ دست دیگر یا کش سبک"
+      },
+      "goal": {
+        "en": "Low-irritability wrist-extensor loading",
+        "fa": "بارگذاری اکستانسورهای مچ با تحریک کم"
+      },
+      "defaultDosage": {
+        "targetSets": 5,
+        "targetReps": 1,
+        "holdSeconds": 30,
+        "restSeconds": 60,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "For lateral elbow tendinopathy when loading is still painful; keep pain within the agreed limit and settled by the next morning. Reassess for neck or nerve sources when symptoms spread or tingle.",
+        "fa": "برای تاندینوپاتی خارج آرنج وقتی بارگذاری هنوز دردناک است؛ درد در حد توافق‌شده بماند و تا صبح روز بعد آرام شود. اگر علائم پخش شد یا گزگز داشت، منشأ گردنی یا عصبی دوباره بررسی شود."
+      },
+      "en": {
+        "name": "Isometric Wrist Extension",
+        "purpose": "Load the wrist extensor tendons without movement while the elbow is still irritable.",
+        "howTo": [
+          "Sit with the forearm resting on a table, palm down, hand over the edge.",
+          "Place the other hand on the back of this hand.",
+          "Push the hand up into the other hand without letting the wrist move.",
+          "Hold steadily, then relax slowly."
+        ],
+        "commonMistakes": [
+          "Pushing too hard at the start",
+          "Lifting the forearm off the table",
+          "Holding the breath"
+        ],
+        "whenToStop": "Stop if elbow pain rises above the agreed limit or is worse the next morning.",
+        "progression": "Hold with the elbow straighter, then move to slow wrist-extension lifts.",
+        "regression": "Push more gently or hold for a shorter time."
+      },
+      "fa": {
+        "name": "انقباض ایستای بازکننده‌های مچ",
+        "purpose": "بارگذاری تاندون‌های بازکننده مچ بدون حرکت، وقتی آرنج هنوز حساس است.",
+        "howTo": [
+          "بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست بیرون از لبه میز باشد.",
+          "دست دیگر را روی پشت این دست بگذارید.",
+          "دست را به سمت بالا به دست دیگر فشار دهید، بدون اینکه مچ حرکت کند.",
+          "یکنواخت نگه دارید و بعد آرام شل کنید."
+        ],
+        "commonMistakes": [
+          "فشار زیاد در شروع",
+          "بلند شدن ساعد از روی میز",
+          "حبس نفس"
+        ],
+        "whenToStop": "اگر درد آرنج از حد توافق‌شده بیشتر شد یا صبح روز بعد بدتر بود، توقف کنید.",
+        "progression": "نگه داشتن با آرنج صاف‌تر و سپس بالا آوردن آهسته مچ.",
+        "regression": "فشار ملایم‌تر یا زمان نگه داشتن کوتاه‌تر."
+      }
+    },
+    {
+      "id": "ex_thumb_opposition",
+      "review": "pending",
+      "region": "wrist-hand",
+      "category": "mobility",
+      "difficulty": "beginner",
+      "stage": [
+        "subacute",
+        "chronic"
+      ],
+      "equipment": {
+        "en": "None",
+        "fa": "بدون وسیله"
+      },
+      "goal": {
+        "en": "Thumb range and control",
+        "fa": "دامنه و کنترل شست"
+      },
+      "defaultDosage": {
+        "targetSets": 2,
+        "targetReps": 10,
+        "holdSeconds": 2,
+        "painLimit": 3
+      },
+      "precautions": {
+        "en": "Gentle, pain-limited range only. In de Quervain tenosynovitis avoid combining thumb bending with the wrist turned toward the little finger while the tendon is irritable.",
+        "fa": "فقط دامنه ملایم و محدود به درد. در تنوسینوویت دکروون تا وقتی تاندون حساس است، خم کردن شست همراه با کج کردن مچ به سمت انگشت کوچک انجام نشود."
+      },
+      "en": {
+        "name": "Thumb Opposition",
+        "purpose": "Keep the thumb moving and controlled for pinching and holding.",
+        "howTo": [
+          "Rest the forearm on a table with the hand open and relaxed.",
+          "Touch the tip of the thumb to the tip of each finger in turn, making a round O shape.",
+          "Then open the thumb wide away from the palm.",
+          "Move slowly and stay within a comfortable range."
+        ],
+        "commonMistakes": [
+          "Pressing the thumb flat against the finger instead of a round O",
+          "Moving the wrist",
+          "Pushing into sharp pain"
+        ],
+        "whenToStop": "Stop with sharp pain at the base of the thumb or the wrist.",
+        "progression": "Hold the O shape with a gentle press, or add light putty pinches.",
+        "regression": "Touch only the first two fingers."
+      },
+      "fa": {
+        "name": "رساندن شست به انگشتان",
+        "purpose": "حفظ حرکت و کنترل شست برای گرفتن و نگه داشتن.",
+        "howTo": [
+          "ساعد را روی میز بگذارید؛ دست باز و شل باشد.",
+          "نوک شست را به نوبت به نوک هر انگشت برسانید و یک حلقه گرد بسازید.",
+          "سپس شست را کاملاً از کف دست دور کنید و باز کنید.",
+          "آهسته و در دامنه راحت حرکت کنید."
+        ],
+        "commonMistakes": [
+          "صاف فشار دادن شست به انگشت به جای حلقه گرد",
+          "حرکت دادن مچ",
+          "ادامه با درد تیز"
+        ],
+        "whenToStop": "با درد تیز در قاعده شست یا مچ توقف کنید.",
+        "progression": "نگه داشتن حلقه با فشار ملایم یا گرفتن خمیر سبک.",
+        "regression": "رساندن شست فقط به دو انگشت اول."
       }
     }
   ]

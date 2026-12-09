@@ -14,6 +14,7 @@ const readMigration = (file: string) =>
 const libraryMigrations = [
   { tag: "031", sql: readMigration("031_exercise_library_expansion.sql") },
   { tag: "033", sql: readMigration("033_exercise_library_more.sql") },
+  { tag: "034", sql: readMigration("034_elbow_wrist_regions.sql") },
 ];
 const sqlRow = (id: string, content: unknown) =>
   `('${id}', '${JSON.stringify(content).replaceAll("'", "''")}'::jsonb)`;
@@ -59,6 +60,16 @@ describe("expanded exercise library", () => {
       expect(regions.has(region), region).toBe(true);
       expect(exercises.filter((exercise) => exercise.region === region).length, region).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("adds the elbow and hand exercises the new protocols need, with conservative precautions", () => {
+    const byId = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+    for (const id of ["ex_wrist_ext_isometric", "ex_thumb_opposition"]) {
+      expect(byId.get(id)?.review, id).toBe("pending");
+      expect(libraryMigrations.find(({ tag }) => tag === "034")!.sql.includes(`  ('${id}', '`), id).toBe(true);
+    }
+    expect(byId.get("ex_thumb_opposition")!.precautions).toMatch(/de Quervain/);
+    expect(laddersFor("ex_wrist_ext_isometric").map((ladder) => ladder.id)).toContain("forearm_loading");
   });
 
   it("keeps patient content within the database bounds", () => {

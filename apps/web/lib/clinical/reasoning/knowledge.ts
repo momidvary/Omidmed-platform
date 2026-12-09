@@ -19,7 +19,7 @@ import type { BodyRegionId } from "@/lib/types";
  * findings record the version they were captured with.
  */
 
-export const KNOWLEDGE_VERSION = "physio-kb-3";
+export const KNOWLEDGE_VERSION = "physio-kb-5";
 
 export type Answer = "yes" | "no" | "unknown";
 export type TestResult = "positive" | "negative" | "equivocal";
@@ -521,6 +521,8 @@ const hip: RegionKnowledge = {
     { id: "h_young_active", en: "Young, active; pain in deep flexion or pivoting", fa: "فرد جوان و فعال؛ درد در فلکشن عمیق یا چرخش" },
     { id: "h_back_leg", en: "Low back pain with leg symptoms", fa: "کمردرد همراه علائم پا" },
     { id: "h_runner_load", en: "Rapid training-load increase with groin pain on weight bearing", fa: "افزایش سریع حجم تمرین با درد کشاله هنگام تحمل وزن" },
+    { id: "h_kick_change_direction", en: "Medial groin pain with kicking, sprinting or change of direction", fa: "درد داخل کشاله با ضربه زدن به توپ، دویدن سریع یا تغییر جهت" },
+    { id: "h_posterior_thigh_sudden", en: "Sudden posterior thigh pain while sprinting or in a fast stretch", fa: "درد ناگهانی پشت ران هنگام دویدن سریع یا کشش سریع" },
   ],
   tests: [
     { id: "h_ir_restricted", en: "Passive internal rotation restricted (<15° or clearly reduced)", fa: "محدودیت چرخش داخلی پاسیو (کمتر از ۱۵ درجه یا کاهش واضح)" },
@@ -532,6 +534,10 @@ const hip: RegionKnowledge = {
     { id: "h_resisted_abduction", en: "Resisted abduction reproduces lateral pain", fa: "ابداکشن مقاومتی درد کناری را بازتولید می‌کند" },
     { id: "h_lumbar_screen", en: "Lumbar screen reproduces the hip/leg pain", fa: "غربالگری کمر درد ران/پا را بازتولید می‌کند" },
     { id: "h_hop_pain", en: "Pain with hopping on the affected leg", fa: "درد با لی‌لی روی پای درگیر" },
+    { id: "h_adductor_palpation", en: "Adductor longus tenderness near its pubic origin", fa: "حساسیت ادداکتور لونگوس نزدیک محل اتصال به استخوان عانه در لمس" },
+    { id: "h_adductor_resisted", en: "Resisted adduction (e.g. squeeze test) reproduces the groin pain", fa: "ادداکشن مقاومتی (مثلاً تست فشردن زانوها) درد کشاله را بازتولید می‌کند" },
+    { id: "h_hamstring_palpation", en: "Localised posterior thigh tenderness over the hamstring", fa: "حساسیت موضعی پشت ران روی عضله همسترینگ در لمس" },
+    { id: "h_hamstring_resisted", en: "Resisted knee flexion or hip extension reproduces posterior thigh pain", fa: "فلکشن مقاومتی زانو یا اکستنشن مقاومتی ران درد پشت ران را بازتولید می‌کند" },
   ],
   hypotheses: [
     {
@@ -576,6 +582,28 @@ const hip: RegionKnowledge = {
       age: [{ atLeast: 50, weight: -1 }],
     },
     {
+      id: "h_adductor",
+      label: { en: "Adductor-related groin pain", fa: "درد کشاله مرتبط با ادداکتورها" },
+      features: [
+        { question: "h_kick_change_direction", when: "yes", weight: 2 },
+        { question: "h_groin", when: "yes", weight: 1 },
+      ],
+      // Doha agreement: adductor tenderness plus pain on resisted adduction.
+      tests: [
+        { test: "h_adductor_palpation", positive: 2, negative: -2 },
+        { test: "h_adductor_resisted", positive: 2, negative: -1 },
+      ],
+    },
+    {
+      id: "h_hamstring",
+      label: { en: "Hamstring strain injury", fa: "آسیب کشیدگی همسترینگ" },
+      features: [{ question: "h_posterior_thigh_sudden", when: "yes", weight: 3 }],
+      tests: [
+        { test: "h_hamstring_palpation", positive: 2, negative: -2 },
+        { test: "h_hamstring_resisted", positive: 1, negative: -1 },
+      ],
+    },
+    {
       id: "h_lumbar",
       label: { en: "Referred pain from the lumbar spine", fa: "درد ارجاعی از ستون فقرات کمری" },
       features: [{ question: "h_back_leg", when: "yes", weight: 3 }],
@@ -596,6 +624,12 @@ const hip: RegionKnowledge = {
       fa: "درد کشاله هنگام تحمل وزن پس از افزایش بار تمرین (دوندگان، نظامیان) — بارگذاری را متوقف و برای رد شکستگی استرسی گردن فمور جهت تصویربرداری ارجاع دهید.",
       source: "Clinical consensus; verify against local referral pathways",
     },
+    {
+      en: "Sudden posterior thigh injury with a large bruise, a palpable gap, or inability to walk normally: refer promptly for imaging and orthopaedic review to exclude a proximal hamstring tendon avulsion.",
+      fa: "آسیب ناگهانی پشت ران همراه کبودی وسیع، فرورفتگی قابل لمس یا ناتوانی در راه رفتن عادی: برای رد کنده شدن تاندون پروگزیمال همسترینگ، سریعاً جهت تصویربرداری و بررسی ارتوپدی ارجاع دهید.",
+      source: "Martin RL et al., JOSPT 2022 (hamstring strain injury CPG); verify against local referral pathways",
+      traumaOnly: { questions: ["h_posterior_thigh_sudden"] },
+    },
   ],
 };
 
@@ -610,6 +644,7 @@ const ankleFoot: RegionKnowledge = {
     { id: "a_calf_pop", en: "Sudden 'kicked in the calf' pain or pop with push-off weakness", fa: "درد ناگهانی «انگار به پشت ساق لگد خورده» یا صدای پاپ با ضعف در هل دادن" },
     { id: "a_achilles_load", en: "Gradual Achilles pain with running/jumping and morning stiffness", fa: "درد تدریجی آشیل با دویدن/پرش و خشکی صبحگاهی" },
     { id: "a_first_step_heel", en: "First-step heel pain in the morning", fa: "درد کف پاشنه در اولین قدم‌های صبح" },
+    { id: "a_posterior_heel", en: "Pain at the back of the heel, worse with shoe pressure or uphill walking", fa: "درد پشت پاشنه که با فشار کفش یا راه رفتن در سربالایی بدتر می‌شود" },
   ],
   tests: [
     { id: "a_anterior_drawer", en: "Anterior drawer test (ankle)", fa: "تست کشوی قدامی مچ پا" },
@@ -619,6 +654,7 @@ const ankleFoot: RegionKnowledge = {
     { id: "a_syndesmosis_palpation", en: "Anterior syndesmosis tenderness", fa: "حساسیت سیندسموز قدامی در لمس" },
     { id: "a_thompson", en: "Thompson (calf squeeze) test", fa: "تست تامپسون (فشردن ساق)", accuracy: { target: "Achilles tendon rupture", sensitivity: 0.96, specificity: 0.93, source: "Maffulli, Am J Sports Med 1998" } },
     { id: "a_achilles_palpation", en: "Mid-portion Achilles tenderness (2–6 cm above insertion)", fa: "حساسیت بخش میانی آشیل (۲ تا ۶ سانتی‌متر بالای محل اتصال)" },
+    { id: "a_insertion_palpation", en: "Tenderness at the Achilles insertion on the calcaneus (within 2 cm)", fa: "حساسیت محل اتصال آشیل به استخوان پاشنه (تا ۲ سانتی‌متر) در لمس" },
     { id: "a_windlass", en: "Windlass test", fa: "تست ویندلس", accuracy: { target: "Plantar fasciopathy", sensitivity: 0.32, specificity: 1, source: "De Garceau et al., Foot Ankle Int 2003" } },
     { id: "a_heel_palpation", en: "Medial calcaneal tubercle tenderness", fa: "حساسیت برجستگی داخلی پاشنه در لمس" },
   ],
@@ -648,9 +684,21 @@ const ankleFoot: RegionKnowledge = {
     },
     {
       id: "a_achilles_tendinopathy",
-      label: { en: "Achilles tendinopathy", fa: "تاندینوپاتی آشیل" },
+      label: { en: "Mid-portion Achilles tendinopathy", fa: "تاندینوپاتی بخش میانی آشیل" },
       features: [{ question: "a_achilles_load", when: "yes", weight: 3 }],
       tests: [{ test: "a_achilles_palpation", positive: 2, negative: -1 }],
+    },
+    {
+      id: "a_achilles_insertional",
+      label: { en: "Insertional Achilles tendinopathy", fa: "تاندینوپاتی محل اتصال آشیل (اینسرشنال)" },
+      features: [
+        { question: "a_achilles_load", when: "yes", weight: 2 },
+        { question: "a_posterior_heel", when: "yes", weight: 2 },
+      ],
+      tests: [
+        { test: "a_insertion_palpation", positive: 2, negative: -2 },
+        { test: "a_achilles_palpation", positive: -1, negative: 0 },
+      ],
     },
     {
       id: "a_achilles_rupture",
@@ -679,6 +727,204 @@ const ankleFoot: RegionKnowledge = {
   ],
 };
 
+/* ── Elbow ────────────────────────────────────────────────────────── */
+
+const SPURLING_ACCURACY: TestAccuracy = {
+  target: "Cervical radiculopathy", sensitivity: 0.5, specificity: 0.86, source: "Wainner et al., Spine 2003",
+};
+
+const elbow: RegionKnowledge = {
+  region: "elbow",
+  questions: [
+    { id: "e_lateral_grip", en: "Lateral elbow pain with gripping, lifting palm-down or wrist extension", fa: "درد سمت خارج آرنج هنگام گرفتن، بلند کردن با کف دست رو به پایین یا بالا آوردن مچ" },
+    { id: "e_medial_grip", en: "Medial elbow pain with gripping, wrist flexion or throwing", fa: "درد سمت داخل آرنج هنگام گرفتن، خم کردن مچ یا پرتاب" },
+    { id: "e_ulnar_paraesthesia", en: "Tingling or numbness in the ring and little fingers, worse with the elbow bent", fa: "گزگز یا بی‌حسی انگشت حلقه و کوچک که با خم بودن آرنج بدتر می‌شود" },
+    { id: "e_neck_arm", en: "Neck pain, or arm symptoms that change with neck movement", fa: "درد گردن، یا علائم دست که با حرکت گردن تغییر می‌کند" },
+    { id: "e_anterior_pop", en: "Sudden pop at the front of the elbow when resisting a load, with bruising or weak palm-up turning", fa: "صدای پاپ ناگهانی جلوی آرنج هنگام مقابله با بار، با کبودی یا ضعف در چرخاندن کف دست به بالا" },
+    { id: "e_trauma", en: "Fall onto the hand or a direct blow to the elbow", fa: "زمین خوردن روی دست یا ضربه مستقیم به آرنج" },
+  ],
+  tests: [
+    { id: "e_lateral_palpation", en: "Tenderness at the lateral epicondyle / common extensor origin", fa: "حساسیت اپی‌کندیل خارجی / مبدأ مشترک اکستانسورها در لمس" },
+    { id: "e_resisted_wrist_ext", en: "Lateral elbow pain on resisted wrist extension", fa: "درد خارج آرنج با اکستنشن مقاومتی مچ" },
+    { id: "e_resisted_middle_finger", en: "Lateral elbow pain on resisted middle-finger extension", fa: "درد خارج آرنج با اکستنشن مقاومتی انگشت میانی" },
+    { id: "e_pain_free_grip", en: "Pain-free grip clearly weaker than the other side", fa: "قدرت گرفتن بدون درد به‌وضوح کمتر از سمت دیگر" },
+    { id: "e_medial_palpation", en: "Tenderness at the medial epicondyle / common flexor origin", fa: "حساسیت اپی‌کندیل داخلی / مبدأ مشترک فلکسورها در لمس" },
+    { id: "e_resisted_wrist_flex", en: "Medial elbow pain on resisted wrist flexion and pronation", fa: "درد داخل آرنج با فلکشن و پرونیشن مقاومتی مچ" },
+    { id: "e_tinel_cubital", en: "Tinel sign at the cubital tunnel", fa: "علامت تینل در تونل کوبیتال" },
+    { id: "e_elbow_flexion_test", en: "Elbow flexion test reproduces ulnar-nerve symptoms", fa: "تست فلکشن آرنج علائم عصب اولنار را ایجاد می‌کند" },
+    { id: "e_spurling", en: "Spurling test", fa: "تست اسپرلینگ", accuracy: SPURLING_ACCURACY },
+    { id: "e_hook", en: "Hook test (distal biceps)", fa: "تست هوک (بایسپس دیستال)", accuracy: { target: "Complete distal biceps avulsion", sensitivity: 1, specificity: 1, note: "Single-surgeon cohort of 45 surgically explored elbows", source: "O'Driscoll et al., Am J Sports Med 2007" } },
+    { id: "e_extension_test", en: "Unable to fully straighten the elbow after injury (elbow extension test)", fa: "ناتوانی در صاف کردن کامل آرنج پس از آسیب (تست اکستنشن آرنج)", accuracy: { target: "Elbow fracture after acute injury", sensitivity: 0.968, specificity: 0.485, source: "Appelboam et al., BMJ 2008" } },
+  ],
+  hypotheses: [
+    {
+      id: "e_lateral",
+      label: { en: "Lateral elbow tendinopathy", fa: "تاندینوپاتی خارج آرنج (آرنج تنیس‌بازان)" },
+      prior: 2,
+      features: [
+        { question: "e_lateral_grip", when: "yes", weight: 3 },
+        { question: "e_neck_arm", when: "yes", weight: -1 },
+      ],
+      tests: [
+        { test: "e_lateral_palpation", positive: 2, negative: -2 },
+        { test: "e_resisted_wrist_ext", positive: 2, negative: -1 },
+        { test: "e_resisted_middle_finger", positive: 1, negative: 0 },
+        { test: "e_pain_free_grip", positive: 1, negative: 0 },
+      ],
+    },
+    {
+      id: "e_medial",
+      label: { en: "Medial elbow tendinopathy", fa: "تاندینوپاتی داخل آرنج (آرنج گلف‌بازان)" },
+      features: [{ question: "e_medial_grip", when: "yes", weight: 3 }],
+      tests: [
+        { test: "e_medial_palpation", positive: 2, negative: -2 },
+        { test: "e_resisted_wrist_flex", positive: 2, negative: -1 },
+      ],
+    },
+    {
+      id: "e_ulnar",
+      label: { en: "Ulnar nerve irritation at the elbow (cubital tunnel)", fa: "تحریک عصب اولنار در آرنج (تونل کوبیتال)" },
+      features: [{ question: "e_ulnar_paraesthesia", when: "yes", weight: 3 }],
+      tests: [
+        { test: "e_tinel_cubital", positive: 1, negative: 0 },
+        { test: "e_elbow_flexion_test", positive: 2, negative: -1 },
+      ],
+    },
+    {
+      id: "e_cervical",
+      label: { en: "Referred pain from the neck (cervical radiculopathy)", fa: "درد ارجاعی از گردن (رادیکولوپاتی گردنی)" },
+      features: [{ question: "e_neck_arm", when: "yes", weight: 3 }],
+      tests: [{ test: "e_spurling", positive: 2, negative: -1 }],
+    },
+    {
+      id: "e_distal_biceps",
+      label: { en: "Distal biceps tendon rupture", fa: "پارگی تاندون دیستال بایسپس" },
+      requiresMedicalReview: true,
+      features: [{ question: "e_anterior_pop", when: "yes", weight: 3 }],
+      tests: [{ test: "e_hook", positive: 3, negative: -3 }],
+    },
+    {
+      id: "e_fracture",
+      label: { en: "Possible elbow fracture after injury", fa: "احتمال شکستگی آرنج پس از آسیب" },
+      requiresMedicalReview: true,
+      features: [{ question: "e_trauma", when: "yes", weight: 2 }],
+      tests: [{ test: "e_extension_test", positive: 2, negative: -3 }],
+    },
+  ],
+  screeningRules: [
+    {
+      en: "After an acute elbow injury, a patient who cannot fully straighten the elbow should be referred for radiography (about half have a fracture). Full extension makes a fracture unlikely, but olecranon tenderness still needs imaging.",
+      fa: "پس از آسیب حاد آرنج، بیماری که نمی‌تواند آرنج را کامل صاف کند باید برای رادیوگرافی ارجاع شود (حدود نیمی شکستگی دارند). صاف شدن کامل احتمال شکستگی را کم می‌کند، ولی حساسیت اولکرانون همچنان تصویربرداری لازم دارد.",
+      source: "Appelboam et al., BMJ 2008",
+      traumaOnly: { questions: ["e_trauma", "e_anterior_pop"] },
+    },
+    {
+      en: "A sudden anterior elbow pop with an abnormal hook test suggests a complete distal biceps rupture → prompt orthopaedic referral before any loading.",
+      fa: "صدای پاپ ناگهانی جلوی آرنج همراه با تست هوک غیرطبیعی مطرح‌کننده پارگی کامل بایسپس دیستال است ← ارجاع سریع ارتوپدی پیش از هر بارگذاری.",
+      source: "O'Driscoll et al., Am J Sports Med 2007",
+      traumaOnly: { questions: ["e_anterior_pop", "e_trauma"] },
+    },
+  ],
+};
+
+/* ── Wrist & hand ─────────────────────────────────────────────────── */
+
+const wristHand: RegionKnowledge = {
+  region: "wrist-hand",
+  questions: [
+    { id: "w_night_numbness", en: "Tingling or numbness in the thumb, index and middle fingers that wakes at night or eases with shaking the hand", fa: "گزگز یا بی‌حسی شست، اشاره و میانی که شب بیدار می‌کند یا با تکان دادن دست بهتر می‌شود" },
+    { id: "w_constant_numbness", en: "Constant numbness, weakness or dropping objects", fa: "بی‌حسی دائم، ضعف یا افتادن اشیا از دست" },
+    { id: "w_radial_wrist_thumb", en: "Pain on the thumb side of the wrist with thumb and wrist movement (lifting a baby, wringing)", fa: "درد سمت شست مچ هنگام حرکت شست و مچ (بغل کردن نوزاد، چلاندن)" },
+    { id: "w_thumb_base", en: "Pain at the base of the thumb when pinching, opening jars or turning keys", fa: "درد قاعده شست هنگام گرفتن نوک‌انگشتی، باز کردن در شیشه یا چرخاندن کلید" },
+    { id: "w_foosh", en: "Fall onto the outstretched hand", fa: "زمین خوردن روی دست باز" },
+    { id: "w_neck_arm", en: "Neck pain, or arm symptoms that change with neck movement", fa: "درد گردن، یا علائم دست که با حرکت گردن تغییر می‌کند" },
+  ],
+  tests: [
+    { id: "w_phalen", en: "Phalen test", fa: "تست فالن" },
+    { id: "w_tinel_carpal", en: "Tinel sign at the carpal tunnel", fa: "علامت تینل در تونل کارپ" },
+    { id: "w_carpal_compression", en: "Carpal compression test", fa: "تست فشار بر تونل کارپ" },
+    { id: "w_thenar_weakness", en: "Thenar weakness or wasting (abductor pollicis brevis)", fa: "ضعف یا تحلیل عضلات زیر شست (ابداکتور پولیسیس برویس)" },
+    { id: "w_finkelstein", en: "Finkelstein / Eichhoff test", fa: "تست فینکلشتاین / آیشهوف" },
+    { id: "w_first_compartment", en: "Tenderness over the first dorsal compartment at the radial styloid", fa: "حساسیت کمپارتمان اول پشتی روی زائده استیلوئید رادیوس" },
+    { id: "w_cmc_grind", en: "Thumb CMC grind test", fa: "تست گرایند مفصل CMC شست" },
+    { id: "w_cmc_palpation", en: "Tenderness at the thumb CMC joint", fa: "حساسیت مفصل CMC شست در لمس" },
+    { id: "w_snuffbox", en: "Anatomical snuffbox tenderness", fa: "حساسیت انفیه‌دان آناتومیک", accuracy: { target: "Scaphoid fracture", sensitivity: 0.93, note: "Low specificity: a positive test alone does not confirm a fracture", source: "Huynh et al., Plast Reconstr Surg 2021 (meta-analysis)" } },
+    { id: "w_thumb_compression", en: "Pain on longitudinal thumb compression", fa: "درد با فشار طولی روی شست" },
+    { id: "w_spurling", en: "Spurling test", fa: "تست اسپرلینگ", accuracy: SPURLING_ACCURACY },
+  ],
+  hypotheses: [
+    {
+      id: "w_cts",
+      label: { en: "Carpal tunnel syndrome (mild to moderate)", fa: "سندرم تونل کارپ (خفیف تا متوسط)" },
+      prior: 1,
+      features: [
+        { question: "w_night_numbness", when: "yes", weight: 3 },
+        { question: "w_neck_arm", when: "yes", weight: -1 },
+      ],
+      tests: [
+        { test: "w_phalen", positive: 1, negative: -1 },
+        { test: "w_tinel_carpal", positive: 1, negative: 0 },
+        { test: "w_carpal_compression", positive: 1, negative: -1 },
+      ],
+    },
+    {
+      id: "w_cts_severe",
+      label: { en: "Median neuropathy with constant sensory loss or motor signs", fa: "نوروپاتی مدین با بی‌حسی دائم یا علائم حرکتی" },
+      requiresMedicalReview: true,
+      features: [{ question: "w_constant_numbness", when: "yes", weight: 3 }],
+      tests: [{ test: "w_thenar_weakness", positive: 3, negative: -1 }],
+    },
+    {
+      id: "w_dequervain",
+      label: { en: "De Quervain tenosynovitis", fa: "تنوسینوویت دکروون" },
+      features: [{ question: "w_radial_wrist_thumb", when: "yes", weight: 3 }],
+      tests: [
+        { test: "w_finkelstein", positive: 2, negative: -2 },
+        { test: "w_first_compartment", positive: 2, negative: -1 },
+      ],
+    },
+    {
+      id: "w_thumb_oa",
+      label: { en: "Thumb-base (CMC) osteoarthritis", fa: "آرتروز قاعده شست (مفصل CMC)" },
+      features: [{ question: "w_thumb_base", when: "yes", weight: 3 }],
+      tests: [
+        { test: "w_cmc_grind", positive: 2, negative: -1 },
+        { test: "w_cmc_palpation", positive: 1, negative: -1 },
+      ],
+      age: [{ atLeast: 50, weight: 1 }],
+    },
+    {
+      id: "w_cervical",
+      label: { en: "Referred symptoms from the neck (cervical radiculopathy)", fa: "علائم ارجاعی از گردن (رادیکولوپاتی گردنی)" },
+      features: [{ question: "w_neck_arm", when: "yes", weight: 3 }],
+      tests: [{ test: "w_spurling", positive: 2, negative: -1 }],
+    },
+    {
+      id: "w_scaphoid",
+      label: { en: "Possible scaphoid fracture", fa: "احتمال شکستگی اسکافوئید" },
+      requiresMedicalReview: true,
+      features: [{ question: "w_foosh", when: "yes", weight: 2 }],
+      tests: [
+        { test: "w_snuffbox", positive: 2, negative: -3 },
+        { test: "w_thumb_compression", positive: 1, negative: 0 },
+      ],
+    },
+  ],
+  screeningRules: [
+    {
+      en: "After a fall onto the hand, snuffbox or scaphoid-tubercle tenderness or pain on thumb compression → protect the wrist and refer for imaging. A normal first X-ray does not exclude a scaphoid fracture.",
+      fa: "پس از زمین خوردن روی دست، حساسیت انفیه‌دان یا برجستگی اسکافوئید یا درد با فشار طولی شست ← مچ محافظت و برای تصویربرداری ارجاع شود. رادیوگرافی اول طبیعی، شکستگی اسکافوئید را رد نمی‌کند.",
+      source: "Mallee et al., J Hand Surg Am 2014; Carpenter et al., Acad Emerg Med 2014",
+      traumaOnly: { questions: ["w_foosh"] },
+    },
+    {
+      en: "Constant numbness, thenar wasting or weakness, or rapidly progressing symptoms fall outside conservative carpal tunnel care → refer for medical and nerve-conduction assessment.",
+      fa: "بی‌حسی دائم، تحلیل یا ضعف عضلات زیر شست، یا علائمی که سریع بدتر می‌شوند، خارج از درمان محافظه‌کارانه تونل کارپ است ← ارجاع برای ارزیابی پزشکی و نوار عصب.",
+      source: "Erickson et al., JOSPT 2026 (carpal tunnel CPG)",
+    },
+  ],
+};
+
 export const regionKnowledge: Partial<Record<BodyRegionId, RegionKnowledge>> = {
   knee,
   shoulder,
@@ -686,6 +932,8 @@ export const regionKnowledge: Partial<Record<BodyRegionId, RegionKnowledge>> = {
   neck,
   hip,
   "ankle-foot": ankleFoot,
+  elbow,
+  "wrist-hand": wristHand,
 };
 
 export function getRegionKnowledge(

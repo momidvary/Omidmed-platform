@@ -785,6 +785,17 @@ export const motions: Record<string, Motion> = {
   },
 
   /* Wrist and hand */
+  ex_wrist_ext_isometric: {
+    hands: true,
+    // The other hand rests on the back of the hand and resists; nothing moves.
+    keys: [
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: -10 }), pin: { farWrist: { joint: "nearKnuckle", dy: -5 } }, hint: { armF: [0, 1] } }),
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: -10 }), pin: { farWrist: { joint: "nearKnuckle", dy: -5 } }, hint: { armF: [0, 1] } }),
+    ],
+    props: [CHAIR],
+    glow: ["nearForearm"],
+    zoom: { scale: 2.6, at: [245, 150] },
+  },
   ex_wrist_flex_ext_arom: {
     hands: true,
     mode: "cycle",
@@ -809,6 +820,18 @@ export const motions: Record<string, Motion> = {
     track: "nearFingertip",
     zoom: { scale: 3.4, at: [258, 152] },
     tempo: 1.6,
+  },
+  ex_thumb_opposition: {
+    hands: true,
+    // No separate thumb is drawn: the fingers curl toward the thumb and open again.
+    keys: [
+      P(SIT, { ...FOREARM_ON_THIGH({ c: 0, d: 0 }), len: BIG_HAND }),
+      P(SIT, { ...FOREARM_ON_THIGH({ c: -10, d: -70 }), len: BIG_HAND }),
+    ],
+    props: [CHAIR],
+    track: "nearFingertip",
+    zoom: { scale: 3.4, at: [258, 152] },
+    tempo: 1.4,
   },
   ex_grip_squeeze: {
     hands: true,

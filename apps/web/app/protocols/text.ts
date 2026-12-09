@@ -13,7 +13,7 @@ const en = {
   procedure: "Operation",
   regionShort: {
     neck: "Neck", shoulder: "Shoulder", "low-back": "Low back", hip: "Hip",
-    knee: "Knee", "ankle-foot": "Ankle & foot", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
+    knee: "Knee", "ankle-foot": "Ankle & foot", elbow: "Elbow", "wrist-hand": "Wrist & hand", "post-op": "Post-op", neuro: "Neuro", sports: "Sport",
   } as Record<string, string>,
   open: (name: string) => `Open protocol: ${name}`,
   breadcrumb: "Breadcrumb",
@@ -30,6 +30,7 @@ const en = {
   outcomes: "Outcome measures",
   watchFor: "Re-assess or refer if",
   references: "Guidelines and evidence",
+  source: "Source",
   usedIn: "Used in protocols",
   startPhase: "Start a home program from this phase",
   startFor: (name: string) => `For ${name} — opens the home-program builder; you review and save.`,
@@ -53,7 +54,7 @@ export const protocolText: PageText<typeof en> = {
     procedure: "نوع عمل",
     regionShort: {
       neck: "گردن", shoulder: "شانه", "low-back": "کمر", hip: "لگن و ران",
-      knee: "زانو", "ankle-foot": "مچ و کف پا", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
+      knee: "زانو", "ankle-foot": "مچ و کف پا", elbow: "آرنج", "wrist-hand": "مچ دست و دست", "post-op": "پس از جراحی", neuro: "عصبی", sports: "ورزشی",
     },
     open: (name) => `باز کردن پروتکل ${name}`,
     breadcrumb: "مسیر صفحه",
@@ -70,6 +71,7 @@ export const protocolText: PageText<typeof en> = {
     outcomes: "ابزارهای سنجش پیامد",
     watchFor: "ارزیابی مجدد یا ارجاع اگر",
     references: "راهنماها و شواهد",
+    source: "منبع",
     usedIn: "استفاده در پروتکل‌ها",
     startPhase: "شروع برنامه خانگی از این فاز",
     startFor: (name) => `برای ${name} — نسخه‌نویس برنامه خانگی باز می‌شود؛ بررسی و ذخیره با شماست.`,

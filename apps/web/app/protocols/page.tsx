@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { PageIntro } from "@/components/ui/Misc";
 import { protocolText } from "./text";
 
-const REGION_ORDER = ["low-back", "neck", "shoulder", "hip", "knee", "ankle-foot"] as const;
+const REGION_ORDER = ["low-back", "neck", "shoulder", "elbow", "wrist-hand", "hip", "knee", "ankle-foot"] as const;
 
 export default function ProtocolsPage() {
   const { locale } = useLocale();

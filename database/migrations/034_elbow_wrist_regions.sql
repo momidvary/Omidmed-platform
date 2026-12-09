@@ -1,0 +1,205 @@
+-- Elbow and wrist/hand case regions, plus two more pending exercises.
+--
+-- 1. Case intake and structured findings accept two new region ids:
+--    'elbow' and 'wrist-hand'. The payload validator from migration 020 is
+--    replaced with the same body and a longer region list, and the two table
+--    checks (case_assessment_versions from 020, case_clinical_findings from
+--    029) are replaced by named checks with the same rule plus the new ids.
+--    Every existing row already satisfies the old, narrower list, so the new
+--    checks validate immediately. Nothing about access control changes.
+--
+-- 2. Two new exercises (isometric wrist extension, thumb opposition) are
+--    stored as catalog version 1 with active = false, exactly like 031/033.
+--    Inactive rows are reference content only; the prescription snapshot
+--    trigger (migration 016) accepts active rows exclusively, so neither can
+--    enter a prescription until a physiotherapist reviews the content and a
+--    later migration activates it.
+--    The JSON is generated from apps/web/lib/data/exerciseLibrary.json and is
+--    checked byte-for-byte by apps/web/__tests__/exercise-catalog.test.ts.
+--
+-- Safe to run more than once. Run after 033_exercise_library_more.sql.
+
+begin;
+
+create or replace function private.is_valid_case_assessment_payload(
+  p_value jsonb
+)
+returns boolean
+language plpgsql
+immutable
+set search_path = ''
+as $$
+declare
+  v_age numeric;
+  v_pain numeric;
+begin
+  if p_value is null
+     or jsonb_typeof(p_value) <> 'object'
+     or pg_column_size(p_value) > 100000
+     or not p_value ?& array[
+       'name', 'age', 'gender', 'region', 'main_complaint',
+       'pain_location', 'pain_intensity', 'duration', 'mechanism',
+       'aggravating', 'easing', 'medical_history', 'surgical_history',
+       'imaging', 'medications', 'functional_limitations', 'patient_goal'
+     ]
+     or (select count(*) from jsonb_object_keys(p_value)) <> 17
+     or jsonb_typeof(p_value -> 'name') <> 'string'
+     or jsonb_typeof(p_value -> 'age') not in ('number', 'null')
+     or jsonb_typeof(p_value -> 'gender') not in ('string', 'null')
+     or jsonb_typeof(p_value -> 'region') <> 'string'
+     or jsonb_typeof(p_value -> 'main_complaint') <> 'string'
+     or jsonb_typeof(p_value -> 'pain_location') <> 'string'
+     or jsonb_typeof(p_value -> 'pain_intensity') <> 'number'
+     or jsonb_typeof(p_value -> 'duration') <> 'string'
+     or jsonb_typeof(p_value -> 'mechanism') <> 'string'
+     or jsonb_typeof(p_value -> 'aggravating') <> 'string'
+     or jsonb_typeof(p_value -> 'easing') <> 'string'
+     or jsonb_typeof(p_value -> 'medical_history') <> 'string'
+     or jsonb_typeof(p_value -> 'surgical_history') <> 'string'
+     or jsonb_typeof(p_value -> 'imaging') <> 'string'
+     or jsonb_typeof(p_value -> 'medications') <> 'string'
+     or jsonb_typeof(p_value -> 'functional_limitations') <> 'string'
+     or jsonb_typeof(p_value -> 'patient_goal') <> 'string' then
+    return false;
+  end if;
+
+  begin
+    v_age := (p_value ->> 'age')::numeric;
+    v_pain := (p_value ->> 'pain_intensity')::numeric;
+  exception when others then
+    return false;
+  end;
+
+  return
+    char_length(btrim(p_value ->> 'name')) between 1 and 200
+    and (
+      v_age is null
+      or (v_age between 0 and 120 and v_age = trunc(v_age))
+    )
+    and (
+      p_value ->> 'gender' is null
+      or p_value ->> 'gender' in ('male', 'female', 'other')
+    )
+    and p_value ->> 'region' in (
+      'neck', 'shoulder', 'elbow', 'wrist-hand', 'low-back', 'hip', 'knee',
+      'ankle-foot', 'post-op', 'neuro', 'sports'
+    )
+    and char_length(btrim(p_value ->> 'main_complaint')) between 1 and 10000
+    and v_pain between 0 and 10
+    and v_pain = trunc(v_pain)
+    and char_length(p_value ->> 'pain_location') <= 2000
+    and char_length(p_value ->> 'duration') <= 500
+    and char_length(p_value ->> 'mechanism') <= 5000
+    and char_length(p_value ->> 'aggravating') <= 5000
+    and char_length(p_value ->> 'easing') <= 5000
+    and char_length(p_value ->> 'medical_history') <= 20000
+    and char_length(p_value ->> 'surgical_history') <= 20000
+    and char_length(p_value ->> 'imaging') <= 20000
+    and char_length(p_value ->> 'medications') <= 10000
+    and char_length(p_value ->> 'functional_limitations') <= 10000
+    and char_length(p_value ->> 'patient_goal') <= 5000;
+end;
+$$;
+revoke all on function private.is_valid_case_assessment_payload(jsonb)
+  from public, anon, authenticated, service_role;
+
+-- Drop the region-bearing table checks, whatever name PostgreSQL gave them,
+-- then add named replacements.
+do $$
+declare
+  item record;
+begin
+  for item in
+    select relation.relname, constraint_row.conname
+    from pg_catalog.pg_constraint constraint_row
+    join pg_catalog.pg_class relation on relation.oid = constraint_row.conrelid
+    join pg_catalog.pg_namespace namespace on namespace.oid = relation.relnamespace
+    where namespace.nspname = 'public'
+      and relation.relname in ('case_assessment_versions', 'case_clinical_findings')
+      and constraint_row.contype = 'c'
+      and pg_catalog.pg_get_constraintdef(constraint_row.oid) like '%ankle-foot%'
+  loop
+    execute format(
+      'alter table public.%I drop constraint %I', item.relname, item.conname
+    );
+  end loop;
+end $$;
+
+alter table public.case_assessment_versions
+  add constraint case_assessment_versions_clinician_shape_check
+  check (
+    source = 'legacy-import'
+    or (
+      patient_id is not null
+      and episode_id is not null
+      and authored_by is not null
+      and assessed_at >= '2000-01-01'::timestamptz
+      and assessed_at <= created_at + interval '1 day'
+      and char_length(btrim(name)) between 1 and 200
+      and (age is null or age between 0 and 120)
+      and (gender is null or gender in ('male', 'female', 'other'))
+      and region is not null
+      and region in (
+        'neck', 'shoulder', 'elbow', 'wrist-hand', 'low-back', 'hip',
+        'knee', 'ankle-foot', 'post-op', 'neuro', 'sports'
+      )
+      and char_length(btrim(main_complaint)) between 1 and 10000
+      and pain_intensity between 0 and 10
+      and char_length(coalesce(pain_location, '')) <= 2000
+      and char_length(coalesce(duration, '')) <= 500
+      and char_length(coalesce(mechanism, '')) <= 5000
+      and char_length(coalesce(aggravating, '')) <= 5000
+      and char_length(coalesce(easing, '')) <= 5000
+      and char_length(coalesce(medical_history, '')) <= 20000
+      and char_length(coalesce(surgical_history, '')) <= 20000
+      and char_length(coalesce(imaging, '')) <= 20000
+      and char_length(coalesce(medications, '')) <= 10000
+      and char_length(coalesce(functional_limitations, '')) <= 10000
+      and char_length(coalesce(patient_goal, '')) <= 5000
+    )
+  );
+
+alter table public.case_clinical_findings
+  add constraint case_clinical_findings_region_check check (
+    region in (
+      'neck', 'shoulder', 'elbow', 'wrist-hand', 'low-back', 'hip', 'knee',
+      'ankle-foot', 'post-op', 'neuro', 'sports'
+    )
+  );
+
+create temporary table exercise_library_034 (
+  exercise_id text primary key,
+  patient_content jsonb not null
+) on commit drop;
+
+insert into pg_temp.exercise_library_034 (exercise_id, patient_content) values
+  ('ex_wrist_ext_isometric', '{"name":"انقباض ایستای بازکننده‌های مچ","purpose":"بارگذاری تاندون‌های بازکننده مچ بدون حرکت، وقتی آرنج هنوز حساس است.","howTo":["بنشینید و ساعد را کف‌دست رو به پایین روی میز بگذارید؛ دست بیرون از لبه میز باشد.","دست دیگر را روی پشت این دست بگذارید.","دست را به سمت بالا به دست دیگر فشار دهید، بدون اینکه مچ حرکت کند.","یکنواخت نگه دارید و بعد آرام شل کنید."],"commonMistakes":["فشار زیاد در شروع","بلند شدن ساعد از روی میز","حبس نفس"],"whenToStop":"اگر درد آرنج از حد توافق‌شده بیشتر شد یا صبح روز بعد بدتر بود، توقف کنید."}'::jsonb),
+  ('ex_thumb_opposition', '{"name":"رساندن شست به انگشتان","purpose":"حفظ حرکت و کنترل شست برای گرفتن و نگه داشتن.","howTo":["ساعد را روی میز بگذارید؛ دست باز و شل باشد.","نوک شست را به نوبت به نوک هر انگشت برسانید و یک حلقه گرد بسازید.","سپس شست را کاملاً از کف دست دور کنید و باز کنید.","آهسته و در دامنه راحت حرکت کنید."],"commonMistakes":["صاف فشار دادن شست به انگشت به جای حلقه گرد","حرکت دادن مچ","ادامه با درد تیز"],"whenToStop":"با درد تیز در قاعده شست یا مچ توقف کنید."}'::jsonb);
+
+insert into public.exercise_catalog_versions (
+  exercise_id, version, patient_content, content_hash, active
+)
+select source.exercise_id, 1, source.patient_content,
+       encode(extensions.digest(source.patient_content::text, 'sha256'), 'hex'),
+       false
+from pg_temp.exercise_library_034 source
+on conflict (exercise_id, version) do nothing;
+
+-- Fail closed if a database already holds different content under the same
+-- id and version, rather than silently keeping it.
+do $$
+begin
+  if exists (
+    select 1
+    from pg_temp.exercise_library_034 source
+    join public.exercise_catalog_versions catalog
+      on catalog.exercise_id = source.exercise_id and catalog.version = 1
+    where catalog.patient_content is distinct from source.patient_content
+  ) then
+    raise exception using
+      errcode = '23505',
+      message = 'Exercise catalog version 1 already exists with different content';
+  end if;
+end $$;
+
+commit;

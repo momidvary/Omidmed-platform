@@ -70,7 +70,7 @@ import { quickVisitText } from "./text";
 
 type Step = "patient" | "safety" | "surgery" | "questions" | "tests" | "result" | "review" | "done" | "stopped";
 
-const REGIONS: BodyRegionId[] = ["neck", "shoulder", "low-back", "hip", "knee", "ankle-foot"];
+const REGIONS: BodyRegionId[] = ["neck", "shoulder", "elbow", "wrist-hand", "low-back", "hip", "knee", "ankle-foot"];
 const DURATIONS: Duration[] = ["under6w", "6to12w", "over12w"];
 
 /** Progress-bar index of each step. */

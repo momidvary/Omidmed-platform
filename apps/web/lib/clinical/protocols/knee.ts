@@ -1,5 +1,5 @@
 import { AKPS, HOP_LSI, KOOS, NPRS, OARSI_TESTS, PSFS, STRENGTH_LSI, VISA_P } from "@/lib/clinical/protocols/outcomes";
-import { L, type Protocol } from "@/lib/clinical/protocols/types";
+import { L, R, type Protocol } from "@/lib/clinical/protocols/types";
 
 const PAIN_MONITOR = L(
   "Pain during exercise of 3/10 or less that settles by the next morning",
@@ -82,9 +82,9 @@ export const kneeProtocols: Protocol[] = [
       L("No improvement after 6–8 weeks of adherent exercise", "عدم بهبود پس از ۶ تا ۸ هفته تمرین منظم"),
     ],
     references: [
-      "Willy RW, et al. Patellofemoral Pain: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Academy of Orthopaedic Physical Therapy of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2019;49(9):CPG1–CPG95.",
-      "Collins NJ, et al. 2018 Consensus statement on exercise therapy and physical interventions (orthoses, taping and manual therapy) to treat patellofemoral pain: recommendations from the 5th International Patellofemoral Pain Research Retreat, Gold Coast, Australia, 2017. Br J Sports Med. 2018;52(18):1170–1178.",
-      "Crossley KM, et al. 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester. Part 2: recommended physical interventions. Br J Sports Med. 2016;50(14):844–852.",
+      R("Willy RW, et al. Patellofemoral Pain: Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Academy of Orthopaedic Physical Therapy of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2019;49(9):CPG1–CPG95.", { pmid: "31475628", doi: "10.2519/jospt.2019.0302" }),
+      R("Collins NJ, et al. 2018 Consensus statement on exercise therapy and physical interventions (orthoses, taping and manual therapy) to treat patellofemoral pain: recommendations from the 5th International Patellofemoral Pain Research Retreat, Gold Coast, Australia, 2017. Br J Sports Med. 2018;52(18):1170–1178.", { pmid: "29925502", doi: "10.1136/bjsports-2018-099397" }),
+      R("Crossley KM, et al. 2016 Patellofemoral pain consensus statement from the 4th International Patellofemoral Pain Research Retreat, Manchester. Part 2: recommended physical interventions. Br J Sports Med. 2016;50(14):844–852.", { pmid: "27247098", doi: "10.1136/bjsports-2016-096268" }),
     ],
   },
   {
@@ -158,10 +158,10 @@ export const kneeProtocols: Protocol[] = [
       L("Rapid loss of function or night pain at rest", "افت سریع عملکرد یا درد شبانه در حال استراحت"),
     ],
     references: [
-      "NICE. Osteoarthritis in over 16s: diagnosis and management (NG226). National Institute for Health and Care Excellence; 2022.",
-      "Bannuru RR, et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578–1589.",
-      "Kolasinski SL, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149–162.",
-      "Skou ST, Roos EM. Good Life with osteoArthritis in Denmark (GLA:D™): evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. BMC Musculoskelet Disord. 2017;18:72.",
+      R("NICE. Osteoarthritis in over 16s: diagnosis and management (NG226). National Institute for Health and Care Excellence; 2022.", { url: "https://www.nice.org.uk/guidance/ng226" }),
+      R("Bannuru RR, et al. OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis. Osteoarthritis Cartilage. 2019;27(11):1578–1589.", { pmid: "31278997", doi: "10.1016/j.joca.2019.06.011" }),
+      R("Kolasinski SL, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149–162.", { pmid: "31908149", doi: "10.1002/acr.24131" }),
+      R("Skou ST, Roos EM. Good Life with osteoArthritis in Denmark (GLA:D™): evidence-based education and supervised neuromuscular exercise delivered by certified physiotherapists nationwide. BMC Musculoskelet Disord. 2017;18:72.", { pmid: "28173795", doi: "10.1186/s12891-017-1439-y" }),
     ],
   },
   {
@@ -222,10 +222,10 @@ export const kneeProtocols: Protocol[] = [
       L("Recurrent effusion with each progression", "افیوژن مکرر با هر مرحله پیشرفت"),
     ],
     references: [
-      "Logerstedt DS, et al. Knee Pain and Mobility Impairments: Meniscal and Articular Cartilage Lesions Revision 2018. J Orthop Sports Phys Ther. 2018;48(2):A1–A50.",
-      "Prill R, et al. The formal EU-US Meniscus Rehabilitation 2024 Consensus: an ESSKA-AOSSM-AASPT initiative. Part II — Prevention, non-operative treatment and return to sport. Knee Surg Sports Traumatol Arthrosc. 2025. doi:10.1002/ksa.12689.",
-      "Noorduyn JCA, et al. Effect of physical therapy vs arthroscopic partial meniscectomy in people with degenerative meniscal tears: five-year follow-up of the ESCAPE randomized clinical trial. JAMA Netw Open. 2022;5(7):e2220394.",
-      "Kise NJ, et al. Exercise therapy versus arthroscopic partial meniscectomy for degenerative meniscal tear in middle aged patients: randomised controlled superiority trial with two year follow-up. BMJ. 2016;354:i3740.",
+      R("Logerstedt DS, et al. Knee Pain and Mobility Impairments: Meniscal and Articular Cartilage Lesions Revision 2018. J Orthop Sports Phys Ther. 2018;48(2):A1–A50.", { pmid: "29385940", doi: "10.2519/jospt.2018.0301" }),
+      R("Prill R, et al. The formal EU-US Meniscus Rehabilitation 2024 Consensus: an ESSKA-AOSSM-AASPT initiative. Part II — Prevention, non-operative treatment and return to sport. Knee Surg Sports Traumatol Arthrosc. 2025. doi:10.1002/ksa.12689.", { pmid: "40501314", doi: "10.1002/ksa.12689" }),
+      R("Noorduyn JCA, et al. Effect of physical therapy vs arthroscopic partial meniscectomy in people with degenerative meniscal tears: five-year follow-up of the ESCAPE randomized clinical trial. JAMA Netw Open. 2022;5(7):e2220394.", { pmid: "35802374", doi: "10.1001/jamanetworkopen.2022.20394" }),
+      R("Kise NJ, et al. Exercise therapy versus arthroscopic partial meniscectomy for degenerative meniscal tear in middle aged patients: randomised controlled superiority trial with two year follow-up. BMJ. 2016;354:i3740.", { pmid: "27440192", doi: "10.1136/bmj.i3740" }),
     ],
   },
   {
@@ -298,10 +298,10 @@ export const kneeProtocols: Protocol[] = [
       L("Calf pain or swelling after surgery (exclude DVT)", "درد یا ورم ساق پس از جراحی (رد ترومبوز ورید عمقی)"),
     ],
     references: [
-      "Kotsifaki R, et al. Aspetar clinical practice guideline on rehabilitation after anterior cruciate ligament reconstruction. Br J Sports Med. 2023;57(9):500–514.",
-      "Frobell RB, et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331–342.",
-      "van Melick N, et al. Evidence-based clinical practice update: practice guidelines for anterior cruciate ligament rehabilitation based on a systematic review and multidisciplinary consensus. Br J Sports Med. 2016;50(24):1506–1515.",
-      "Grindem H, et al. Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study. Br J Sports Med. 2016;50(13):804–808.",
+      R("Kotsifaki R, et al. Aspetar clinical practice guideline on rehabilitation after anterior cruciate ligament reconstruction. Br J Sports Med. 2023;57(9):500–514.", { pmid: "36731908", doi: "10.1136/bjsports-2022-106158" }),
+      R("Frobell RB, et al. A randomized trial of treatment for acute anterior cruciate ligament tears. N Engl J Med. 2010;363(4):331–342.", { pmid: "20660401", doi: "10.1056/NEJMoa0907797" }),
+      R("van Melick N, et al. Evidence-based clinical practice update: practice guidelines for anterior cruciate ligament rehabilitation based on a systematic review and multidisciplinary consensus. Br J Sports Med. 2016;50(24):1506–1515.", { pmid: "27539507", doi: "10.1136/bjsports-2015-095898" }),
+      R("Grindem H, et al. Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study. Br J Sports Med. 2016;50(13):804–808.", { pmid: "27162233", doi: "10.1136/bjsports-2016-096031" }),
     ],
   },
   {
@@ -349,7 +349,7 @@ export const kneeProtocols: Protocol[] = [
     outcomes: [NPRS, KOOS, HOP_LSI],
     watchFor: [L("Gross valgus laxity or suspected combined ACL injury", "شلی شدید والگوس یا احتمال آسیب همزمان ACL")],
     references: [
-      "Logerstedt DS, et al. Knee Stability and Movement Coordination Impairments: Knee Ligament Sprain Revision 2017. J Orthop Sports Phys Ther. 2017;47(11):A1–A47.",
+      R("Logerstedt DS, et al. Knee Stability and Movement Coordination Impairments: Knee Ligament Sprain Revision 2017. J Orthop Sports Phys Ther. 2017;47(11):A1–A47.", { pmid: "29089004", doi: "10.2519/jospt.2017.0303" }),
     ],
   },
   {
@@ -402,8 +402,8 @@ export const kneeProtocols: Protocol[] = [
     outcomes: [NPRS, VISA_P, PSFS],
     watchFor: [L("Pain at rest or at night, or sudden loss of knee extension strength", "درد در حال استراحت یا شبانه، یا افت ناگهانی قدرت باز کردن زانو")],
     references: [
-      "Breda SJ, et al. Effectiveness of progressive tendon-loading exercise therapy in patients with patellar tendinopathy: a randomised clinical trial. Br J Sports Med. 2021;55(9):501–509.",
-      "Malliaras P, et al. Patellar Tendinopathy: Clinical Diagnosis, Load Management, and Advice for Challenging Case Presentations. J Orthop Sports Phys Ther. 2015;45(11):887–898.",
+      R("Breda SJ, et al. Effectiveness of progressive tendon-loading exercise therapy in patients with patellar tendinopathy: a randomised clinical trial. Br J Sports Med. 2021;55(9):501–509.", { pmid: "33219115", doi: "10.1136/bjsports-2020-103403" }),
+      R("Malliaras P, et al. Patellar Tendinopathy: Clinical Diagnosis, Load Management, and Advice for Challenging Case Presentations. J Orthop Sports Phys Ther. 2015;45(11):887–898.", { pmid: "26390269", doi: "10.2519/jospt.2015.5987" }),
     ],
   },
 ];

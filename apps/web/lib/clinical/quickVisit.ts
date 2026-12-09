@@ -28,15 +28,16 @@ const WARNING_REGIONS: Record<string, BodyRegionId[]> = {
   rf_ce_saddle: ["low-back", "hip"],
   rf_ce_bladder: ["low-back", "hip"],
   rf_ce_sexual: ["low-back", "hip"],
-  rf_neuro_bilateral: ["low-back", "neck", "shoulder", "hip"],
-  rf_umn: ["neck", "shoulder"],
+  rf_neuro_bilateral: ["low-back", "neck", "shoulder", "elbow", "wrist-hand", "hip"],
+  // Hand clumsiness or numbness in both hands can be cervical myelopathy.
+  rf_umn: ["neck", "shoulder", "elbow", "wrist-hand"],
   rf_cad: ["neck", "shoulder"],
   rf_gca: ["neck", "shoulder"],
   rf_aaa: ["low-back", "hip"],
   rf_dvt_calf: ["knee", "ankle-foot", "hip"],
 };
 
-const KNOWN_REGIONS: BodyRegionId[] = ["neck", "shoulder", "low-back", "hip", "knee", "ankle-foot"];
+const KNOWN_REGIONS: BodyRegionId[] = ["neck", "shoulder", "elbow", "wrist-hand", "low-back", "hip", "knee", "ankle-foot"];
 
 export function quickSafetyItems(region: BodyRegionId | null | undefined): {
   warnings: RedFlagItem[];

@@ -1,5 +1,5 @@
 import { FAAM, HEEL_RAISE, HIT6, LEFS, NDI, NPRS, PSFS, SHOULDER_ROM, SPADI, VISA_A } from "@/lib/clinical/protocols/outcomes";
-import { L, type Protocol } from "@/lib/clinical/protocols/types";
+import { L, R, type Protocol } from "@/lib/clinical/protocols/types";
 
 export const neckProtocols: Protocol[] = [
   {
@@ -51,7 +51,7 @@ export const neckProtocols: Protocol[] = [
       L("After trauma: Canadian C-spine rule before treatment", "پس از ضربه: قانون کانادایی ستون گردنی پیش از درمان"),
     ],
     references: [
-      "Blanpied PR, et al. Neck Pain: Revision 2017. Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Orthopaedic Section of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.",
+      R("Blanpied PR, et al. Neck Pain: Revision 2017. Clinical Practice Guidelines Linked to the International Classification of Functioning, Disability and Health From the Orthopaedic Section of the American Physical Therapy Association. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.", { pmid: "28666405", doi: "10.2519/jospt.2017.0302" }),
     ],
   },
   {
@@ -101,7 +101,7 @@ export const neckProtocols: Protocol[] = [
       L("Progressive weakness or signs of myelopathy: urgent medical review", "ضعف پیشرونده یا علائم میلوپاتی: ارجاع فوری پزشکی"),
     ],
     references: [
-      "Blanpied PR, et al. Neck Pain: Revision 2017. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.",
+      R("Blanpied PR, et al. Neck Pain: Revision 2017. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.", { pmid: "28666405", doi: "10.2519/jospt.2017.0302" }),
     ],
   },
   {
@@ -148,8 +148,8 @@ export const neckProtocols: Protocol[] = [
       L("New, sudden or worst-ever headache, neurological signs or headache with fever: urgent medical review", "سردرد جدید، ناگهانی یا بدترین سردرد عمر، علائم عصبی یا سردرد همراه تب: ارجاع فوری پزشکی"),
     ],
     references: [
-      "Jull G, et al. A randomized controlled trial of exercise and manipulative therapy for cervicogenic headache. Spine. 2002;27(17):1835–1843.",
-      "Blanpied PR, et al. Neck Pain: Revision 2017. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.",
+      R("Jull G, et al. A randomized controlled trial of exercise and manipulative therapy for cervicogenic headache. Spine. 2002;27(17):1835–1843.", { pmid: "12221344", doi: "10.1097/00007632-200209010-00004" }),
+      R("Blanpied PR, et al. Neck Pain: Revision 2017. J Orthop Sports Phys Ther. 2017;47(7):A1–A83.", { pmid: "28666405", doi: "10.2519/jospt.2017.0302" }),
     ],
   },
 ];
@@ -207,10 +207,10 @@ export const shoulderProtocols: Protocol[] = [
       L("Neck-related arm symptoms", "علائم دست با منشأ گردنی"),
     ],
     references: [
-      "Desmeules F, et al. Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline. J Orthop Sports Phys Ther. 2025;55(4):235–274.",
-      "Beard DJ, et al. Arthroscopic subacromial decompression for subacromial shoulder pain (CSAW): a multicentre, pragmatic, parallel group, placebo-controlled, three-group, randomised surgical trial. Lancet. 2018;391(10118):329–338.",
-      "Lewis J. Rotator cuff related shoulder pain: Assessment, management and uncertainties. Man Ther. 2016;23:57–68.",
-      "Pieters L, et al. An Update of Systematic Reviews Examining the Effectiveness of Conservative Physical Therapy Interventions for Subacromial Shoulder Pain. J Orthop Sports Phys Ther. 2020;50(3):131–141.",
+      R("Desmeules F, et al. Rotator Cuff Tendinopathy Diagnosis, Nonsurgical Medical Care, and Rehabilitation: A Clinical Practice Guideline. J Orthop Sports Phys Ther. 2025;55(4):235–274.", { pmid: "40165544", doi: "10.2519/jospt.2025.13182" }),
+      R("Beard DJ, et al. Arthroscopic subacromial decompression for subacromial shoulder pain (CSAW): a multicentre, pragmatic, parallel group, placebo-controlled, three-group, randomised surgical trial. Lancet. 2018;391(10118):329–338.", { pmid: "29169668", doi: "10.1016/S0140-6736(17)32457-1" }),
+      R("Lewis J. Rotator cuff related shoulder pain: Assessment, management and uncertainties. Man Ther. 2016;23:57–68.", { pmid: "27083390", doi: "10.1016/j.math.2016.03.009" }),
+      R("Pieters L, et al. An Update of Systematic Reviews Examining the Effectiveness of Conservative Physical Therapy Interventions for Subacromial Shoulder Pain. J Orthop Sports Phys Ther. 2020;50(3):131–141.", { pmid: "31726927", doi: "10.2519/jospt.2020.8498" }),
     ],
   },
   {
@@ -264,9 +264,9 @@ export const shoulderProtocols: Protocol[] = [
       L("Loss of external rotation after trauma or with suspected arthritis: X-ray to exclude locked dislocation or glenohumeral arthritis", "از دست رفتن چرخش خارجی پس از ضربه یا با شک به آرتروز: رادیوگرافی برای رد دررفتگی قفل‌شده یا آرتروز گلنوهومرال"),
     ],
     references: [
-      "British Elbow and Shoulder Society. BESS patient care pathway: Frozen shoulder (update). Shoulder Elbow. 2025. doi:10.1177/17585732251335955.",
-      "Rangan A, et al. Management of adults with primary frozen shoulder in secondary care (UK FROST): a multicentre, pragmatic, three-arm, superiority randomised clinical trial. Lancet. 2020;396(10256):977–989.",
-      "Kelley MJ, et al. Shoulder Pain and Mobility Deficits: Adhesive Capsulitis. J Orthop Sports Phys Ther. 2013;43(5):A1–A31.",
+      R("British Elbow and Shoulder Society. BESS patient care pathway: Frozen shoulder (update). Shoulder Elbow. 2025. doi:10.1177/17585732251335955.", { pmid: "40291049", doi: "10.1177/17585732251335955" }),
+      R("Rangan A, et al. Management of adults with primary frozen shoulder in secondary care (UK FROST): a multicentre, pragmatic, three-arm, superiority randomised clinical trial. Lancet. 2020;396(10256):977–989.", { pmid: "33010843", doi: "10.1016/S0140-6736(20)31965-6" }),
+      R("Kelley MJ, et al. Shoulder Pain and Mobility Deficits: Adhesive Capsulitis. J Orthop Sports Phys Ther. 2013;43(5):A1–A31.", { pmid: "23636125", doi: "10.2519/jospt.2013.0302" }),
     ],
   },
 ];
@@ -323,8 +323,8 @@ export const ankleProtocols: Protocol[] = [
       L("Pain with squeeze or external rotation test (syndesmosis)", "درد در تست فشار یا چرخش خارجی (سیندسموز)"),
     ],
     references: [
-      "Vuurberg G, et al. Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. Br J Sports Med. 2018;52(15):956.",
-      "Martin RL, et al. Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021. J Orthop Sports Phys Ther. 2021;51(4):CPG1–CPG80.",
+      R("Vuurberg G, et al. Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. Br J Sports Med. 2018;52(15):956.", { pmid: "29514819", doi: "10.1136/bjsports-2017-098106" }),
+      R("Martin RL, et al. Ankle Stability and Movement Coordination Impairments: Lateral Ankle Ligament Sprains Revision 2021. J Orthop Sports Phys Ther. 2021;51(4):CPG1–CPG80.", { pmid: "33789434", doi: "10.2519/jospt.2021.0302" }),
     ],
   },
   {
@@ -376,10 +376,10 @@ export const ankleProtocols: Protocol[] = [
     outcomes: [NPRS, VISA_A, HEEL_RAISE],
     watchFor: [L("Sudden pain with a snap and loss of push-off (possible rupture): urgent review", "درد ناگهانی همراه صدا و از دست رفتن قدرت هل دادن (احتمال پارگی): ارجاع فوری")],
     references: [
-      "Chimenti RL, et al. Achilles Pain, Stiffness, and Muscle Power Deficits: Midportion Achilles Tendinopathy Revision — 2024. J Orthop Sports Phys Ther. 2024;54(12):CPG1–CPG32.",
-      "Beyer R, et al. Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial. Am J Sports Med. 2015;43(7):1704–1711.",
-      "Silbernagel KG, et al. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897–906.",
-      "Alfredson H, et al. Heavy-load eccentric calf muscle training for the treatment of chronic Achilles tendinosis. Am J Sports Med. 1998;26(3):360–366.",
+      R("Chimenti RL, et al. Achilles Pain, Stiffness, and Muscle Power Deficits: Midportion Achilles Tendinopathy Revision — 2024. J Orthop Sports Phys Ther. 2024;54(12):CPG1–CPG32.", { pmid: "39611662", doi: "10.2519/jospt.2024.0302" }),
+      R("Beyer R, et al. Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial. Am J Sports Med. 2015;43(7):1704–1711.", { pmid: "26018970", doi: "10.1177/0363546515584760" }),
+      R("Silbernagel KG, et al. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897–906.", { pmid: "17307888", doi: "10.1177/0363546506298279" }),
+      R("Alfredson H, et al. Heavy-load eccentric calf muscle training for the treatment of chronic Achilles tendinosis. Am J Sports Med. 1998;26(3):360–366.", { pmid: "9617396", doi: "10.1177/03635465980260030301" }),
     ],
   },
   {
@@ -433,9 +433,9 @@ export const ankleProtocols: Protocol[] = [
     outcomes: [NPRS, FAAM, LEFS],
     watchFor: [L("Burning or numb heel (nerve entrapment) or pain at rest and night (other pathology)", "سوزش یا بی‌حسی پاشنه (گیر افتادن عصب) یا درد در استراحت و شب (پاتولوژی دیگر)")],
     references: [
-      "Koc TA Jr, et al. Heel Pain — Plantar Fasciitis: Revision 2023. J Orthop Sports Phys Ther. 2023;53(12):CPG1–CPG39.",
-      "DiGiovanni BF, et al. Tissue-specific plantar fascia-stretching exercise enhances outcomes in patients with chronic heel pain: a prospective, randomized study. J Bone Joint Surg Am. 2003;85(7):1270–1277.",
-      "Rathleff MS, et al. High-load strength training improves outcome in patients with plantar fasciitis: A randomized controlled trial with 12-month follow-up. Scand J Med Sci Sports. 2015;25(3):e292–e300.",
+      R("Koc TA Jr, et al. Heel Pain — Plantar Fasciitis: Revision 2023. J Orthop Sports Phys Ther. 2023;53(12):CPG1–CPG39.", { pmid: "38037331", doi: "10.2519/jospt.2023.0303" }),
+      R("DiGiovanni BF, et al. Tissue-specific plantar fascia-stretching exercise enhances outcomes in patients with chronic heel pain: a prospective, randomized study. J Bone Joint Surg Am. 2003;85(7):1270–1277.", { pmid: "12851352", doi: "10.2106/00004623-200307000-00013" }),
+      R("Rathleff MS, et al. High-load strength training improves outcome in patients with plantar fasciitis: A randomized controlled trial with 12-month follow-up. Scand J Med Sci Sports. 2015;25(3):e292–e300.", { pmid: "25145882", doi: "10.1111/sms.12313" }),
     ],
   },
 ];

@@ -31,16 +31,18 @@ export type BodyRegionId =
   | "hip"
   | "knee"
   | "ankle-foot"
+  | "elbow"
+  | "wrist-hand"
   | "post-op"
   | "neuro"
   | "sports";
 
 /**
- * Regions the exercise library groups exercises by. Thoracic, elbow and
- * wrist/hand exercises exist in the library only; they are not case regions
- * (no assessment or clinical-reasoning module yet).
+ * Regions the exercise library groups exercises by. Thoracic exercises exist
+ * in the library only; the upper back is not yet a case region (no
+ * assessment or clinical-reasoning module).
  */
-export type ExerciseRegionId = BodyRegionId | "thoracic" | "elbow" | "wrist-hand";
+export type ExerciseRegionId = BodyRegionId | "thoracic";
 
 export interface PatientCase {
   id: string;
